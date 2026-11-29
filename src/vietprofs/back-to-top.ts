@@ -6,6 +6,7 @@ export function setupBackToTop(button: HTMLElement | null, threshold = 300) {
     button.hidden = window.scrollY <= threshold;
   };
   window.addEventListener('scroll', sync, { passive: true });
+  sync();
   button.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });

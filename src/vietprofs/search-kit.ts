@@ -6,12 +6,13 @@
 
 export type KeywordMeta = { label: string; icon?: string };
 
-// Case/diacritic-insensitive compare, e.g. so "Nguyen" also matches "Nguyễn".
+// Case/diacritic-insensitive compare, e.g. so "Nguyen" matches "Nguyễn" and "Dang" matches "Đặng".
 export function normalizeText(value: string): string {
   return value
     .toLocaleLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
 }
 
 // "Keyword: value" prefix parsing shared by every consumer's search box, e.g.
@@ -26,7 +27,7 @@ export function parseKeywordQuery(
   if (!match) return null;
   const typed = (match[1] ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const key = resolveKey(typed);
-  if (!key) return null;
+  if (typeof key !== 'string' || !key) return null;
   let query = (match[2] ?? '').trim();
   if (
     (query.startsWith('"') && query.endsWith('"')) ||
@@ -148,12 +149,21 @@ function resolveKeyFrom(keywordMeta: Record<string, KeywordMeta>) {
   return (key: string) => (Object.hasOwn(keywordMeta, key) ? key : null);
 }
 
-function debounce(fn: () => void, delayMs: number): () => void {
-  if (!delayMs) return fn;
-  let timer: ReturnType<typeof setTimeout>;
-  return () => {
-    clearTimeout(timer);
-    timer = setTimeout(fn, delayMs);
+function createDebounced(
+  fn: () => void,
+  delayMs: number,
+): { trigger: () => void; cancel: () => void } {
+  if (!delayMs) return { trigger: fn, cancel: () => {} };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return {
+    trigger: () => {
+      clearTimeout(timer);
+      timer = setTimeout(fn, delayMs);
+    },
+    cancel: () => {
+      clearTimeout(timer);
+      timer = undefined;
+    },
   };
 }
 
@@ -266,7 +276,10 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
     input.removeAttribute('aria-activedescendant');
   }
 
+  const debouncedChange = createDebounced(onChange, opts.debounceMs ?? 0);
+
   function select(item: SuggestionItem, context: SuggestionContext) {
+    debouncedChange.cancel();
     hideSuggestions();
     if (opts.onSelect) {
       opts.onSelect(item, context);
@@ -276,10 +289,17 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
     if (useScopeChip && context.scope) {
       activeScope = context.scope;
       renderChip();
+      input.value = value;
+    } else if (context.scope) {
+      const label = metaFor(context.scope).label;
+      input.value = opts.formatQuery
+        ? opts.formatQuery(context.scope, label, value)
+        : `${label.toLowerCase()}: ${value}`;
+    } else {
+      input.value = value;
     }
-    input.value = value;
     onChange();
-    input.focus();
+    focusQuietly(input);
   }
 
   function optionButton(
@@ -305,9 +325,6 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
     } else {
       btn.textContent = item.label;
     }
-    // Keep focus on the input until the click lands — otherwise blur can hide
-    // the list before the click event arrives.
-    btn.addEventListener('mousedown', (e) => e.preventDefault());
     btn.addEventListener('click', () => select(item, context));
     return btn;
   }
@@ -395,10 +412,12 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
   }
 
   function setSearchValue(raw: string) {
+    debouncedChange.cancel();
     const parsed = useScopeChip ? parseKeywordQuery(raw, resolveKey) : null;
     activeScope = parsed ? parsed.key : null;
     input.value = parsed ? parsed.query : raw;
     renderChip();
+    hideSuggestions();
   }
 
   function searchQueryValue(): string {
@@ -410,13 +429,15 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
   }
 
   function resetScope() {
+    debouncedChange.cancel();
     activeScope = null;
     renderChip();
     hideSuggestions();
   }
 
-  const debouncedChange = debounce(onChange, opts.debounceMs ?? 0);
-
+  // Keep focus on the input while clicking options or dragging the suggestion panel scrollbar —
+  // otherwise blur can hide the list before a click lands or mid-scroll.
+  suggestionPanel.addEventListener('mousedown', (e) => e.preventDefault());
   input.setAttribute('aria-controls', suggestionPanel.id);
   input.addEventListener('input', () => {
     if (useScopeChip && !activeScope) {
@@ -428,7 +449,7 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
       }
     }
     showSuggestions();
-    debouncedChange();
+    debouncedChange.trigger();
   });
   // The blur delay lets a click on a suggestion land; refocusing cancels it, or a blur-then-refocus within the delay
   // (e.g. closing the help panel, then typing) would close the list the user just opened.
@@ -442,7 +463,9 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
     blurTimer = setTimeout(hideSuggestions, opts.blurDelayMs ?? 150);
   });
   input.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
     if (e.key === 'Escape') {
+      debouncedChange.cancel();
       hideSuggestions();
       if (input.value || activeScope) {
         e.preventDefault();
@@ -461,6 +484,7 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
         return;
       }
       if (onCommand && onCommand(searchQueryValue())) {
+        debouncedChange.cancel();
         e.preventDefault();
         hideSuggestions();
         return;
@@ -480,7 +504,9 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
     setActive(
       e.key === 'ArrowDown'
         ? (activeSuggestion + 1) % count
-        : (activeSuggestion - 1 + count) % count,
+        : activeSuggestion <= 0
+          ? count - 1
+          : activeSuggestion - 1,
     );
     e.preventDefault();
   });
@@ -719,22 +745,24 @@ export function setupKeyboardShortcuts(opts: KeyboardShortcutOptions) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') handleEscape(e);
 
-    const target = e.target as HTMLElement;
-    const typing = target && target.matches('input, textarea, select, [contenteditable="true"]');
+    const target = e.target instanceof Element ? e.target : null;
+    const typing = Boolean(
+      target && target.matches('input, textarea, select, [contenteditable="true"]'),
+    );
+    if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
 
-    if (e.key === '/' && !typing) {
+    if (e.key === '/') {
       e.preventDefault();
       const input = searchInput();
       if (input) input.focus();
       return;
     }
-    if (e.key === '?' && !typing) {
+    if (e.key === '?') {
       e.preventDefault();
       const help = opts.help ?? fallbackHelp();
       if (help) help.toggle();
       return;
     }
-    if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
 
     const items = opts.getItemElements ? opts.getItemElements() : [];
     let currIdx = opts.getSelectedIndex ? opts.getSelectedIndex() : -1;
@@ -751,7 +779,9 @@ export function setupKeyboardShortcuts(opts: KeyboardShortcutOptions) {
       else
         currIdx = isNext
           ? (currIdx + 1) % items.length
-          : (currIdx - 1 + items.length) % items.length;
+          : currIdx <= 0
+            ? items.length - 1
+            : currIdx - 1;
       if (opts.setSelectedIndex) opts.setSelectedIndex(currIdx);
       const selected = items[currIdx];
       if (selected) {
@@ -762,7 +792,10 @@ export function setupKeyboardShortcuts(opts: KeyboardShortcutOptions) {
     }
 
     const selected = items[currIdx];
-    if (e.key === 'Enter' && selected && opts.onEnter) {
+    const onInteractive = Boolean(
+      target?.closest('a, button, summary, [role="button"], [role="link"]'),
+    );
+    if (e.key === 'Enter' && selected && opts.onEnter && !onInteractive) {
       e.preventDefault();
       opts.onEnter(selected);
       return;
