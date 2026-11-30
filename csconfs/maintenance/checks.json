@@ -325,33 +325,14 @@
       "proposals": []
     },
     "CHI": {
-      "lastCheckedAt": "2026-11-19T20:05:00.000Z",
-      "outcome": "incomplete",
-      "summary": "CHI 2028 location (Cape Town, South Africa) and general chairs announced by SIGCHI; dates, website and deadlines not published. CHI 2027 dates/place/deadline/notification confirmed (resubmission deadline 2026-12-03 not modelled).",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "outcome": "not_found",
+      "summary": "chi.acm.org returned HTTP 403 to the fetcher; CHI 2028 not verifiable this run.",
       "checkedUrls": [
-        "https://chi2027.acm.org/",
-        "https://sigchi.org/conferences/upcoming/",
-        "https://sigchi.org/news/announcements/?a=%22CHI+28+Leadership+Team+and+Open+Call%22"
+        "https://chi.acm.org/"
       ],
-      "deferredUntil": "2026-11-26T20:05:00.000Z",
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2028,
-          "sources": [
-            {
-              "field": "place",
-              "url": "https://sigchi.org/news/announcements/?a=%22CHI+28+Leadership+Team+and+Open+Call%22",
-              "evidence": "CHI 2028 in Cape Town, South Africa"
-            },
-            {
-              "field": "generalChair",
-              "url": "https://sigchi.org/news/announcements/?a=%22CHI+28+Leadership+Team+and+Open+Call%22",
-              "evidence": "General chairs Anicia Peters, Melissa Densmore, Ian Oakley"
-            }
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-20T20:04:57.000Z",
+      "proposals": []
     },
     "CVPR": {
       "lastCheckedAt": "2026-11-19T20:05:00.000Z",
@@ -555,13 +536,13 @@
       "proposals": []
     },
     "FSE": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
       "outcome": "not_found",
-      "summary": "FSE researchr series page lists no FSE 2028 edition site; Milan/deadlines remain unconfirmed from an edition page. Record unchanged.",
+      "summary": "conf.researchr.org/series/fse lists nothing for FSE 2028 yet; stored estimates remain flagged unverified.",
       "checkedUrls": [
         "https://conf.researchr.org/series/fse"
       ],
-      "deferredUntil": "2026-11-24T20:05:47.751Z",
+      "deferredUntil": "2026-12-20T20:04:57.000Z",
       "proposals": []
     },
     "ICSE": {
@@ -616,13 +597,14 @@
       "proposals": []
     },
     "ACM MM": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
-      "outcome": "not_found",
-      "summary": "Official 2027 site confirms Hong Kong; dates and submission schedule still not announced.",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "outcome": "complete",
+      "summary": "2027.acmmm.org confirms Nov 8-12 2027 at AsiaWorld-Expo, Hong Kong; deadlines not yet posted. Updated date/place/link.",
       "checkedUrls": [
+        "https://2027.acmmm.org/",
         "https://acmmm.hosting2.acm.org/"
       ],
-      "deferredUntil": "2026-11-24T20:05:47.751Z",
+      "deferredUntil": "2026-12-09T20:04:57.000Z",
       "proposals": []
     },
     "CoNEXT": {
@@ -657,13 +639,13 @@
       "proposals": []
     },
     "ESOP": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
-      "outcome": "not_found",
-      "summary": "ETAPS 2028 page (Karlsruhe, Apr 2-7 2028) is a placeholder with no ESOP deadlines or chair; existing record unchanged.",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "outcome": "incomplete",
+      "summary": "etaps.org/2028 confirms Apr 2-7 2028 Karlsruhe; no ESOP schedule or PC chair posted on that page. No change.",
       "checkedUrls": [
         "https://etaps.org/2028/"
       ],
-      "deferredUntil": "2026-11-24T20:05:47.751Z",
+      "deferredUntil": "2026-12-06T20:04:57.000Z",
       "proposals": []
     },
     "TACAS": {
@@ -687,13 +669,13 @@
       "proposals": []
     },
     "ACM ATC": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
       "outcome": "not_found",
-      "summary": "No ACM ATC 2027 announcement on sigops.org; record unchanged.",
+      "summary": "ATC 2026 site (atc.sigops.org) has no mention of 2027; no change.",
       "checkedUrls": [
-        "https://www.sigops.org/"
+        "https://atc.sigops.org/2026/index.html"
       ],
-      "deferredUntil": "2026-11-24T20:05:47.751Z",
+      "deferredUntil": "2026-12-20T20:04:57.000Z",
       "proposals": []
     },
     "ICRA": {
@@ -741,14 +723,13 @@
       ]
     },
     "WINE": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
       "outcome": "not_found",
-      "summary": "not_found",
+      "summary": "wine2026conf.github.io covers only WINE 2026; no 2027 edition announced.",
       "checkedUrls": [
-        "https://wine2027conf.github.io/",
         "https://wine2026conf.github.io/"
       ],
-      "deferredUntil": "2026-11-24T02:14:09.000Z",
+      "deferredUntil": "2026-12-20T20:04:57.000Z",
       "proposals": []
     },
     "HPDC": {
@@ -913,22 +894,14 @@
       "proposals": []
     },
     "ASSETS": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
-      "outcome": "not_found",
-      "summary": "No CFP or chairs yet.",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "outcome": "incomplete",
+      "summary": "assets27.sigaccess.org confirms Tokyo, Oct 24-27 2027; no deadlines or chairs posted. No change.",
       "checkedUrls": [
         "https://assets27.sigaccess.org/"
       ],
-      "deferredUntil": "2026-11-24T02:14:09.000Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://assets27.sigaccess.org/ — ASSETS 2027, 29th conference, Tokyo, Japan, October 24-27, 2027; CFP 'To be announced'"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-06T20:04:57.000Z",
+      "proposals": []
     },
     "BMVC": {
       "lastCheckedAt": "2026-11-26T20:05:00.239Z",
@@ -961,22 +934,14 @@
       "proposals": []
     },
     "CIKM": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
-      "outcome": "not_found",
-      "summary": "No edition website or dates yet (cikm2027.org does not resolve). Only place officially stated.",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "outcome": "incomplete",
+      "summary": "cikmconference.org returned HTTP 503; nothing verified. Retry later.",
       "checkedUrls": [
-        "http://www.cikmconference.org/"
+        "https://www.cikmconference.org/"
       ],
-      "deferredUntil": "2026-11-24T02:14:09.000Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "http://www.cikmconference.org/ — series site: 'CIKM 2027 will be held in Sydney, Australia'"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-06T20:04:57.000Z",
+      "proposals": []
     },
     "CP": {
       "lastCheckedAt": "2026-11-26T20:05:00.239Z",
@@ -1135,22 +1100,14 @@
       "proposals": []
     },
     "GD": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
-      "outcome": "not_found",
-      "summary": "Series link graphdrawing.github.io root 404s; edition URL follows gdYYYY pattern.",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "outcome": "incomplete",
+      "summary": "gd2027 site confirms Sep 15-17 2027 (PhD school Sep 13-14), Budapest; deadlines and chairs not yet posted. No change.",
       "checkedUrls": [
         "https://graphdrawing.github.io/gd2027/"
       ],
-      "deferredUntil": "2026-11-24T02:14:09.000Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://graphdrawing.github.io/gd2027/ — 35th GD at Rényi Institute, Budapest, Hungary, September 15-17, 2027; PhD school September 13-14, 2027; no CFP/deadlines yet"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-06T20:04:57.000Z",
+      "proposals": []
     },
     "ICCAD": {
       "lastCheckedAt": "2026-11-28T20:05:57.505Z",
@@ -1418,25 +1375,24 @@
       ]
     },
     "UAI": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
       "outcome": "not_found",
-      "summary": "Not yet announced.",
+      "summary": "auai.org lists only UAI 2026 (site says details soon); no 2027 edition announced.",
       "checkedUrls": [
-        "https://www.auai.org/uai2027/",
         "https://www.auai.org/"
       ],
-      "deferredUntil": "2026-11-24T02:14:09.000Z",
+      "deferredUntil": "2026-12-20T20:04:57.000Z",
       "proposals": []
     },
     "VIS": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
       "outcome": "not_found",
-      "summary": "Lead only (third-party): Chicago, Nov 2027; unverified.",
+      "summary": "ieeevis.org/year/2027 returned 404 and homepage fetch was empty; no 2027 edition confirmed.",
       "checkedUrls": [
-        "https://ieeevis.org/year/2027/welcome",
-        "https://ieeevis.org/"
+        "https://ieeevis.org/",
+        "https://ieeevis.org/year/2027/welcome"
       ],
-      "deferredUntil": "2026-11-24T02:14:09.000Z",
+      "deferredUntil": "2026-12-20T20:04:57.000Z",
       "proposals": []
     },
     "Middleware": {
@@ -1513,24 +1469,15 @@
       ]
     },
     "RecSys": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
-      "outcome": "not_found",
-      "summary": "No CFP/deadlines yet (recsys27 CFP pages 404). Note RecSys moves earlier (August vs Sep/Oct in 2026), so deadline likely earlier than 2026's April 21.",
+      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "outcome": "incomplete",
+      "summary": "recsys27 page confirms Aug 23-27 2027, Honolulu, and the general chairs; no paper deadlines posted. No change.",
       "checkedUrls": [
         "https://recsys.acm.org/recsys27/",
-        "https://recsys.acm.org/"
+        "https://recsys.acm.org/recsys27/call/"
       ],
-      "deferredUntil": "2026-11-24T02:14:09.000Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://recsys.acm.org/recsys27/ — 21st ACM RecSys, Honolulu, O‘ahu, Hawaii, August 23–27, 2027, Hilton Hawaiian Village; General Co-Chairs Christine Bauer, Joeran Beel, Bamshad Mobasher",
-            "https://recsys.acm.org/ — 'RecSys 2027 will take place in Hawaii from August 23 to August 27, 2027'"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-06T20:04:57.000Z",
+      "proposals": []
     },
     "SIGSPATIAL": {
       "lastCheckedAt": "2026-11-28T20:05:57.505Z",
