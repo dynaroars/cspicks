@@ -7970,11 +7970,11 @@
     "region": "europe",
     "jobsUrl": "https://www.epfl.ch/about/working/fr/faculty-positions-in-computer-communication-sciences-2/",
     "state": null,
-    "lastCheckedAt": "2026-11-17T00:00:00Z",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "IC faculty-search page still lists both Computer & Communication Sciences searches (deadline 2026-11-01, now past) on 2026-11-17; other EPFL units not reviewed.",
+    "summary": "Lead: Tenure-Track Assistant Professor in Physics and Computing (CRA board, deadline 2026-12-15). EPFL faculty recruiting portal does not render its listing without interaction, so the official posting was not reached and nothing was added; existing records not rechecked.",
     "checkedUrls": [
-      "https://www.epfl.ch/about/working/fr/faculty-positions-in-computer-communication-sciences-2/"
+      "https://facultyrecruiting.epfl.ch/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -9684,14 +9684,11 @@
     "region": "europe",
     "jobsUrl": "https://jobs.ethz.ch/",
     "state": "checked",
-    "lastCheckedAt": "2026-10-13T23:55:00Z",
-    "outcome": "incomplete",
-    "summary": "Rechecked the official ETH careers portal and current AI Center and Singapore-ETH Centre listings. Verified the 2027 AI Center Postdoc Fellowship (8–12 positions, deadline 2026-10-27) and a postdoctoral researcher role in accelerator communication for distributed AI at Singapore-ETH Centre (official listing has no deadline; secondary listings say open until filled). Also reviewed the official AI and medical-AI posting search result that redirected to the careers index and excluded it as unavailable for direct confirmation.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official ETH open faculty positions list: added four CS/ITET tenure-track calls (AI for Cybersecurity, Learning for Robotic Systems, Scalable and Agentic AI Systems, ML Security; closing 7, 10, 7 and 15 January 2027). Heilbronn campus calls (AI, Cybersecurity, Generative AI in Visual Computing) closed 2026-09-30.",
     "checkedUrls": [
-      "https://jobs.ethz.ch/",
-      "https://jobs.ethz.ch/job/view/12137",
-      "https://www.jobs.ethz.ch/job/view/JOPG_ethz_eB7YadA8OsfYmqD1u4",
-      "https://www.jobs.ethz.ch/job/view/JOPG_ethz_VDe7HVKqNZVZdvUAmt"
+      "https://ethz.ch/en/the-eth-zurich/working-teaching-and-research/faculty/faculty-affairs/ausgeschriebene-professuren.html"
     ],
     "relatedUnits": [
       {
@@ -9700,7 +9697,7 @@
       }
     ],
     "relatedCheckedAt": "2026-10-13T22:37:00Z",
-    "deferredUntil": "2026-10-20"
+    "deferredUntil": null
   },
   {
     "school": "University of Ottawa",
@@ -9877,12 +9874,11 @@
     "region": "europe",
     "jobsUrl": "https://cs.au.dk/about-us/vacancies",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:50:00Z",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "complete",
-    "summary": "Reviewed the Department of Computer Science vacancies page. The listed Oct 9 and Oct 12 2026 research openings have closed; no currently open CS job was verified on Oct 13. Revisit the page for new calls.",
+    "summary": "Department of Computer Science open-rank faculty call (ID 172307; deadline 18 Jan, start from 1 Aug 2027) added; found via an ELLIS Bluesky post and confirmed on the official page. Other Aarhus units not checked this run.",
     "checkedUrls": [
-      "https://cs.au.dk/about-us/vacancies",
-      "https://www.au.dk/om/stillinger/"
+      "https://cs.au.dk/about-us/vacancies/job/open-rank-faculty-positions-in-computer-science-at-aarhus-university-denmark"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -10349,14 +10345,12 @@
     "region": "europe",
     "jobsUrl": "https://www.mpi-inf.mpg.de/career/job-openings",
     "state": "checked",
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "MPI-INF career page lists a CS tenure-track faculty call (deadline shown as 2025-12-01, expired; exclude), two current CS/EE research positions (optical networking postdoc and computer networks/systems PhD), and a Lise Meitner postdoc fellowship page with stale 2025 deadline text; verify status before inclusion.",
+    "summary": "Official MPI-INF openings page reviewed; added the joint W2 tenure-track call (all CS areas, deadline 2026-12-01 for full consideration). Department postdoc offers (Algorithms & Complexity, Internet Architecture, Automation of Logic, Network & Cloud Systems) are open-ended or undated and not added; MPI-SWS and MPI-SP pages not crawled. Recheck for new calls.",
     "checkedUrls": [
       "https://www.mpi-inf.mpg.de/career/job-openings",
-      "https://www.mpi-inf.mpg.de/career/job-openings/lise-meitner-award-fellowship",
-      "https://www.mpi-inf.mpg.de/career/job-openings/tenure-track-faculty-openings-at-computer-science-mpis",
-      "https://www.mpi-inf.mpg.de/career/job-openings/joint-research-fellowships-with-the-simons-institute-1"
+      "https://www.mpi-inf.mpg.de/career/job-openings/tenure-track-faculty-openings-at-computer-science-mpis"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -11245,12 +11239,11 @@
     "region": "asia",
     "jobsUrl": "https://www.kyoto-u.ac.jp/ja/jobs/open?affiliation=287&campus=40&position=All",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official Graduate School of Informatics openings index reviewed. Current Computer Engineering Associate Professor call concerns quantum-computing architecture; deadline 2026-11-30. The System Mathematics Associate Professor/Lecturer call is already captured in an earlier batch.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official Kyoto openings index filtered to Graduate School of Informatics reviewed: added two fixed-term (7-year) assistant professor calls (brain/cognitive science, deadline 2026-12-21; system mathematics/control, deadline 2026-12-25). Associate professor in computational mechanics (deadline 2027-02-01, permanent) is not CS and was skipped. Other Informatics units (communications systems postdoc/specially appointed) are research fellow calls without deadlines, not added.",
     "checkedUrls": [
-      "https://www.kyoto-u.ac.jp/ja/jobs/open?affiliation=287&campus=40&position=All",
-      "https://www.kyoto-u.ac.jp/sites/default/files/acceptance_teacher/2026-10/%E6%95%99%E5%93%A1%E5%85%AC%E5%8B%9F%E6%A1%88%E5%86%85_%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%82%A2%E3%83%BC%E3%82%AD%E3%83%86%E3%82%AF%E3%83%81%E3%83%A3_%E5%87%86%E6%95%99%E6%8E%88%E5%85%AC%E5%8B%9F-fed8dadb2fab4d2a7d0dcd3b3d2a889b.pdf"
+      "https://www.kyoto-u.ac.jp/ja/jobs/open?affiliation=287&campus=40&position=All"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13T23:59:00Z",
@@ -11362,14 +11355,11 @@
     "region": "europe",
     "jobsUrl": "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official external vacancy search and School of Computer Science page. A Post-doctoral Research Fellow in the School of Computer Science (AR3048; deadline 2026-11-02) is advertised by jobs.ac.uk, but the indexed official vacancies portal view did not surface its detail page during this pass. Treat as an unverified lead; revisit the official portal and capture the direct vacancy URL before counting or submitting it.",
+    "summary": "Official vacancy portal page 1 of 3 reviewed (27 openings, sorted closing soonest): no School of Computer Science post among the 11 shown. Pages 2 and 3 not read; recheck.",
     "checkedUrls": [
-      "https://www.st-andrews.ac.uk/computer-science/",
-      "https://www.st-andrews.ac.uk/jobs/",
-      "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index",
-      "https://www.jobs.ac.uk/job/DTC659/post-doctoral-research-fellow-ar3048"
+      "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11401,9 +11391,9 @@
     "country": "IN",
     "region": "asia",
     "jobsUrl": "https://www.bits-pilani.ac.in/career/faculty-positions/",
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official institute-wide faculty positions page, which includes Goa campus. Shared multi-campus regular faculty call lists Computer Science specializations through 2026-10-15; same institutional posting is recorded under BITS Pilani to avoid duplicate leads. Other university hiring pages not reviewed.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Faculty recruitment announcement (September 2026) reviewed; its application deadline was 2026-10-15 and has passed. No open CS post on 2026-12-01; recheck for the next cycle.",
     "checkedUrls": [
       "https://www.bits-pilani.ac.in/career/faculty-positions/"
     ],
@@ -11438,13 +11428,11 @@
     "region": "australasia",
     "jobsUrl": "https://careers.westernsydney.edu.au/jobs",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official university jobs portal and the School of Computer, Data and Mathematical Sciences jobs page. The current portal showed 27 vacancies, but no CS/computing academic position was surfaced; the listed Faculty of Engineering, Computing & Science faculty vacancy was Chemistry. Recheck later; the page does not provide a definitive archive of all unit-specific calls.",
+    "summary": "Careers portal rendered only a partial list (one Lecturer in Biomedical Sciences visible); no School of Computer, Data and Mathematical Sciences post seen. Full list not read; recheck.",
     "checkedUrls": [
-      "https://careers.westernsydney.edu.au/jobs",
-      "https://www.westernsydney.edu.au/employment",
-      "https://www.westernsydney.edu.au/schools/socdms"
+      "https://careers.westernsydney.edu.au/jobs"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11458,21 +11446,11 @@
     "region": "europe",
     "jobsUrl": "https://www.jobbnorge.no/search?employer=688",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed NTNU official Jobbnorge employer feed and linked current CS/AI vacancies, plus NTNU vacancies and Department of Computer Science pages. Multiple openings found; direct links for each batch listing were recorded. Other related units still need review.",
+    "summary": "Jobbnorge employer listing shows 57 openings but only 5 render without clicking \"show more\"; seen: PhD Candidate in Hyperspectral Imaging (Department of Computer Science, Gjovik, deadline 2027-01-31, a PhD post, not added). No faculty or postdoc CS post confirmed. Full list not read; recheck.",
     "checkedUrls": [
-      "https://www.ntnu.edu/vacancies",
-      "https://www.ntnu.edu/idi",
-      "https://www.ntnu.edu/idi/lab/cal/join",
-      "https://www.jobbnorge.no/search?employer=688",
-      "https://www.jobbnorge.no/en/available-jobs/job/308155/associate-professor-in-software-engineering-for-intelligent-interactive-systems",
-      "https://www.jobbnorge.no/ledige-stillinger/stilling/308144/phd-candidate-in-trustworthy-agentic-artificial-intelligence",
-      "https://www.jobbnorge.no/en/available-jobs/job/309538/phd-candidate-in-ai-for-ship-traffic-monitoring",
-      "https://www.jobbnorge.no/ledige-stillinger/stilling/308568/phd-candidate-in-ai-supported-long-term-hydropower-scheduling",
-      "https://www.jobbnorge.no/ledige-stillinger/stilling/308332/phd-candidate-in-ai-assisted-medical-imaging-with-mri",
-      "https://www.jobbnorge.no/en/available-jobs/job/308861/phd-candidate-in-ai-driven-mac-control-for-integrated-terrestrial-ntn-6g-networks",
-      "https://www.jobbnorge.no/en/available-jobs/job/308255/associate-professor-in-near-real-time-interactive-systems-development"
+      "https://www.jobbnorge.no/search?employer=688"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11486,17 +11464,11 @@
     "region": "europe",
     "jobsUrl": "https://www.uni-saarland.de/en/verwaltung/stellen/wissenschaftler.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official academic vacancies index and CS/Computational Linguistics entries, plus official QuTe vacancy PDFs. Verified current Research Group Leader posts in Quantum Informatics (W2912) and Numerics for Quantum and AI (W2914), both deadline 2026-10-18; a third Applied Quantum Sciences post (W2911) is interdisciplinary and retained for review. Quantum Mathematics PDF (W2913) was blocked (423); W2935 details also blocked, so the review is incomplete. Recheck the listed vacancies before the deadline.",
+    "summary": "Official researcher-vacancies page rendered without any listing text. Not read; recheck with the department pages.",
     "checkedUrls": [
-      "https://www.uni-saarland.de/en/verwaltung/stellen/wissenschaftler.html",
-      "https://www.uni-saarland.de/fileadmin/upload/verwaltung/stellen/Wissenschaftler/W2912_Quantum_Informatics.pdf",
-      "https://www.uni-saarland.de/fileadmin/upload/verwaltung/stellen/Wissenschaftler/W2914_Numerics_for_Quantum_and_AI.pdf",
-      "https://www.uni-saarland.de/fileadmin/upload/verwaltung/stellen/Wissenschaftler/W2911_Applied_Quantum_Sciences.pdf",
-      "https://www.uni-saarland.de/fileadmin/upload/verwaltung/stellen/Wissenschaftler/W2913_Quantum_Mathematics.pdf",
-      "https://www.uni-saarland.de/fileadmin/upload/verwaltung/stellen/Wissenschaftler/W2936.pdf",
-      "https://www.uni-saarland.de/fileadmin/upload/verwaltung/stellen/Wissenschaftler/W2935.pdf"
+      "https://www.uni-saarland.de/en/verwaltung/stellen/wissenschaftler.html"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11528,9 +11500,9 @@
     "region": "asia",
     "jobsUrl": "https://www.polyu.edu.hk/hro/careers/globalsearch/fcms/?sc_lang=en",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "International research pass: verified the official global faculty search inviting applications for computing, data science and AI areas; no closing date shown. Department-specific and other university hiring pages not reviewed.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "complete",
+    "summary": "FCMS global faculty search page still live (Chair Professor to Assistant Professor, all areas of AMA, COMP, DSAI); existing record refreshed (lastSeenAt, level set to open since all ranks are invited). No closing date shown.",
     "checkedUrls": [
       "https://www.polyu.edu.hk/hro/careers/globalsearch/fcms/?sc_lang=en"
     ],
@@ -11546,14 +11518,11 @@
     "region": "northamerica",
     "jobsUrl": "https://careers.uoguelph.ca/viewalljobs/?locale=en_US",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official careers portal and School of Computer Science employment page. The live portal did not expose its JavaScript vacancy results to this review. A potential two-position CS faculty call (requisition 2649) was mentioned by a school account, but no official direct posting was recovered; do not count it until verified against the portal. Revisit the official careers search.",
+    "summary": "Careers portal lists 4 faculty/librarian/veterinarian results, only one visible (\"College (Research) Professor - Lecturer\", not a computing post). School of Computer Science page and related units not checked.",
     "checkedUrls": [
-      "https://careers.uoguelph.ca/viewalljobs/?locale=en_US",
-      "https://careers.uoguelph.ca/?locale=en_US",
-      "https://www.uoguelph.ca/computing/",
-      "https://www.uoguelph.ca/computing/about/employment"
+      "https://careers.uoguelph.ca/viewalljobs/?locale=en_US"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11567,13 +11536,11 @@
     "region": "europe",
     "jobsUrl": "https://www.uni-stuttgart.de/en/university/employer/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed official university employer/vacancy information and the Faculty 5 CS news page. The W3 Professorship in Programming Languages call closed 2026-05-24; no current CS faculty posting confirmed. The central page points applicants to separate job and doctorate/postdoc portals, which were not fully screened. Recheck those portals on a later pass.",
+    "summary": "Employer page rendered news and a doctorate/postdoc teaser only; the professorship and vacancy lists were not reached. Recheck.",
     "checkedUrls": [
-      "https://www.uni-stuttgart.de/en/university/employer/",
-      "https://www.f05.uni-stuttgart.de/en/cs/",
-      "https://www.f05.uni-stuttgart.de/en/faculty/news/news/Professorship-W3-in-Programming-Languages/"
+      "https://www.uni-stuttgart.de/en/university/employer/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11587,13 +11554,11 @@
     "region": "europe",
     "jobsUrl": "https://bm.itu.edu.tr/en/about-us/academic-job-applications",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official Computer Engineering academic jobs page and central ITU announcements. The department page lists an open Assistant Professor search, evaluated regularly, in Computer Engineering or related fields; areas include databases, graphics, distributed systems, theory, AI theory, and quantum computing. A separate university-wide Gazette faculty call closed 2026-10-02. Other department and research-staff openings were not reviewed.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Computer Engineering department page has an open assistant professor call (no deadline or term stated, evaluated on a rolling basis); added a record. Other ITU faculties not checked.",
     "checkedUrls": [
-      "https://bm.itu.edu.tr/en/about-us/academic-job-applications",
-      "https://itu.edu.tr/duyurular",
-      "https://itu.edu.tr/duyurular"
+      "https://bm.itu.edu.tr/en/about-us/academic-job-applications"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11606,9 +11571,9 @@
     "country": "TW",
     "region": "asia",
     "jobsUrl": "https://csie.ncku.edu.tw/zh-hant/news/13441",
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official CSIE faculty hiring notice dated 2026-04-24. It invites applications on a rolling basis for multiple full-time Assistant, Associate, or Professor appointments in CS and AI, with start dates from 2027-02-01 or later. No fixed deadline is stated; recheck for continued availability. Other university hiring pages not reviewed.",
+    "summary": "The linked csie.ncku.edu.tw announcement (2026-04-24) is a bare unit list with no posting text. No current faculty call found; recheck the department news page.",
     "checkedUrls": [
       "https://csie.ncku.edu.tw/zh-hant/news/13441"
     ],
@@ -11643,16 +11608,15 @@
     "region": "asia",
     "jobsUrl": "https://career.admo.um.edu.mo/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official Career@UM portal and the direct Computer Science faculty call (FST/CIS/FAAP/09/2025). The portal still showed the call as until filled, but the detail page says the expected start date was 2026-08 and the site could not be reloaded directly; current availability is unconfirmed. Do not count until the portal is freshly rechecked.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "blocked",
+    "summary": "Career portal answered HTTP 403; not bypassed.",
     "checkedUrls": [
-      "https://career.admo.um.edu.mo/",
-      "https://career.admo.um.edu.mo/fst_cis_faap_09_2025/"
+      "https://career.admo.um.edu.mo/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": null
+    "deferredUntil": "2026-12-22"
   },
   {
     "school": "University of Victoria",
@@ -11662,13 +11626,11 @@
     "region": "northamerica",
     "jobsUrl": "https://www.uvic.ca/faculty-staff/careers/faculty-and-librarian-postings/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed UVic central faculty postings and Engineering and Computer Science career information. The current faculty list includes Mechanical Engineering but no Computer Science faculty opening; the ECE careers page lists an Aerospace assistant professor, outside CS. Individual departments coordinate hiring, so CS departmental staff/research postings still need a focused check.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Faculty & librarian postings page lists no Computer Science or Electrical and Computer Engineering post on 2026-12-01 (only Child and Youth Care, Mechanical Engineering CRC, and non-engineering posts in the Engineering and Computer Science faculty); recheck in January.",
     "checkedUrls": [
-      "https://www.uvic.ca/faculty-staff/careers/faculty-and-librarian-postings/",
-      "https://www.uvic.ca/ecs/ece/faculty-and-staff/home/job-postings/index.php",
-      "https://www.uvic.ca/ecs/computerscience/"
+      "https://www.uvic.ca/faculty-staff/careers/faculty-and-librarian-postings/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11682,22 +11644,15 @@
     "region": "europe",
     "jobsUrl": "https://personel.bogazici.edu.tr/tr/announcements",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official Personnel Department announcements and current faculty/staff notices. The July 2026 faculty recruitment list did not include Computer Engineering/CS; the 2026-10-07 lecturer notice is for the School of Foreign Languages. The 2026-09-25 faculty and 2026-09-17 research-assistant Gazette PDFs timed out, so their full unit lists could not be confirmed. No CS lead counted; revisit those details.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "not_found",
+    "summary": "Announcements page returned HTTP 500 on 2026-12-01; retry later.",
     "checkedUrls": [
-      "https://personel.bogazici.edu.tr/tr/announcements",
-      "https://personel.bogazici.edu.tr/en/announcements/faculty-recruitment-announcement-official-gaz/5611",
-      "https://personel.bogazici.edu.tr/tr/announcements/ogretim-uyesi-alim-ilani/6458",
-      "https://personel.bogazici.edu.tr/tr/announcements/ogretim-gorevlisi-alim-ilani/6623",
-      "https://personel.bogazici.edu.tr/tr/announcements/arastirma-gorevlisi-alim-ilani/6370",
-      "https://mediastore.cc.bogazici.edu.tr/web/userfiles/files/07_10_2026_resmi_gazete.pdf",
-      "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/09/20260925-4-12.pdf",
-      "https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/2026/09/20260917-4-18.pdf"
+      "https://personel.bogazici.edu.tr/tr/announcements"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": null
+    "deferredUntil": "2026-12-11"
   },
   {
     "school": "Federal University of Rio Grande",
@@ -11726,11 +11681,13 @@
     "region": "asia",
     "jobsUrl": "https://www.kaust.edu.sa/en/about/faculty-positions",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed KAUST’s official faculty positions page. A current Faculty Positions in Computer Science opening is listed in the Computer, Electrical and Mathematical Science and Engineering Division with a 2026-10-31 deadline; the linked Interfolio detail needs a direct review before issue submission. Other academic divisions and research-staff vacancies were not fully checked.",
+    "summary": "Faculty openings page reviewed: added CS faculty call (Interfolio 192592, deadline 2027-01-31). ECE call (power electronics, robotics, digital ICs; Interfolio 192595) and AMCS/Statistics calls judged outside CS scope or not read in full; the Richtarik lab ML/OPT post is open until filled and not added.",
     "checkedUrls": [
-      "https://www.kaust.edu.sa/en/about/faculty-positions"
+      "https://www.kaust.edu.sa/en/about/faculty-positions",
+      "https://apply.interfolio.com/192592",
+      "https://apply.interfolio.com/192595"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11744,18 +11701,15 @@
     "region": "europe",
     "jobsUrl": "https://www.unl.pt/quero-trabalhar-na-nova/docentes/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed NOVA central teaching recruitment and FCT NOVA Computer Science opportunities. The 2025 six-position CS tenure-track call is expired; no current CS opening verified. Central pages span multiple schools and are not fully checked; recheck.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "not_found",
+    "summary": "Teaching-staff vacancies page returned HTTP 502 on 2026-12-01; retry later.",
     "checkedUrls": [
-      "https://www.unl.pt/quero-trabalhar-na-nova/",
-      "https://www.unl.pt/quero-trabalhar-na-nova/docentes/",
-      "https://www.di.fct.unl.pt/en/node/4071",
-      "https://www.di.fct.unl.pt/"
+      "https://www.unl.pt/quero-trabalhar-na-nova/docentes/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": null
+    "deferredUntil": "2026-12-11"
   },
   {
     "school": "University of Trento",
@@ -11765,9 +11719,9 @@
     "region": "europe",
     "jobsUrl": "https://www.disi.unitn.it/EoI-DISI-2026",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official DISI expression-of-interest call for two forthcoming Assistant/Associate Professor positions in computer architecture and systems, digital electronics, and cybersecurity. Deadline 2026-11-06; knowledge of Italian is not required. The EOI is a preliminary step before the competitive selection; confirm the final call before application. Other university pages not reviewed.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "complete",
+    "summary": "DISI 2026 Expression of Interest (tenure-track assistant / tenured associate professor in computing architectures, electronics, cybersecurity) closed 2026-11-09 (extended); a formal competitive call is expected to follow, so recheck for it.",
     "checkedUrls": [
       "https://www.disi.unitn.it/EoI-DISI-2026"
     ],
@@ -11783,12 +11737,11 @@
     "region": "europe",
     "jobsUrl": "https://cs.biu.ac.il/node/229",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official Department of Computer Science and Artificial Intelligence hiring page. Recruiting faculty at all ranks and in all CS research areas; deadline 2026-11-01, with late applications possibly considered. Other university hiring pages not reviewed.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "complete",
+    "summary": "CS and AI department recruiting page (updated 2026-08-27): faculty at all ranks and areas, submission deadline 2026-11-01 with late applications possibly considered. The deadline has passed, so no record added; recheck for a new cycle.",
     "checkedUrls": [
-      "https://cs.biu.ac.il/node/229",
-      "https://metafolio.org/"
+      "https://cs.biu.ac.il/node/229"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11821,15 +11774,11 @@
     "region": "europe",
     "jobsUrl": "https://ceng.metu.edu.tr/en/announcements/seeking-new-faculty",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed official Computer Engineering and Graduate School of Informatics hiring pages. Verified an open-ended assistant/associate faculty call in Computer Engineering (updated July 2, 2026) and a separate Cyber Security Assistant Professor opening restricted to Turkish citizens. Also found a METU Northern Cyprus Computer Engineering faculty call with rolling review; verify campus and eligibility before applying.",
+    "summary": "Computer Engineering announcement (dated 2026-02-07) seeks assistant or associate professors in any CS area, with no deadline stated; added as rolling. The university HR (pdb.metu.edu.tr) call with its dated deadline was not found.",
     "checkedUrls": [
-      "https://ceng.metu.edu.tr/en/announcements/seeking-new-faculty",
-      "https://ii.metu.edu.tr/announcement/cyber-security-department-assistant-professor-position-opening",
-      "https://ii.metu.edu.tr/system/files/open_faculty_positions_post_2026_19_02.pdf",
-      "https://app.ncc.metu.edu.tr/acadpos/drupal_ana_sayfa_baglanti.php?q=w2v2t2",
-      "https://ncc.metu.edu.tr/node/6159"
+      "https://ceng.metu.edu.tr/en/announcements/seeking-new-faculty"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11864,12 +11813,12 @@
     "region": "europe",
     "jobsUrl": "https://rptu.de/stellenangebote/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Search surfaced an official listing for two W3 CS professorships in Responsible AI and Social Computing, but its jobposting URL now returns 410 Gone. The source page may be stale; no active opening counted. Recheck the official RPTU jobs portal and CS faculty pages later.",
+    "summary": "RPTU portal lists 12 openings; added the W3 AI professorship with DFKI (Informatik, deadline 2027-01-17). Other listings were not all opened.",
     "checkedUrls": [
-      "https://jobs.rptu.de/jobposting/05f177c27014f1cd00e64fa20a06f0f99cd2b8ea",
-      "https://rptu.de/en/"
+      "https://rptu.de/stellenangebote/",
+      "https://jobs.rptu.de/jobposting/977d8d8faa53e5c473845f7bb7cd4f3174e576e20"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -17048,12 +16997,12 @@
     "region": "europe",
     "jobsUrl": "https://insait.ai/join-as-faculty/",
     "state": "checked",
-    "lastCheckedAt": "2026-10-27T23:30:00Z",
-    "outcome": "complete",
-    "summary": "Official faculty page describes a standing application route (tenure-track model) with no specific posting, area, or deadline; postdoc/PhD pages are general. No dated vacancy to record on 2026-10-27.",
+    "lastCheckedAt": "2026-12-01T23:30:00Z",
+    "outcome": "incomplete",
+    "summary": "Lead: Robot Learning tenure-track call (CRA board). insait.ai/faculty describes the tenure-track model but no dated posting; no record added. Recheck for an official posting.",
     "checkedUrls": [
-      "https://insait.ai/join-as-faculty/",
-      "https://insait.ai/phd-post-docs-research-scientists"
+      "https://insait.ai/faculty/",
+      "https://insait.ai/join-insait/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
