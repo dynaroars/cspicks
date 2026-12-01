@@ -6058,12 +6058,14 @@
     "facultyCount": 9,
     "jobsUrl": "https://www.nmt.edu/hr/employment.php",
     "state": "NM",
-    "lastCheckedAt": "2026-11-30T23:00:00Z",
+    "lastCheckedAt": "2026-11-20T12:00:00Z",
     "outcome": "complete",
-    "summary": "2026-11-30: HR employment page lists a tenure-track Assistant Professor in Computer Science (flyer, apply by Jan 15, 2027 for best consideration); the record sits under the duplicate school row 'New Mexico Institute of Mining and Technology' (nmt-asst-prof-cs-2027), lastSeenAt refreshed there. Other listings are ME/Materials/Mineral engineering.",
+    "summary": "HR Employment Opportunities page links a tenure-track Assistant Professor in Computer Science flyer (apply by Jan 15, 2027); added.",
     "checkedUrls": [
-      "https://www.nmt.edu/academics/compsci/index.php",
       "https://www.nmt.edu/hr/employment.php",
+      "https://www.nmt.edu/hr/Assistant%20Professor%20Compouter%20Science%201020626.pdf",
+      "https://www.nmt.edu/academics/interdisciplinary/Job_Opportunities.php",
+      "https://www.nmt.edu/academics/compsci/index.php",
       "https://www.nmt.edu/academicaffairs/staff.php"
     ],
     "deferredUntil": null,
@@ -19696,28 +19698,6 @@
     "deferredUntil": null,
     "csrankings": false,
     "kind": "masters"
-  },
-  {
-    "school": "New Mexico Institute of Mining and Technology",
-    "homepage": "https://www.nmt.edu/academics/cs/",
-    "facultyCount": 0,
-    "country": "US",
-    "region": "northamerica",
-    "jobsUrl": "https://www.nmt.edu/hr/employment.php",
-    "state": "NM",
-    "lastCheckedAt": "2026-11-20T12:00:00Z",
-    "outcome": "complete",
-    "summary": "HR Employment Opportunities page links a tenure-track Assistant Professor in Computer Science flyer (apply by Jan 15, 2027); added.",
-    "checkedUrls": [
-      "https://www.nmt.edu/hr/employment.php",
-      "https://www.nmt.edu/hr/Assistant%20Professor%20Compouter%20Science%201020626.pdf",
-      "https://www.nmt.edu/academics/interdisciplinary/Job_Opportunities.php"
-    ],
-    "relatedUnits": [],
-    "relatedCheckedAt": null,
-    "deferredUntil": null,
-    "csrankings": false,
-    "kind": "R2"
   },
   {
     "school": "Sam Houston State University",
