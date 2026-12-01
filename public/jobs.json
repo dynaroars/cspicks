@@ -1942,8 +1942,8 @@
     "id": "ttic-tenure-track-2026",
     "school": "TTI Chicago",
     "department": "Toyota Technological Institute at Chicago",
-    "title": "Computer Science faculty openings (tenure-track and research)",
-    "track": "research",
+    "title": "Tenure-track and tenured faculty positions",
+    "track": "tenure-track",
     "level": "open",
     "areas": [
       "robotics"
@@ -1955,7 +1955,7 @@
     "lastSeenAt": "2026-11-30",
     "url": "https://www.ttic.edu/faculty-hiring/",
     "visaSponsorship": "not-stated",
-    "summary": "Current TTIC faculty hiring page lists a broad tenure-track search, multiple three-year Research Assistant Professor positions, and visiting/senior faculty opportunities. RAP screening starts Oct 30; TT and RAP reviews continue until filled, but full consideration is not guaranteed after Dec 1.",
+    "summary": "Broad tenure-track assistant professor search in computer science, with particular interest in robotics and related areas, plus full or associate (tenured) professor openings. Reviews continue until positions are filled, but full review is not guaranteed for applications received after Dec 1. Research Assistant Professor openings are listed separately.",
     "source": "crawl",
     "verified": true,
     "country": "US",
@@ -9597,15 +9597,14 @@
     "city": "Rochester",
     "rolling": true,
     "postedDate": "2026-10-11",
-    "lastSeenAt": "2026-10-30",
+    "lastSeenAt": "2026-12-01",
     "url": "https://www.hajim.rochester.edu/ece/about/jobs.html",
     "visaSponsorship": "not-stated",
     "summary": "Current ECE listing seeks a recent PhD for GPU power side-channel measurement and analysis, with hardware security, CUDA/profiling, instrumentation, or applied ML experience preferred. Apply by email with a CV, brief research statement, and three references; review begins immediately and continues until filled.",
     "source": "crawl",
     "verified": true,
     "country": "US",
-    "addedAt": "2026-10-11",
-    "closedAt": "2026-11-30"
+    "addedAt": "2026-10-11"
   },
   {
     "id": "tcu-cs-assistant-professor-2026",
@@ -22349,7 +22348,9 @@
     "visaSponsorship": "not-stated",
     "summary": "Multiple tenure-track Assistant or Associate Professor positions at the West Lafayette and Indianapolis campuses; the department is interested in hiring in all areas of computer science, with particular focus on areas tied to the Purdue Computes initiative. PhD in CS, computer engineering or related field.",
     "deadline": null,
-    "postedDate": "2026-10-22"
+    "postedDate": "2026-10-22",
+    "reviewBegins": "2026-11-23",
+    "rolling": true
   },
   {
     "areas": [],
@@ -22370,7 +22371,9 @@
     "visaSponsorship": "not-stated",
     "summary": "Teaching-faculty position at the Assistant or Associate Teaching Professor level on the West Lafayette campus; PhD in CS or a related field and a documented teaching record required.",
     "deadline": null,
-    "postedDate": "2026-10-22"
+    "postedDate": "2026-10-22",
+    "reviewBegins": "2026-11-23",
+    "rolling": true
   },
   {
     "areas": [],
@@ -22391,7 +22394,9 @@
     "visaSponsorship": "not-stated",
     "summary": "Multiple teaching-faculty positions at the Assistant or Associate Teaching Professor level for Purdue's Indianapolis campus; PhD in CS or a related field and a documented teaching record required.",
     "deadline": null,
-    "postedDate": "2026-10-22"
+    "postedDate": "2026-10-23",
+    "reviewBegins": "2026-11-23",
+    "rolling": true
   },
   {
     "areas": [
@@ -22416,7 +22421,10 @@
     "visaSponsorship": "not-stated",
     "summary": "Tenure-track position in the School of Applied and Creative Computing at Purdue in Indianapolis, starting Fall 2027; open to all areas of applied computing, with interest in applied/agentic AI, cybersecurity, cyberinfrastructure and networking, and computing for health.",
     "deadline": null,
-    "startDate": "2027"
+    "startDate": "2027",
+    "postedDate": "2026-11-20",
+    "reviewBegins": "2026-12-20",
+    "rolling": true
   },
   {
     "areas": [
@@ -22445,7 +22453,9 @@
     "visaSponsorship": "not-stated",
     "summary": "Multiple open-rank tenured or tenure-track CS positions; candidates in all areas of computer science are welcome, including AI/ML, systems and security, databases, programming languages and software engineering, vision, robotics and HCI, and theory.",
     "deadline": null,
-    "postedDate": "2026-10-15"
+    "postedDate": "2026-10-15",
+    "reviewBegins": "2026-11-15",
+    "rolling": true
   },
   {
     "areas": [],
