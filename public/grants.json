@@ -449,7 +449,7 @@
     "featured": true,
     "addedAt": "2026-08-26",
     "citizenship": "us-citizen-or-pr",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-02"
   },
   {
     "id": "onr-cnr-fellows",
@@ -595,7 +595,7 @@
     "featured": true,
     "addedAt": "2026-08-26",
     "citizenship": "us-citizen",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-02"
   },
   {
     "id": "dod-smart-scholarship",
@@ -782,7 +782,7 @@
     "url": "https://research.google/programs-and-events/phd-fellowship/",
     "featured": true,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-02"
   },
   {
     "id": "google-research-scholar",
@@ -828,7 +828,7 @@
       "Faculty"
     ],
     "whoFor": "Full-time faculty at accredited academic institutions and permanent researchers at eligible non-profit research organizations",
-    "deadline": "November 11, 2026 at 11:59 PM PT (Fall 2026 cycle, extended from November 4; submission opened October 1; prior: May 13, 2026 Spring, November 12, 2025 Fall)",
+    "deadline": "November 11, 2026 at 11:59 PM PT (Fall 2026 cycle, closed; extended from November 4; submission opened October 1; next cycle dates not yet posted; prior: May 13, 2026 Spring, November 12, 2025 Fall)",
     "deadlineMonth": 11,
     "amount": "Track-specific unrestricted gifts and AWS credits; Fall 2026 examples: Agentic AI averages no more than $70,000 cash + $50,000 credits; Automated Reasoning up to $80,000 cash + $40,000 credits",
     "summary": "Provides unrestricted gifts and AWS compute credits to academic researchers. Fall 2026 tracks: Agentic AI, AI for Information Security, Amazon Security, Automated Reasoning, AWS Cryptography, Build on Trainium, Multilingual and Contextual AI Evaluation, On-Device Multimodal Perception, and Synthetic Data Generation for Multimodal Perception.",
@@ -850,7 +850,7 @@
     "url": "https://www.amazon.science/research-awards/call-for-proposals",
     "featured": true,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-02"
   },
   {
     "id": "amazon-phd-fellowship",
@@ -1059,7 +1059,7 @@
       "PhD Students"
     ],
     "whoFor": "Full-time PhD researchers in computing, engineering or related fields whose work is relevant to NVIDIA",
-    "deadline": "October 30, 2026, including recommendation letters (2027–2028 award; applications opened September 30, 2026)",
+    "deadline": "October 30, 2026, including recommendation letters (2027–2028 award; applications opened September 30, 2026; now closed, winners notified January 15, 2027)",
     "deadlineMonth": 10,
     "amount": "Up to $60,000 for stipend, tuition and mandatory fees, paid through the university + required in-person summer internship before the award year",
     "summary": "Supports doctoral students who are advancing GPU computing, computer graphics, parallel computing architecture, and accelerated machine learning systems.",
@@ -1082,7 +1082,7 @@
     "featured": true,
     "addedAt": "2026-08-26",
     "citizenship": "open",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-02"
   },
   {
     "id": "nvidia-hardware-grant",
@@ -3210,7 +3210,7 @@
         "note": "Second-round applicants only"
       }
     ],
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-02"
   },
   {
     "id": "jane-street-phd-fellowship",
@@ -3243,7 +3243,7 @@
     "featured": false,
     "addedAt": "2026-08-26",
     "citizenship": "open",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-02"
   },
   {
     "id": "ncwit-collegiate-award",

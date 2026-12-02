@@ -263,6 +263,69 @@
         "https://www.mozillafoundation.org/en/what-we-do/grantmaking/"
       ],
       "deferredUntil": "2027-01-13T23:00:00Z"
+    },
+    "onr-yip": {
+      "lastCheckedAt": "2026-12-02T12:00:00.000Z",
+      "outcome": "verified",
+      "summary": "FY27 NOFO N0001426SF004: due 2026-10-30 5 PM ET, $750K/3 yr, up to 25 awards confirmed.",
+      "checkedUrls": [
+        "https://www.onr.navy.mil/assets/2026-08/FY27-YIP-NOFO-N0001426SF004.pdf"
+      ],
+      "deferredUntil": null
+    },
+    "ndseg-fellowship": {
+      "lastCheckedAt": "2026-12-02T12:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Home page confirms FY2027 period Aug 3-Oct 30, 2026 5 PM ET; stipend amounts are on sub-pages, unchanged.",
+      "checkedUrls": [
+        "https://ndseg.sysplus.com/"
+      ],
+      "deferredUntil": null
+    },
+    "nvidia-graduate-fellowship": {
+      "lastCheckedAt": "2026-12-02T12:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Page: 2027-2028 applications closed; deadline Oct 30, 2026; up to $60,000; winners notified Jan 15, 2027.",
+      "checkedUrls": [
+        "https://research.nvidia.com/graduate-fellowships"
+      ],
+      "deferredUntil": null
+    },
+    "jane-street-phd-fellowship": {
+      "lastCheckedAt": "2026-12-02T12:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Deadline Nov 13, 2026 AoE; letters Dec 1; $50,000 stipend + tuition; $5,000 finalist confirmed.",
+      "checkedUrls": [
+        "https://www.janestreet.com/join-jane-street/programs-and-events/graduate-research-fellowship/"
+      ],
+      "deferredUntil": null
+    },
+    "amazon-research-awards": {
+      "lastCheckedAt": "2026-12-02T12:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Fall 2026 cycle listed as closed Nov 11; no next cycle dates posted.",
+      "checkedUrls": [
+        "https://www.amazon.science/research-awards/call-for-proposals"
+      ],
+      "deferredUntil": null
+    },
+    "google-phd-fellowship": {
+      "lastCheckedAt": "2026-12-02T12:00:00.000Z",
+      "outcome": "verified",
+      "summary": "2026 cycle Mar 5-Apr 30 closed; no 2027 dates; amounts match.",
+      "checkedUrls": [
+        "https://research.google/programs-and-events/phd-fellowship/"
+      ],
+      "deferredUntil": null
+    },
+    "two-sigma-phd-fellowship": {
+      "lastCheckedAt": "2026-12-02T12:00:00.000Z",
+      "outcome": "verified",
+      "summary": "2027 cycle closed; Sept 25 deadline, Nov 2 letters, $75,000/yr + $10,000 confirmed.",
+      "checkedUrls": [
+        "https://www.twosigma.com/graduate-students/phd-fellowships/"
+      ],
+      "deferredUntil": null
     }
   }
 }
