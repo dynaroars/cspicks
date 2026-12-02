@@ -1,4 +1,4 @@
-import { aoeDeadline, filterSchedule, formatCalendarDate } from './csconfs/schedule-data.js';
+import { filterSchedule, formatCalendarDate, submissionDeadline } from './csconfs/schedule-data.js';
 import { initAnalysis, refreshAnalysis, setAnalysisTarget } from './analysis.js';
 import { hideComparison, initComparison, isComparing, renderComparison, resolveComparison } from './comparison.js';
 import { getConferenceAreaMap, loadData, publicationMatchesConferenceSet, schoolAliases } from './data.js';
@@ -511,7 +511,7 @@ function deadlineExampleItems(query: string) {
   });
   const deadlines = groups.map(group => {
     const deadline = group
-      .map(conference => ({ conference, instant: aoeDeadline(conference.deadline) }))
+      .map(conference => ({ conference, instant: submissionDeadline(conference) }))
       .filter((item): item is { conference: ConferenceRecord, instant: number } => item.instant !== null && item.instant >= Date.now())
       .sort((a, b) => a.instant - b.instant)[0];
     return deadline ? { group, deadline } : null;

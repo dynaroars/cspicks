@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-import { aoeDeadline, conferenceStart, deadlineStatus, filterSchedule, formatCalendarDate, groupConferences, scheduleSuggestions } from '../../src/csconfs/schedule-data.js';
+import { abstractDeadline, aoeDeadline, conferenceStart, deadlineInstant, deadlineStatus, filterSchedule, formatCalendarDate, formatDeadlineTime, groupConferences, scheduleSuggestions, submissionDeadline } from '../../src/csconfs/schedule-data.js';
 import { renderScheduleCard } from '../../src/csconfs/schedule-render.js';
 import { buildSubmissionContent, conferenceSubmission } from '../../src/submission.js';
 test('conference schedules group cycles and filter by conference year, venue set, and area', () => {
@@ -32,6 +32,39 @@ test('conference schedule date handling preserves calendar dates and uses AoE', 
   assert.equal(formatCalendarDate('January 10-16, 2027'), 'January 10-16, 2027');
   assert.equal(deadlineStatus('TBD', Date.UTC(2026, 0, 1)).text, 'TBD');
   assert.equal(deadlineStatus('2026-01-01', Date.UTC(2026, 0, 3)).text, 'Passed');
+});
+
+test('a recorded cutoff time overrides the AoE default (OSDI 27 closed 17:59 EST)', () => {
+  const osdi = { name: 'OSDI', year: 2027, venueKeys: ['osdi'], abstractDeadline: '2026-12-01', deadline: '2026-12-08', deadlineTime: '17:59-05:00', date: 'July 7–9, 2027' };
+  assert.equal(abstractDeadline(osdi), Date.UTC(2026, 11, 1, 22, 59, 59, 999));
+  assert.equal(submissionDeadline(osdi), Date.UTC(2026, 11, 8, 22, 59, 59, 999));
+  assert.equal(deadlineInstant('2026-12-01', 'AoE'), aoeDeadline('2026-12-01'));
+  assert.equal(deadlineInstant('2026-12-01', null), aoeDeadline('2026-12-01'));
+  assert.equal(deadlineInstant('2026-12-01', '23:59Z'), Date.UTC(2026, 11, 1, 23, 59, 59, 999));
+  assert.equal(deadlineInstant('2026-12-01', '23:59+05:30'), Date.UTC(2026, 11, 1, 18, 29, 59, 999));
+  assert.equal(abstractDeadline({ ...osdi, abstractDeadlineTime: 'AoE' }), aoeDeadline('2026-12-01'));
+  assert.equal(formatDeadlineTime('17:59-05:00'), '17:59 UTC\u22125');
+  assert.equal(formatDeadlineTime('23:59+05:30'), '23:59 UTC+5:30');
+  assert.equal(formatDeadlineTime('23:59Z'), '23:59 UTC');
+  assert.equal(formatDeadlineTime(null), null);
+
+  // 23:30 UTC on Dec 1: past the real cutoff, though still Dec 1 everywhere west of UTC and open under AoE.
+  const afterCutoff = Date.UTC(2026, 11, 1, 23, 30);
+  assert.equal(deadlineStatus('2026-12-01', afterCutoff).className, 'is-urgent');
+  assert.equal(deadlineStatus(osdi.abstractDeadline, afterCutoff, osdi.deadlineTime).text, 'Passed');
+  const card = renderScheduleCard([osdi], afterCutoff);
+  assert.match(card, /<div class="is-passed"><dt>Abstract<\/dt>/);
+  assert.match(card, /17:59 UTC\u22125/);
+  assert.doesNotMatch(card, /AoE\?/);
+  assert.match(renderScheduleCard([{ ...osdi, deadlineTime: undefined }], afterCutoff), /AoE\?/);
+});
+
+test('deadline countdown counts hours in the last two days', () => {
+  const deadline = Date.UTC(2026, 11, 1, 22, 59, 59, 999);
+  assert.equal(deadlineStatus('2026-12-01', deadline - 5 * 3600000, '17:59-05:00').text, '5 hours left');
+  assert.equal(deadlineStatus('2026-12-01', deadline - 20 * 60000, '17:59-05:00').text, '20 min left');
+  assert.equal(deadlineStatus('2026-12-01', deadline - 47 * 3600000, '17:59-05:00').text, '47 hours left');
+  assert.equal(deadlineStatus('2026-12-01', deadline - 3 * 86400000, '17:59-05:00').text, '3 days left');
 });
 
 test('conference schedule suggestions include compound venue aliases', () => {

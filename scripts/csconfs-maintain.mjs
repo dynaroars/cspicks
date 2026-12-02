@@ -71,15 +71,18 @@ const SHARED_FIELDS = [
 ];
 const SOURCE_FIELDS = new Set([
   'edition', 'link', 'seriesLink', 'date', 'place', 'abstractDeadline', 'deadline',
-  'rebuttalDate', 'notificationDate', 'generalChair', 'programChair', 'estimated', 'verified',
+  'deadlineTime', 'abstractDeadlineTime', 'rebuttalDate', 'notificationDate', 'generalChair', 'programChair', 'estimated', 'verified',
 ]);
 const DATE_FIELDS = ['abstractDeadline', 'deadline', 'rebuttalDate', 'notificationDate'];
 const NULLABLE_STRING_FIELDS = [
   'seriesLink', 'date', 'place', 'abstractDeadline', 'deadline', 'rebuttalDate',
   'notificationDate', 'note', 'generalChair', 'programChair',
 ];
-// `other`/`area` mark curated venues outside the CSRankings/CORE sets; they are optional.
-const OPTIONAL_RECORD_FIELDS = new Set(['other', 'area']);
+// `other`/`area` mark curated venues outside the CSRankings/CORE sets; they are optional, as are the cutoff times
+// (missing = assumed AoE).
+const DEADLINE_TIME_FIELDS = ['deadlineTime', 'abstractDeadlineTime'];
+const DEADLINE_TIME = /^(?:AoE|([01]\d|2[0-3]):([0-5]\d)(Z|[+-](?:0\d|1[0-4]):[0-5]\d))$/;
+const OPTIONAL_RECORD_FIELDS = new Set(['other', 'area', ...DEADLINE_TIME_FIELDS]);
 const RECORD_FIELDS = new Set([
   'name', 'venueKeys', 'year', 'description', 'link', 'seriesLink', 'date', 'place',
   'abstractDeadline', 'deadline', 'rebuttalDate', 'notificationDate', 'note',
@@ -548,7 +551,7 @@ function researchSchema() {
 function researchPrompt(job, entries) {
   const currentYear = new Date().getUTCFullYear();
   const revision = job.lastValidationError ? `\n\nA previous proposal was rejected by deterministic validation:\n${job.lastValidationError}\n\nPrevious rejected result:\n${JSON.stringify(job.lastResearch, null, 2)}\n\nCorrect that issue using official evidence; do not merely explain it.` : '';
-  return `You are a read-only researcher maintaining one CS conference series.\n\nSeries: ${job.name}\nQueue reasons:\n${job.reasons.map((reason) => `- ${reason}`).join('\n')}\n\nLocal records:\n${JSON.stringify(entries, null, 2)}\n\nRead csconfs/AGENTS.md, csconfs/AGENT_RESEARCH_GUIDE.md, and csconfs/UPDATE_CONFERENCE_METADATA.md completely and follow them. Use live web research. Start from the stored official edition and series URLs, traverse official year navigation, validate adjacent-year URL patterns, then use domain-restricted or general search only to locate an official page. Third-party trackers are discovery leads, never evidence.\n\nAudit every local edition from ${currentYear} onward that is missing, estimated, unverified, suspicious, or likely to have changed. Also look for the next officially announced edition through ${currentYear + 2}; account for annual, alternating, or biennial cadence. Do not create an edition merely because a year is expected. Never project dates. Return not_found when no new official information exists, or incomplete when material official evidence conflicts or cannot be evaluated.\n\nFor each changed or newly confirmed edition, return a complete array of all submission-cycle records in recordsJson. Preserve name, venueKeys, description, historical acceptanceRate/submissions, and supported existing facts. Apply shared event, venue, link, and chair metadata consistently to every cycle. Use YYYY-MM-DD calendar dates without timezone conversion. Use null for unannounced facts. Set estimated false only when the submission schedule is officially confirmed, and verified true only when the important schedule facts have official support. Do not return unchanged editions.\n\nEach changed factual field must have a source entry pointing directly to the official page that supports it. Use field "edition" for proof that a newly added edition and year exist. checkedUrls should include every official page actually examined. You cannot edit files. Return only the required structured result.${revision}`;
+  return `You are a read-only researcher maintaining one CS conference series.\n\nSeries: ${job.name}\nQueue reasons:\n${job.reasons.map((reason) => `- ${reason}`).join('\n')}\n\nLocal records:\n${JSON.stringify(entries, null, 2)}\n\nRead csconfs/AGENTS.md, csconfs/AGENT_RESEARCH_GUIDE.md, and csconfs/UPDATE_CONFERENCE_METADATA.md completely and follow them. Use live web research. Start from the stored official edition and series URLs, traverse official year navigation, validate adjacent-year URL patterns, then use domain-restricted or general search only to locate an official page. Third-party trackers are discovery leads, never evidence.\n\nAudit every local edition from ${currentYear} onward that is missing, estimated, unverified, suspicious, or likely to have changed. Also look for the next officially announced edition through ${currentYear + 2}; account for annual, alternating, or biennial cadence. Do not create an edition merely because a year is expected. Never project dates. Return not_found when no new official information exists, or incomplete when material official evidence conflicts or cannot be evaluated.\n\nFor each changed or newly confirmed edition, return a complete array of all submission-cycle records in recordsJson. Preserve name, venueKeys, description, historical acceptanceRate/submissions, and supported existing facts. Apply shared event, venue, link, and chair metadata consistently to every cycle. Use YYYY-MM-DD calendar dates without timezone conversion. Record each deadline's cutoff time exactly as the CFP states it in deadlineTime (abstractDeadlineTime only when the abstract closes at a different time): \"AoE\" for Anywhere on Earth, otherwise the 24-hour time with the UTC offset the CFP gives, e.g. \"17:59-05:00\" for 5:59 pm EST or \"23:59Z\" for 23:59 UTC; null only when the CFP gives no time. The site reads a missing time as AoE, the latest possible cutoff. Use null for unannounced facts. Set estimated false only when the submission schedule is officially confirmed, and verified true only when the important schedule facts have official support. Do not return unchanged editions.\n\nEach changed factual field must have a source entry pointing directly to the official page that supports it. Use field "edition" for proof that a newly added edition and year exist. checkedUrls should include every official page actually examined. You cannot edit files. Return only the required structured result.${revision}`;
 }
 
 function parseJsonOutput(text) {
@@ -649,6 +652,10 @@ function recordValidationError(record) {
     const value = record[field];
     if (value !== null && value !== undefined && value !== 'TBD' && parseIsoDate(value) === null) return `${field} must be YYYY-MM-DD, TBD, or null`;
   }
+  for (const field of DEADLINE_TIME_FIELDS) {
+    const value = record[field];
+    if (value !== null && value !== undefined && (typeof value !== 'string' || !DEADLINE_TIME.test(value))) return `${field} must be "AoE", "HH:MMZ", "HH:MM±HH:MM", or null`;
+  }
   if (typeof record.estimated !== 'boolean' || typeof record.verified !== 'boolean') return 'estimated and verified must be booleans';
   if (record.estimated && record.verified) return 'an edition cannot be both estimated and verified';
   if (record.acceptanceRate !== null && record.acceptanceRate !== undefined && typeof record.acceptanceRate !== 'number') return 'acceptanceRate must be numeric or null';
@@ -738,7 +745,7 @@ export function proposalValidationError(research, targetName, conferences, {
       for (const record of proposal.records) {
         const old = byNote.get(record.note ?? null);
         if (!old) continue;
-        for (const field of [...DATE_FIELDS, 'seriesLink', 'date', 'place', 'generalChair', 'programChair']) {
+        for (const field of [...DATE_FIELDS, ...DEADLINE_TIME_FIELDS, 'seriesLink', 'date', 'place', 'generalChair', 'programChair']) {
           if (old[field] && old[field] !== 'TBD' && (!record[field] || record[field] === 'TBD')) return `${proposal.year}: cannot erase known ${field}`;
         }
         for (const field of ['acceptanceRate', 'submissions']) {

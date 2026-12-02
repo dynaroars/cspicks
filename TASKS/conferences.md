@@ -134,8 +134,25 @@ elsewhere. Check every field independently:
   venue, and chair metadata.
 
 Dates are calendar dates. Preserve them as `YYYY-MM-DD` without timezone
-conversion. A submission deadline is interpreted by the site as Anywhere on
-Earth unless the official page explicitly states another timezone.
+conversion, exactly as the CFP prints them.
+
+**Record every deadline's cutoff time.** `deadlineTime` holds the time the CFP
+gives for `deadline` (and for `abstractDeadline`, unless
+`abstractDeadlineTime` says the abstract closes at a different time):
+
+- `"AoE"` when the CFP says Anywhere on Earth / UTC-12;
+- otherwise the 24-hour wall-clock time with the UTC offset the CFP states:
+  `"17:59-05:00"` for "5:59 pm EST", `"23:59-07:00"` for "11:59 pm PDT",
+  `"23:59Z"` for "23:59 UTC". Use the offset in force on that date (EST vs
+  EDT); when the CFP prints both a local time and UTC, they must agree.
+- leave it out only when the CFP gives no time at all.
+
+A missing time is read as AoE, the latest possible cutoff, so a deadline that
+really closes earlier looks open for hours after it closed (OSDI '27 closed
+at 5:59 pm EST while the site still said open). USENIX venues (OSDI, NSDI,
+Security, ATC, FAST) and many IEEE/ACM venues close at a fixed local time,
+not AoE. `npm run lint:data` warns on verified upcoming editions without a
+`deadlineTime`.
 
 ## Staying on the official site
 
@@ -162,7 +179,7 @@ a different committee or CFP page. Return findings in this exact structure:
 CONF: <conference name>
 YEAR: <edition year>
 EDITION_URL: <validated official edition URL>
-FIELD: <date|place|abstractDeadline|deadline|rebuttalDate|notificationDate|generalChair|programChair|link|seriesLink>
+FIELD: <date|place|abstractDeadline|deadline|deadlineTime|abstractDeadlineTime|rebuttalDate|notificationDate|generalChair|programChair|link|seriesLink>
 CURRENT: <current local value or MISSING>
 VALUE: <confirmed value or NOT FOUND>
 SOURCE: <official page containing the value>
@@ -235,6 +252,7 @@ The principal fields are:
   "place": "Example City",
   "abstractDeadline": "2026-11-01",
   "deadline": "2026-11-08",
+  "deadlineTime": "AoE",
   "rebuttalDate": null,
   "notificationDate": "2027-02-01",
   "note": null,

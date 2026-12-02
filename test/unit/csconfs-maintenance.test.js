@@ -128,6 +128,18 @@ test('proposal validation accepts a sourced complete-edition deadline correction
   assert.equal(proposalValidationError(result(after), 'PLDI', before, { currentYear: 2026 }), null);
 });
 
+test('proposal validation checks deadline cutoff times: sourced, well-formed, never erased', () => {
+  const timed = record({ deadlineTime: '17:59-05:00' });
+  const sourced = (records) => result(records, { proposals: [{ ...result(records).proposals[0], sources: [
+    ...result(records).proposals[0].sources,
+    { field: 'deadlineTime', url: 'https://pldi27.sigplan.org/track/pldi-2027-pldi', evidence: 'Deadlines are 5:59 pm EST.' },
+  ] }] });
+  assert.equal(proposalValidationError(sourced([timed]), 'PLDI', [record()], { currentYear: 2026 }), null);
+  assert.match(proposalValidationError(result([timed]), 'PLDI', [record()], { currentYear: 2026 }), /changed deadlineTime has no official source/);
+  assert.match(proposalValidationError(sourced([record({ deadlineTime: '5:59 pm EST' })]), 'PLDI', [record()], { currentYear: 2026 }), /deadlineTime must be/);
+  assert.match(proposalValidationError(sourced([record()]), 'PLDI', [timed], { currentYear: 2026 }), /cannot erase known deadlineTime/);
+});
+
 test('proposal validation rejects unsourced changes and erasing known dates', () => {
   const before = [record()];
   const unsourced = result([record({ place: 'New York, NY, USA' })]);

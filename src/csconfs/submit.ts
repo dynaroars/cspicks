@@ -81,6 +81,11 @@ function renderForm() {
       </div>
 
       <div class="submit-grid">
+        <div class="submit-section"><label for="deadlineTime">Deadline cutoff time</label><input id="deadlineTime" name="deadlineTime" type="text" placeholder="AoE, or e.g. 17:59-05:00 for 5:59 pm EST" pattern="(?:AoE|(?:[01]\\d|2[0-3]):[0-5]\\d(?:Z|[+\\-](?:0\\d|1[0-4]):[0-5]\\d))"></div>
+        <div class="submit-section"><label for="abstractDeadlineTime">Abstract cutoff time (if different)</label><input id="abstractDeadlineTime" name="abstractDeadlineTime" type="text" placeholder="Same as above if blank" pattern="(?:AoE|(?:[01]\\d|2[0-3]):[0-5]\\d(?:Z|[+\\-](?:0\\d|1[0-4]):[0-5]\\d))"></div>
+      </div>
+
+      <div class="submit-grid">
         <div class="submit-section"><label for="generalChair">General chair(s)</label><input id="generalChair" name="generalChair" type="text"></div>
         <div class="submit-section"><label for="programChair">Program chair(s)</label><input id="programChair" name="programChair" type="text"></div>
       </div>
@@ -143,7 +148,7 @@ function entryLabel(entry: ConferenceRecord) {
 }
 
 function populateEntry(form: ConferenceForm, entry: ConferenceRecord) {
-  for (const field of ['name', 'year', 'description', 'link', 'seriesLink', 'date', 'place', 'abstractDeadline', 'deadline', 'rebuttalDate', 'notificationDate', 'note', 'generalChair', 'programChair']) {
+  for (const field of ['name', 'year', 'description', 'link', 'seriesLink', 'date', 'place', 'abstractDeadline', 'deadline', 'deadlineTime', 'abstractDeadlineTime', 'rebuttalDate', 'notificationDate', 'note', 'generalChair', 'programChair']) {
     inputField(form, field).value = text(entry[field as keyof ConferenceRecord]);
   }
   inputField(form, 'venueKeys').value = (entry.venueKeys || []).join(', ');
@@ -195,6 +200,8 @@ function buildSubmission(form: ConferenceForm) {
     place: nullable(value('place')),
     abstractDeadline: nullable(value('abstractDeadline')),
     deadline: nullable(value('deadline')),
+    deadlineTime: nullable(value('deadlineTime')),
+    abstractDeadlineTime: nullable(value('abstractDeadlineTime')),
     rebuttalDate: nullable(value('rebuttalDate')),
     notificationDate: nullable(value('notificationDate')),
     note: nullable(value('note')),

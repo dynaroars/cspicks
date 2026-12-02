@@ -39,7 +39,10 @@ function recordProblems(label, record, fields, checks) {
 
 const CONFERENCE_FIELDS = new Set(['name', 'venueKeys', 'year', 'description', 'link', 'seriesLink', 'date', 'place',
   'abstractDeadline', 'deadline', 'rebuttalDate', 'notificationDate', 'note', 'programChair', 'acceptanceRate', 'submissions',
-  'estimated', 'verified', 'generalChair', 'other', 'area']);
+  'estimated', 'verified', 'generalChair', 'other', 'area', 'deadlineTime', 'abstractDeadlineTime']);
+// Mirrors DEADLINE_TIME_PATTERN in src/csconfs/schedule-data.ts: "AoE", or "HH:MM" plus "Z" / "±HH:MM".
+const DEADLINE_TIME = /^(?:AoE|([01]\d|2[0-3]):([0-5]\d)(Z|[+-](?:0\d|1[0-4]):[0-5]\d))$/;
+const deadlineTimeOrNull = value => value === null || value === undefined || (typeof value === 'string' && DEADLINE_TIME.test(value));
 const REBUTTAL_RANGE = /^(\d{4}-\d{2}-\d{2})–(\d{4}-\d{2}-\d{2})$/;
 const stringOrNull = value => value === null || value === undefined || (typeof value === 'string' && value.length > 0);
 
@@ -60,6 +63,8 @@ export function conferenceProblems(conferences) {
       ['deadline (YYYY-MM-DD)', isDayOrNull(conf?.deadline)],
       ['rebuttalDate (YYYY-MM-DD or YYYY-MM-DD–YYYY-MM-DD)', isDayOrNull(conf?.rebuttalDate) || Boolean(rebuttal && isIsoDay(rebuttal[1]) && isIsoDay(rebuttal[2]))],
       ['notificationDate (YYYY-MM-DD)', isDayOrNull(conf?.notificationDate)],
+      ['deadlineTime ("AoE", "HH:MMZ", or "HH:MM±HH:MM")', deadlineTimeOrNull(conf?.deadlineTime)],
+      ['abstractDeadlineTime ("AoE", "HH:MMZ", or "HH:MM±HH:MM")', deadlineTimeOrNull(conf?.abstractDeadlineTime)],
       ['link', isUrlOrNull(conf?.link)],
       ['seriesLink', isUrlOrNull(conf?.seriesLink)],
       ['acceptanceRate (percent)', conf?.acceptanceRate === null || conf?.acceptanceRate === undefined || (typeof conf.acceptanceRate === 'number' && conf.acceptanceRate > 0 && conf.acceptanceRate <= 100)],
@@ -222,6 +227,11 @@ export function dataWarnings({ conferences = [], grants = [], sources = [], jobs
       .filter(([, value]) => isIsoDay(value));
     for (let index = 1; index < order.length; index++) {
       if (order[index][1] < order[index - 1][1]) warnings.push(`${label}: ${order[index][0]} ${order[index][1]} is before ${order[index - 1][0]} ${order[index - 1][1]}`);
+    }
+    // Without a time the site assumes AoE, the latest possible cutoff; OSDI '27 closed 13 hours earlier than that.
+    const today = now.toISOString().slice(0, 10);
+    if (conf.verified && !conf.deadlineTime && isIsoDay(conf.deadline) && conf.deadline >= today) {
+      warnings.push(`${label}: no deadlineTime; record the CFP's cutoff ("AoE" or e.g. "17:59-05:00") so the countdown isn't assumed AoE`);
     }
     for (const field of ['link', 'seriesLink']) if (String(conf[field] ?? '').startsWith('http://')) warnings.push(`${label}: ${field} is http (check for an https version)`);
   }

@@ -55,6 +55,9 @@ test('conference checks reject impossible dates, bad ranges, stray whitespace, t
   assert.deepEqual(conferenceProblems([conf({ deadlne: '2026-11-12' })]), ['PLDI 2027: unknown field deadlne']);
   assert.deepEqual(conferenceProblems([conf(), conf()]), ['PLDI 2027: duplicate name + year + note']);
   assert.match(conferenceProblems([conf({ acceptanceRate: 0.22 * 1000 })])[0], /acceptanceRate/);
+  assert.deepEqual(conferenceProblems([conf({ deadlineTime: 'AoE' }), conf({ note: 'b', deadlineTime: '17:59-05:00' }), conf({ note: 'c', deadlineTime: '23:59Z', abstractDeadlineTime: 'AoE' })]), []);
+  assert.match(conferenceProblems([conf({ deadlineTime: '5:59 pm EST' })])[0], /deadlineTime/);
+  assert.match(conferenceProblems([conf({ abstractDeadlineTime: '23:59' })])[0], /abstractDeadlineTime/);
 });
 
 const grant = overrides => ({
@@ -115,10 +118,12 @@ test('warnings flag likely wrong-school links, duplicate postings, out-of-order 
   });
   const has = pattern => assert.ok(warnings.some(line => pattern.test(line)), `${pattern} in\n${warnings.join('\n')}`);
   has(/PLDI 2027: notificationDate 2026-10-01 is before rebuttalDate/);
+  has(/PLDI 2027: no deadlineTime/);
   has(/grants.json g: newest date in deadline is 2023/);
   has(/grants.json n: text says the program is not offered/);
   has(/HUST: jobsUrl is on \.vn/);
   has(/Example U: same homepage as Copy U/);
   has(/jobs.json a \/ b:/);
   assert.ok(!warnings.some(line => /FAU/.test(line) || /\/ c:/.test(line)), warnings.join('\n'));
+  assert.ok(!dataWarnings({ now, conferences: [conf({ deadlineTime: 'AoE' })] }).some(line => /deadlineTime/.test(line)));
 });
