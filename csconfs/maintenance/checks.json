@@ -22,14 +22,22 @@
       "proposals": []
     },
     "CCC": {
-      "lastCheckedAt": "2026-11-22T20:05:09.000Z",
-      "outcome": "incomplete",
-      "summary": "CCC 2027 site confirms July 19-22 2027, Seattle; no deadlines announced. No change.",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "outcome": "complete",
+      "summary": "CCC 2027 site states Seattle, July 19-22 2027 and submission deadline Feb 5 2027; notification not stated.",
       "checkedUrls": [
         "https://computationalcomplexity.org/"
       ],
-      "deferredUntil": "2026-11-29T20:05:09.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://computationalcomplexity.org/"
+          ]
+        }
+      ]
     },
     "CHES": {
       "lastCheckedAt": "2026-11-24T20:30:00.000Z",
@@ -356,33 +364,32 @@
       "proposals": []
     },
     "FAST": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "not_found",
-      "summary": "FAST 28 page confirms Feb 28-Mar 1 2028 and Grand Hyatt Seattle; no CFP, deadlines or chairs yet.",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "outcome": "incomplete",
+      "summary": "FAST '28 page: Feb 28-Mar 1 2028 Grand Hyatt Seattle, spring deadline Mar 16 2027, co-chairs Ali R. Butt and Danny Harnik; fall cycle and PC TBA.",
       "checkedUrls": [
         "https://www.usenix.org/conference/fast28"
       ],
-      "deferredUntil": "2026-11-29T20:04:52.954Z",
-      "proposals": []
-    },
-    "ICML": {
-      "lastCheckedAt": "2026-11-22T20:05:09.000Z",
-      "outcome": "incomplete",
-      "summary": "ICML 2027 key dates confirm Rio de Janeiro, Jul 31-Aug 6, abstract Jan 14, paper Jan 22, notification May 3; chairs and rebuttal dates not listed. 2028 not announced.",
-      "checkedUrls": [
-        "https://icml.cc/Conferences/2027",
-        "https://icml.cc/Conferences/2027/Dates"
-      ],
-      "deferredUntil": "2026-11-29T20:05:09.000Z",
+      "deferredUntil": "2026-12-08T20:04:58.806Z",
       "proposals": [
         {
           "action": "update",
-          "year": 2027,
+          "year": 2028,
           "sources": [
-            "https://icml.cc/Conferences/2027/Dates"
+            "https://www.usenix.org/conference/fast28"
           ]
         }
       ]
+    },
+    "ICML": {
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "outcome": "not_found",
+      "summary": "icml.cc has no ICML 2028 information; ICML 2027 data already matches the official page.",
+      "checkedUrls": [
+        "https://icml.cc/"
+      ],
+      "deferredUntil": "2026-12-22T20:04:58.806Z",
+      "proposals": []
     },
     "IJCAI": {
       "lastCheckedAt": "2026-11-12T20:10:00.000Z",
@@ -395,13 +402,14 @@
       "proposals": []
     },
     "ISSTA": {
-      "lastCheckedAt": "2026-11-05T20:00:00.000Z",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
       "outcome": "not_found",
-      "summary": "ISSTA 2028 official page (conf.researchr.org/home/issta-2028) returned 404; no official dates/deadlines found. Record unchanged.",
+      "summary": "conf.researchr.org/home/issta-2028 returns 404; issta.org lists Shanghai and chairs only, no dates or deadlines.",
       "checkedUrls": [
-        "https://conf.researchr.org/home/issta-2028"
+        "https://conf.researchr.org/home/issta-2028",
+        "https://www.issta.org/"
       ],
-      "deferredUntil": "2026-11-26T20:00:00.000Z",
+      "deferredUntil": "2026-12-22T20:04:58.806Z",
       "proposals": []
     },
     "NeurIPS": {
@@ -415,13 +423,13 @@
       "proposals": []
     },
     "SIGMOD": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
       "outcome": "not_found",
-      "summary": "sigmod.org lists SIGMOD/PODS 2027 as latest; no SIGMOD 2028 information published.",
+      "summary": "sigmod.org lists SIGMOD/PODS 2027 as next; no 2028 information.",
       "checkedUrls": [
         "https://sigmod.org/"
       ],
-      "deferredUntil": "2026-11-29T20:04:52.954Z",
+      "deferredUntil": "2026-12-22T20:04:58.806Z",
       "proposals": []
     },
     "SOSP": {
@@ -496,13 +504,13 @@
       ]
     },
     "ICWSM": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "not_found",
-      "summary": "ICWSM 2027 site names Edinburgh, Scotland; conference dates, deadlines and chairs not published there. Stored deadlines remain unverified by the page.",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "outcome": "incomplete",
+      "summary": "icwsm.org/2027 home lists Edinburgh only; dates, deadlines, chairs not on the fetched page.",
       "checkedUrls": [
         "https://www.icwsm.org/2027/"
       ],
-      "deferredUntil": "2026-11-29T20:04:52.954Z",
+      "deferredUntil": "2026-12-08T20:04:58.806Z",
       "proposals": []
     },
     "MICRO": {
@@ -556,33 +564,33 @@
       "proposals": []
     },
     "NDSS": {
-      "lastCheckedAt": "2026-11-05T20:00:00.000Z",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
       "outcome": "not_found",
-      "summary": "NDSS 2028 page (ndss-symposium.org/ndss2028/) returned 404; nothing official to confirm. Record stays estimated/unverified.",
+      "summary": "ndss-symposium.org has no NDSS 2028 information; 2027 (Seoul, Mar 22-26) matches stored data.",
       "checkedUrls": [
-        "https://www.ndss-symposium.org/ndss2028/"
+        "https://www.ndss-symposium.org/"
       ],
-      "deferredUntil": "2026-11-26T20:00:00.000Z",
+      "deferredUntil": "2026-12-22T20:04:58.806Z",
       "proposals": []
     },
     "PLDI": {
-      "lastCheckedAt": "2026-11-05T20:00:00.000Z",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
       "outcome": "not_found",
-      "summary": "sigplan.org PLDI page only served a bot-verification wall; PLDI 2028 facts unverified, record unchanged.",
+      "summary": "sigplan.org PLDI page lists no PLDI 2028 details.",
       "checkedUrls": [
         "https://sigplan.org/Conferences/PLDI/"
       ],
-      "deferredUntil": "2026-11-26T20:00:00.000Z",
+      "deferredUntil": "2026-12-22T20:04:58.806Z",
       "proposals": []
     },
     "POPL": {
-      "lastCheckedAt": "2026-11-05T20:00:00.000Z",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
       "outcome": "not_found",
-      "summary": "sigplan.org POPL page only served a bot-verification wall; POPL 2028 facts unverified, record unchanged.",
+      "summary": "sigplan.org POPL page lists no POPL 2028 details.",
       "checkedUrls": [
         "https://sigplan.org/Conferences/POPL/"
       ],
-      "deferredUntil": "2026-11-26T20:00:00.000Z",
+      "deferredUntil": "2026-12-22T20:04:58.806Z",
       "proposals": []
     },
     "PODC": {
@@ -649,23 +657,23 @@
       "proposals": []
     },
     "TACAS": {
-      "lastCheckedAt": "2026-11-05T20:00:00.000Z",
-      "outcome": "not_found",
-      "summary": "ETAPS 2028 (Karlsruhe, Apr 2-7 2028) confirmed; TACAS-specific dates, chairs and deadlines not announced. Record unchanged.",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "outcome": "incomplete",
+      "summary": "etaps.org/2028 confirms ETAPS Karlsruhe Apr 2-7 2028; no TACAS-specific dates, deadlines or chairs.",
       "checkedUrls": [
         "https://etaps.org/2028/"
       ],
-      "deferredUntil": "2026-11-26T20:00:00.000Z",
+      "deferredUntil": "2026-12-08T20:04:58.806Z",
       "proposals": []
     },
     "WWW": {
-      "lastCheckedAt": "2026-11-05T20:00:00.000Z",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
       "outcome": "not_found",
-      "summary": "thewebconf.org lists Edmonton, date TBD for 2028; no deadlines or chairs. Record already matches.",
+      "summary": "thewebconf.org lists 2028 Edmonton with date TBD; no deadlines or chairs.",
       "checkedUrls": [
         "https://thewebconf.org/"
       ],
-      "deferredUntil": "2026-11-26T20:00:00.000Z",
+      "deferredUntil": "2026-12-22T20:04:58.806Z",
       "proposals": []
     },
     "ACM ATC": {
@@ -1080,13 +1088,13 @@
       "proposals": []
     },
     "ESORICS": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "not_found",
-      "summary": "ESORICS 2027 site confirms Sep 13-17 2027 (main Sep 13-15) at University of Vienna; no deadlines, notifications or chairs published. Record stays estimated/unverified.",
+      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "outcome": "incomplete",
+      "summary": "esorics2027.org confirms Vienna, Sep 13-17 2027; no deadlines, notifications, or chairs published yet.",
       "checkedUrls": [
         "https://www.esorics2027.org"
       ],
-      "deferredUntil": "2026-11-29T20:04:52.954Z",
+      "deferredUntil": "2026-12-08T20:04:58.806Z",
       "proposals": []
     },
     "FOCS": {
