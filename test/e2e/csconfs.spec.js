@@ -39,6 +39,19 @@ test('CS Confs reuses search behavior and defaults to this and next conference y
   await expect(page).toHaveURL(/q=Security/);
 });
 
+test('CS Confs toggles between upcoming and past conferences', async ({ page }) => {
+  await page.goto('./csconfs.html');
+  const toggle = page.getByRole('button', { name: 'Show past conferences' });
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(page.locator('#csconfs-search')).toHaveAttribute('data-query', 'deadline: past');
+  await expect(page.locator('#csconfs-status')).toContainText('past conference');
+  await expect(page).toHaveURL(/deadline/);
+  await page.getByRole('button', { name: 'Show upcoming conferences' }).click();
+  await expect(page.locator('#csconfs-search')).toHaveAttribute('data-query', '');
+  await expect(page.locator('#csconfs-status')).toContainText('upcoming conference');
+});
+
 test('CS Confs submission page prefills an existing entry and offers email or GitHub delivery', async ({ page }) => {
   await page.goto('./csconfs-submit.html');
   await page.getByLabel('Correct an existing entry').check();

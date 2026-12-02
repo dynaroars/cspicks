@@ -321,6 +321,9 @@ export interface ConferenceRecord {
   place?: string | null;
   abstractDeadline?: string | null;
   deadline?: string | null;
+  /** Cutoff time of `deadline` (and of `abstractDeadline` unless it has its own): "AoE", "17:59-05:00", or "23:59Z". Missing = assumed AoE. */
+  deadlineTime?: string | null;
+  abstractDeadlineTime?: string | null;
   rebuttalDate?: string | null;
   notificationDate?: string | null;
   note?: string | null;

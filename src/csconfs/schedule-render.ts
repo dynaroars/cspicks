@@ -1,26 +1,42 @@
 import { resultActions } from '../result-actions.js';
 import { countryFlag, escapeHtml, safeExternalUrl } from '../shared.js';
-import { conferenceAreas, conferenceTags, deadlineStatus, formatCalendarDate } from './schedule-data.js';
+import { conferenceAreas, conferenceTags, deadlineStatus, formatCalendarDate, formatDeadlineTime } from './schedule-data.js';
 import { areaLabels } from '../shared.js';
 import { parsePlace } from './place.js';
 import { favoriteToggleButton } from '../favorites.js';
 import type { ConferenceGroup, ConferenceRecord } from '../types.js';
 
+const UNCONFIRMED_TIME_TITLE = 'Cutoff time not recorded, so this assumes Anywhere on Earth (the latest possible). Check the CFP: many deadlines close earlier.';
+
+// Submission-type dates carry their cutoff time; "AoE?" flags one the record has not confirmed.
+function deadlineLabel(raw: string | null | undefined, time: string | null | undefined, instant: number | null) {
+  const date = formatCalendarDate(raw);
+  if (!date || instant === null) return escapeHtml(date);
+  const shown = formatDeadlineTime(time);
+  if (!shown) return `${escapeHtml(date)} <span class="schedule-deadline-time is-unconfirmed" title="${escapeHtml(UNCONFIRMED_TIME_TITLE)}">AoE?</span>`;
+  const local = new Date(instant).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return `${escapeHtml(date)} <span class="schedule-deadline-time" title="${escapeHtml(`Closes ${local} your time`)}">${escapeHtml(shown)}</span>`;
+}
+
 function renderCycle(conf: ConferenceRecord, now: number, showLabel: boolean) {
-  const status = deadlineStatus(conf.deadline, now);
+  const status = deadlineStatus(conf.deadline, now, conf.deadlineTime);
+  const abstractTime = conf.abstractDeadlineTime ?? conf.deadlineTime;
   const dates = ([
-    ['Abstract', conf.abstractDeadline],
-    ['Submission', conf.deadline],
-    ['Rebuttal', conf.rebuttalDate],
-    ['Notification', conf.notificationDate]
+    ['Abstract', conf.abstractDeadline, abstractTime, true],
+    ['Submission', conf.deadline, conf.deadlineTime, true],
+    ['Rebuttal', conf.rebuttalDate, null, false],
+    ['Notification', conf.notificationDate, null, false]
   ] as const)
-    .map(([label, raw]) => [label, formatCalendarDate(raw), deadlineStatus(raw, now)] as const)
+    .map(([label, raw, time, timed]) => {
+      const dateStatus = deadlineStatus(raw, now, time);
+      return [label, timed ? deadlineLabel(raw, time, dateStatus.instant) : escapeHtml(formatCalendarDate(raw)), dateStatus] as const;
+    })
     .filter(([, value]) => value);
   return `<div class="schedule-cycle">
     ${showLabel && conf.note ? `<strong class="schedule-cycle-label">${escapeHtml(conf.note)}</strong>` : ''}
     <span class="schedule-countdown ${status.className}">${escapeHtml(status.text)}</span>
     ${dates.length ? `<dl class="schedule-dates">${dates.map(([label, value, dateStatus]) =>
-      `<div${dateStatus.className === 'is-passed' ? ' class="is-passed"' : ''}><dt>${label}</dt><dd>${escapeHtml(value)}${dateStatus.instant !== null
+      `<div${dateStatus.className === 'is-passed' ? ' class="is-passed"' : ''}><dt>${label}</dt><dd>${value}${dateStatus.instant !== null
         ? ` <span class="schedule-countdown schedule-date-remaining ${dateStatus.className}">${escapeHtml(dateStatus.text)}</span>`
         : ''}</dd></div>`).join('')}</dl>` : '<p class="schedule-tbd">Submission timeline TBD</p>'}
   </div>`;
@@ -49,7 +65,7 @@ export function renderScheduleCard(group: ConferenceGroup, now = Date.now(), isF
       : ''
   ].filter(Boolean);
   const cycleOrder = (conf: ConferenceRecord): [number, number] => {
-    const status = deadlineStatus(conf.deadline, now);
+    const status = deadlineStatus(conf.deadline, now, conf.deadlineTime);
     if (status.instant !== null && status.instant >= now) return [0, status.instant];
     if (status.instant === null) return [1, 0];
     return [2, -status.instant];

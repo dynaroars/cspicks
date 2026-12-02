@@ -3,7 +3,7 @@ import { rankSuggestions } from '../suggestion-box.js';
 import { initTooltipPositioning } from '../tooltip-position.js';
 import { SITE_NAME, updatePageMeta } from '../seo.js';
 import { createFavoritesStore, onFavoriteChange, onlyFavorites, prioritizeFavorites, wantsFavoritesOnly, wireFavoriteToggles } from '../favorites.js';
-import { keywordValue, parseKeywordQuery, restoreKeywordQuery } from '../search-keywords.js';
+import { keywordValue, parseKeywordQuery, restoreKeywordQuery, setQueryKeyword } from '../search-keywords.js';
 import { createSearchControls, focusSearchOnLoad, renderSearchExamples as renderExampleChips, sample, searchChoices, updateSearchUrl } from '../search-controls.js';
 import { areaLabels } from '../shared.js';
 import { parsePlace } from './place.js';
@@ -53,12 +53,29 @@ function render() {
   const favoriteIdOf = (group: typeof matched[number]) => `${group[0].name} ${group[0].year}`;
   const groups = favoritesOnly ? onlyFavorites(matched, favoriteIdOf, favorites) : prioritizeFavorites(matched, favoriteIdOf, favorites);
   results.innerHTML = groups.map(group => renderScheduleCard(group, Date.now(), favorites.isFavorite)).join('');
-  const suffix = mode === 'upcoming' ? ' upcoming' : mode === 'open' ? ' open-deadline' : mode === 'passed' ? ' past-deadline, still ahead' : '';
+  const suffix = mode === 'upcoming' ? ' upcoming' : mode === 'open' ? ' open-deadline' : mode === 'passed' ? ' past-deadline, still ahead' : mode === 'past' ? ' past' : '';
   status.textContent = groups.length
     ? `${groups.length} matching${suffix} conference${groups.length === 1 ? '' : 's'}`
     : favoritesOnly ? 'No starred conferences match. Star a conference with the ☆ button, or clear “favorites: only” from search.' : `No conferences match these years, venue set, and search terms.`;
+  if (mode === 'past' && filters.startYear >= currentYear) status.append(' (widen Conference years for earlier editions)');
+  status.append(' · ', pastToggle(mode));
   document.getElementById('csconfs-count')!.textContent = `${groups.length} conferences during`;
   updateUrl();
+}
+
+/** One-click switch between the default upcoming view and held conferences (`deadline: past`). */
+function pastToggle(mode: DeadlineMode) {
+  const showingPast = mode === 'past' || mode === 'all';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'csconfs-past-toggle';
+  button.textContent = showingPast ? 'Show upcoming conferences' : 'Show past conferences';
+  button.addEventListener('click', () => {
+    input.value = setQueryKeyword(input.value, 'deadline', showingPast ? [] : ['past'], CSCONFS_KEYWORD_SPECS);
+    render();
+    renderExamples();
+  });
+  return button;
 }
 
 function buildSuggestions() {

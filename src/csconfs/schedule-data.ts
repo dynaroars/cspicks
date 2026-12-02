@@ -10,7 +10,7 @@ import type { ConferenceGroup, ConferenceRecord } from '../types.js';
 export const CSCONFS_KEYWORD_SPECS: KeywordSpec[] = [
   { key: 'loc', aliases: ['location', 'country'], example: 'loc: europe', description: 'Country, US state, region (Europe, Asia, …) or city the conference is held in' },
   { key: 'area', aliases: ['topic'], example: 'area: security', description: 'Research area the conference covers' },
-  { key: 'deadline', example: 'deadline: passed', description: '"upcoming" (default), "open" (deadline still ahead), "passed" (deadline over, conference still ahead), or "all" (include past conferences)' },
+  { key: 'deadline', example: 'deadline: passed', description: '"upcoming" (default), "open" (deadline still ahead), "passed" (deadline over, conference still ahead), "past" (conference already held), or "all" (everything)' },
   { key: 'verified', aliases: ['status'], example: 'verified: yes', description: '"yes" for reviewed listings, "no" for unverified/estimated ones' },
   FAVORITES_KEYWORD_SPEC
 ];
@@ -30,9 +30,50 @@ function calendarParts(value: unknown): [number, number, number] | null {
   return null;
 }
 
-export function aoeDeadline(value: unknown) {
+/**
+ * A deadline's cutoff time as the CFP states it: `"AoE"` (Anywhere on Earth, UTC-12), or a 24-hour wall-clock time
+ * with its UTC offset, `"17:59-05:00"` / `"23:59Z"`. Records without one are read as AoE, the latest possible
+ * cutoff, so a missing time can make a deadline look open for up to a day after it closed (OSDI '27 closed at
+ * 17:59 EST); TASKS/conferences.md asks for the time on every verified edition.
+ */
+export const DEADLINE_TIME_PATTERN = /^(?:AoE|([01]\d|2[0-3]):([0-5]\d)(Z|[+-](?:0\d|1[0-4]):[0-5]\d))$/;
+
+/** The last millisecond a deadline is open: the stated minute in its own offset, or 23:59:59 AoE when none is given. */
+export function deadlineInstant(value: unknown, time?: string | null) {
   const parts = calendarParts(value);
-  return parts ? Date.UTC(parts[0], parts[1] - 1, parts[2] + 1, 11, 59, 59, 999) : null;
+  if (!parts) return null;
+  const match = time ? DEADLINE_TIME_PATTERN.exec(time) : null;
+  if (!match?.[1]) return Date.UTC(parts[0], parts[1] - 1, parts[2] + 1, 11, 59, 59, 999);
+  const offset = match[3]!;
+  const offsetMinutes = offset === 'Z' ? 0
+    : (offset[0] === '-' ? -1 : 1) * (Number(offset.slice(1, 3)) * 60 + Number(offset.slice(4, 6)));
+  return Date.UTC(parts[0], parts[1] - 1, parts[2], Number(match[1]), Number(match[2]), 59, 999) - offsetMinutes * 60000;
+}
+
+export function aoeDeadline(value: unknown) {
+  return deadlineInstant(value, null);
+}
+
+/** The main submission deadline of one cycle, honoring its recorded cutoff time. */
+export function submissionDeadline(conf: ConferenceRecord) {
+  return deadlineInstant(conf.deadline, conf.deadlineTime);
+}
+
+/** The abstract deadline of one cycle; it shares the submission cutoff time unless it has its own. */
+export function abstractDeadline(conf: ConferenceRecord) {
+  return deadlineInstant(conf.abstractDeadline, conf.abstractDeadlineTime ?? conf.deadlineTime);
+}
+
+/** "17:59 UTC−5", "23:59 UTC", "AoE", or null when the record states no cutoff time. */
+export function formatDeadlineTime(time?: string | null) {
+  if (time === 'AoE') return 'AoE';
+  const match = time ? DEADLINE_TIME_PATTERN.exec(time) : null;
+  if (!match?.[1]) return null;
+  const offset = match[3]!;
+  if (offset === 'Z') return `${match[1]}:${match[2]} UTC`;
+  const hours = Number(offset.slice(1, 3));
+  const minutes = offset.slice(4, 6);
+  return `${match[1]}:${match[2]} UTC${offset[0] === '-' ? '\u2212' : '+'}${hours}${minutes === '00' ? '' : `:${minutes}`}`;
 }
 
 export function conferenceStart(value: unknown, fallbackYear: number) {
@@ -60,12 +101,15 @@ export function formatCalendarDate(value: unknown): string {
     .format(new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])));
 }
 
-export function deadlineStatus(value: unknown, now = Date.now()) {
-  const instant = aoeDeadline(value);
+export function deadlineStatus(value: unknown, now = Date.now(), time?: string | null) {
+  const instant = deadlineInstant(value, time);
   if (instant === null) return { text: 'TBD', className: 'is-tbd', instant: null };
   if (instant < now) return { text: 'Passed', className: 'is-passed', instant };
+  // Inside the last two days, count hours: "1 day left" used to cover anything up to 24 hours.
+  const hours = Math.floor((instant - now) / 3600000);
+  if (hours < 1) return { text: `${Math.max(1, Math.floor((instant - now) / 60000))} min left`, className: 'is-urgent', instant };
+  if (hours < 48) return { text: `${hours} hour${hours === 1 ? '' : 's'} left`, className: 'is-urgent', instant };
   const days = Math.ceil((instant - now) / DAY);
-  if (days === 0) return { text: 'Closes today (AoE)', className: 'is-urgent', instant };
   return {
     text: `${days} day${days === 1 ? '' : 's'} left`,
     className: days <= 7 ? 'is-urgent' : days <= 30 ? 'is-soon' : '',
@@ -110,12 +154,12 @@ export function groupConferences(conferences: ConferenceRecord[]) {
   return [...grouped.values()] as ConferenceGroup[];
 }
 
-export type DeadlineMode = 'upcoming' | 'open' | 'passed' | 'all';
-export const DEADLINE_MODES: DeadlineMode[] = ['upcoming', 'open', 'passed', 'all'];
+export type DeadlineMode = 'upcoming' | 'open' | 'passed' | 'past' | 'all';
+export const DEADLINE_MODES: DeadlineMode[] = ['upcoming', 'open', 'passed', 'past', 'all'];
 
 function hasOpenDeadline(group: ConferenceGroup, now: number) {
   return group.some(conf => {
-    const deadline = aoeDeadline(conf.deadline);
+    const deadline = submissionDeadline(conf);
     return deadline !== null && deadline >= now;
   });
 }
@@ -123,7 +167,7 @@ function hasOpenDeadline(group: ConferenceGroup, now: number) {
 // Main-track deadline is over (at least one known, none still ahead) but the conference itself
 // has not started yet: too late to submit, still worth planning to attend.
 function isPassedButAhead(group: ConferenceGroup, now: number) {
-  if (hasOpenDeadline(group, now) || !group.some(conf => aoeDeadline(conf.deadline) !== null)) return false;
+  if (hasOpenDeadline(group, now) || !group.some(conf => submissionDeadline(conf) !== null)) return false;
   const event = conferenceStart(group[0].date, group[0].year);
   return event !== null && event >= now;
 }
@@ -132,12 +176,13 @@ function matchesDeadline(group: ConferenceGroup, mode: DeadlineMode, now: number
   if (mode === 'all') return true;
   if (mode === 'open') return hasOpenDeadline(group, now);
   if (mode === 'passed') return isPassedButAhead(group, now);
+  if (mode === 'past') return !isUpcoming(group, now);
   return isUpcoming(group, now);
 }
 
 function isUpcoming(group: ConferenceGroup, now: number) {
   if (group.some(conf => {
-    const deadline = aoeDeadline(conf.deadline);
+    const deadline = submissionDeadline(conf);
     return deadline !== null && deadline >= now;
   })) return true;
   const event = conferenceStart(group[0].date, group[0].year);
@@ -146,7 +191,7 @@ function isUpcoming(group: ConferenceGroup, now: number) {
 }
 
 function nextDeadline(group: ConferenceGroup, now: number) {
-  return Math.min(...group.map(conf => aoeDeadline(conf.deadline))
+  return Math.min(...group.map(conf => submissionDeadline(conf))
     .filter((value): value is number => value !== null && value >= now));
 }
 
@@ -196,6 +241,8 @@ export function filterSchedule(conferences: ConferenceRecord[], {
   const normalized = rest.trim().toLowerCase();
   const typedMode = filters.deadline?.[0] as DeadlineMode | undefined;
   const mode: DeadlineMode = typedMode && DEADLINE_MODES.includes(typedMode) ? typedMode : deadline ?? (upcomingOnly ? 'upcoming' : 'all');
+  // Past-only views read like an archive: most recently held first.
+  const newestFirst = mode === 'past' && (filters.deadline?.length ?? 0) <= 1;
   return groupConferences(conferences)
     .filter(group => group[0].year >= startYear && group[0].year <= endYear)
     .filter(group => matchesConferenceSet(group[0], confSet))
@@ -207,6 +254,11 @@ export function filterSchedule(conferences: ConferenceRecord[], {
       ? matchesKeywordOptions(filters.deadline, value => DEADLINE_MODES.includes(value as DeadlineMode) && matchesDeadline(group, value as DeadlineMode, now))
       : matchesDeadline(group, mode, now))
     .sort((a, b) => {
+      if (newestFirst) {
+        const heldA = conferenceStart(a[0].date, a[0].year) ?? Date.UTC(a[0].year, 0, 1);
+        const heldB = conferenceStart(b[0].date, b[0].year) ?? Date.UTC(b[0].year, 0, 1);
+        return heldB - heldA || a[0].name.localeCompare(b[0].name);
+      }
       const deadlineA = scheduleSortKey(a, now);
       const deadlineB = scheduleSortKey(b, now);
       if (deadlineA !== deadlineB) return deadlineA - deadlineB;

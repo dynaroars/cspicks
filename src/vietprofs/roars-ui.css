@@ -9,41 +9,44 @@
 :root {
   color-scheme: light dark;
   --bg-color: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --text-muted: #596169;
   --card-bg: #ffffff;
-  --border-color: #e2e8f0;
-  --hover-bg: #f8fafc;
-  --accent: #0f172a;
-  --tag-bg: #f1f5f9;
-  --tag-text: #334155;
-  --focus-ring: #2563eb;
+  --border-color: #dee2e6;
+  --hover-bg: #f8f9fa;
+  --accent: #0056b3;
+  --tag-bg: #f8f9fa;
+  --tag-text: #343a40;
+  --focus-ring: #0056b3;
   --favorite-color: #fbbf24;
   --favorite-hover: #fcd34d;
   --danger-color: #b42318;
   --danger-hover: #8f1d14;
   --bamboo-green: #2e9e64;
   --bamboo-green-hover: #1d7a4c;
-  --accent-color: var(--bamboo-green);
-  --accent-dim: color-mix(in srgb, var(--bamboo-green) 55%, var(--card-bg));
+  --accent-color: var(--accent);
+  --accent-dim: color-mix(in srgb, var(--accent) 55%, var(--card-bg));
 
-  --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --font-heading:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 
   --bg-surface: var(--card-bg);
   --border-subtle: var(--border-color);
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-full: 9999px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-full: 2px;
 
   --text-xs: 0.8rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.25rem;
-  --text-3xl: 2.25rem;
+  --text-3xl: 1.85rem;
 
   --star-inset: 0.65rem;
   --star-gutter: 1.75rem;
@@ -52,16 +55,16 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg-color: #15181c;
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
+    --text-primary: #e9ecef;
+    --text-secondary: #ced4da;
     --text-muted: #94a3b8;
-    --card-bg: #1c2126;
-    --border-color: #2d333b;
-    --hover-bg: #20262d;
-    --accent: #7dd3fc;
-    --tag-bg: #232a31;
-    --tag-text: #cbd5e1;
-    --focus-ring: #7dd3fc;
+    --card-bg: #1a1e23;
+    --border-color: #2f353d;
+    --hover-bg: #20252b;
+    --accent: #58a6ff;
+    --tag-bg: #1e2329;
+    --tag-text: #ced4da;
+    --focus-ring: #58a6ff;
     --danger-color: #ff6b6b;
     --danger-hover: #ff9a9a;
   }
@@ -71,9 +74,8 @@
   flex: 1;
   width: 100%;
   min-width: 0;
-  padding: 0.6rem 0.25rem 0.6rem 0.9rem;
+  padding: 0.55rem 0.25rem 0.55rem 0.75rem;
   border: 0;
-  border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-primary);
   font-family: var(--font-mono);
@@ -87,7 +89,6 @@
   width: 100%;
   min-width: 0;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
   background: var(--card-bg);
 }
 
@@ -110,7 +111,7 @@
   cursor: pointer;
 }
 
-/* The button keeps a 44px tap target; only the inner circle is drawn inside the search field. */
+/* The button keeps a 44px tap target; only the inner box is drawn inside the search field. */
 .search-help-icon {
   display: inline-flex;
   align-items: center;
@@ -118,7 +119,6 @@
   width: 1.5rem;
   height: 1.5rem;
   border: 1px solid var(--border-color);
-  border-radius: 50%;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -134,7 +134,6 @@
 .search-help-btn:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -4px;
-  border-radius: 50%;
 }
 
 /* "Try" example chips and the filter dropdowns beside the search. */
@@ -154,9 +153,8 @@
 .example-chip {
   background: var(--tag-bg);
   color: var(--tag-text);
-  border: none;
-  padding: 0.2rem 0.65rem;
-  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  padding: 0.2rem 0.55rem;
   font-family: var(--font-body);
   font-size: var(--text-xs);
   cursor: pointer;
@@ -170,25 +168,19 @@
 .field-select {
   width: 100%;
   min-width: 0;
-  padding: 0.55rem 0.65rem;
+  padding: 0.5rem 0.6rem;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
   background: var(--card-bg);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
 }
 
 .field-select.is-active {
-  border-color: var(--bamboo-green);
-  background-color: color-mix(in srgb, var(--bamboo-green) 12%, var(--card-bg));
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 10%, var(--card-bg));
   font-weight: 600;
-  box-shadow: 0 0 0 1px var(--bamboo-green);
 }
 
 .example-chip:focus-visible,
@@ -206,13 +198,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--bamboo-green-hover);
   background: var(--bamboo-green);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
-  transition: background-color 0.2s ease;
 }
 
 .add-fab:hover,
@@ -226,14 +216,14 @@
 }
 
 .add-fab svg {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 /* Back-to-top stacks above the "+" button instead of covering it. */
 .add-fab ~ .back-to-top {
-  bottom: 6.25rem;
-  right: 2.375rem;
+  bottom: 5.25rem;
+  right: 2rem;
 }
 
 @media (max-width: 560px) {
@@ -252,21 +242,20 @@
   }
 
   .add-fab ~ .back-to-top {
-    bottom: 5.25rem;
-    right: 1.375rem;
+    bottom: 4.25rem;
+    right: 1rem;
   }
 }
 
-/* Search scope chips: a keyword shown as a removable pill inside .search-input-shell. */
+/* Search scope chips: a removable tag inside .search-input-shell. */
 .search-scope-chip {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   margin-left: 0.45rem;
-  padding: 0.28rem 0.55rem;
-  border: 0;
-  border-radius: var(--radius-full);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border-color);
   background: var(--tag-bg);
   color: var(--tag-text);
   font-family: var(--font-body);
@@ -341,10 +330,6 @@
   width: 2rem;
   height: 2rem;
   color: var(--text-secondary);
-  border-radius: 50%;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
 }
 
 .icon-link svg {
@@ -390,7 +375,6 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
   background: var(--card-bg);
 }
 
@@ -466,7 +450,6 @@
   width: min(22rem, 90vw);
   padding: 0.9rem 1rem;
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
   background: var(--card-bg);
   color: var(--text-secondary);
   font-size: var(--text-sm);
@@ -512,16 +495,15 @@
   display: none;
 }
 
-/* Neutral pill tag. */
+/* Neutral bordered tag. */
 .tag {
   display: inline-block;
   background: var(--tag-bg);
   color: var(--tag-text);
   font-size: var(--text-xs);
-  padding: 0.15rem 0.55rem;
-  border-radius: var(--radius-full);
+  padding: 0.1rem 0.45rem;
   white-space: nowrap;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-color);
   font-family: var(--font-body);
 }
 
@@ -535,7 +517,7 @@
   position: absolute;
   left: 50%;
   bottom: calc(100% + 0.45rem);
-  transform: translateX(-50%) translateY(2px);
+  transform: translateX(-50%);
   width: max-content;
   max-width: 260px;
   background: var(--text-primary);
@@ -545,13 +527,9 @@
   font-weight: 400;
   font-style: normal;
   line-height: 1.4;
-  padding: 0.5rem 0.65rem;
-  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.6rem;
   opacity: 0;
   visibility: hidden;
-  transition:
-    opacity 0.12s ease,
-    transform 0.12s ease;
   z-index: 10;
   pointer-events: none;
 }
@@ -561,7 +539,6 @@
 [data-tooltip]:focus-visible::after {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
 }
 
 /* Floating back-to-top button (setupBackToTop in back-to-top.ts). */
@@ -571,7 +548,6 @@
   right: 2rem;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 50%;
   background: var(--card-bg);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
@@ -580,10 +556,6 @@
   justify-content: center;
   cursor: pointer;
   z-index: 100;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
 }
 
 .back-to-top[hidden] {

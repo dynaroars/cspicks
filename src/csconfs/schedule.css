@@ -42,6 +42,8 @@
 .schedule-dates { display: grid; grid-template-columns: 1fr; gap: .35rem .8rem; margin: 0; }
 .schedule-dates div { display: flex; justify-content: space-between; gap: .6rem; font-size: .78rem; }
 .schedule-dates dt { color: var(--text-secondary); }
+.schedule-deadline-time { color: var(--text-secondary); font-size: .72rem; white-space: nowrap; }
+.schedule-deadline-time.is-unconfirmed { cursor: help; text-decoration: underline dotted; }
 .schedule-dates dd { margin: 0; color: var(--text-primary); font-weight: 600; text-align: right; white-space: nowrap; }
 .schedule-dates div.is-passed { opacity: .6; text-decoration: line-through; text-decoration-thickness: 1px; }
 .schedule-tbd { margin: 0; color: var(--text-secondary); font-size: .8rem; }
@@ -57,3 +59,5 @@
   flex-wrap: wrap;
   row-gap: 0.5rem;
 }
+.csconfs-past-toggle { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.csconfs-past-toggle:hover, .csconfs-past-toggle:focus-visible { color: var(--accent-hover, var(--accent)); }
