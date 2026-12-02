@@ -25,6 +25,19 @@ test('conference schedules group cycles and filter by conference year, venue set
   }).length, 0);
 });
 
+test('deadline: past lists conferences already held, most recent first', () => {
+  const conferences = [
+    { name: 'Older', year: 2026, venueKeys: ['pldi'], deadline: '2025-09-01', date: 'February 2026' },
+    { name: 'Recent', year: 2026, venueKeys: ['pldi'], deadline: '2025-12-01', date: 'June 2026' },
+    { name: 'Ahead', year: 2026, venueKeys: ['pldi'], deadline: '2026-03-01', date: 'October 2026' }
+  ];
+  const now = Date.UTC(2026, 7, 19);
+  const names = (query) => filterSchedule(conferences, { startYear: 2026, endYear: 2026, confSet: 'all-union', query, now }).map(group => group[0].name);
+  assert.deepEqual(names('deadline: past'), ['Recent', 'Older']);
+  assert.deepEqual(names(''), ['Ahead']);
+  assert.deepEqual(names('deadline: all'), ['Ahead', 'Older', 'Recent']);
+});
+
 test('conference schedule date handling preserves calendar dates and uses AoE', () => {
   assert.equal(aoeDeadline('2026-09-01'), Date.UTC(2026, 8, 2, 11, 59, 59, 999));
   assert.equal(conferenceStart('July 7–9, 2027', 2027), Date.UTC(2027, 6, 7));

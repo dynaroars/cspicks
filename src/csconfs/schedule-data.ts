@@ -10,7 +10,7 @@ import type { ConferenceGroup, ConferenceRecord } from '../types.js';
 export const CSCONFS_KEYWORD_SPECS: KeywordSpec[] = [
   { key: 'loc', aliases: ['location', 'country'], example: 'loc: europe', description: 'Country, US state, region (Europe, Asia, …) or city the conference is held in' },
   { key: 'area', aliases: ['topic'], example: 'area: security', description: 'Research area the conference covers' },
-  { key: 'deadline', example: 'deadline: passed', description: '"upcoming" (default), "open" (deadline still ahead), "passed" (deadline over, conference still ahead), or "all" (include past conferences)' },
+  { key: 'deadline', example: 'deadline: passed', description: '"upcoming" (default), "open" (deadline still ahead), "passed" (deadline over, conference still ahead), "past" (conference already held), or "all" (everything)' },
   { key: 'verified', aliases: ['status'], example: 'verified: yes', description: '"yes" for reviewed listings, "no" for unverified/estimated ones' },
   FAVORITES_KEYWORD_SPEC
 ];
@@ -154,8 +154,8 @@ export function groupConferences(conferences: ConferenceRecord[]) {
   return [...grouped.values()] as ConferenceGroup[];
 }
 
-export type DeadlineMode = 'upcoming' | 'open' | 'passed' | 'all';
-export const DEADLINE_MODES: DeadlineMode[] = ['upcoming', 'open', 'passed', 'all'];
+export type DeadlineMode = 'upcoming' | 'open' | 'passed' | 'past' | 'all';
+export const DEADLINE_MODES: DeadlineMode[] = ['upcoming', 'open', 'passed', 'past', 'all'];
 
 function hasOpenDeadline(group: ConferenceGroup, now: number) {
   return group.some(conf => {
@@ -176,6 +176,7 @@ function matchesDeadline(group: ConferenceGroup, mode: DeadlineMode, now: number
   if (mode === 'all') return true;
   if (mode === 'open') return hasOpenDeadline(group, now);
   if (mode === 'passed') return isPassedButAhead(group, now);
+  if (mode === 'past') return !isUpcoming(group, now);
   return isUpcoming(group, now);
 }
 
@@ -240,6 +241,8 @@ export function filterSchedule(conferences: ConferenceRecord[], {
   const normalized = rest.trim().toLowerCase();
   const typedMode = filters.deadline?.[0] as DeadlineMode | undefined;
   const mode: DeadlineMode = typedMode && DEADLINE_MODES.includes(typedMode) ? typedMode : deadline ?? (upcomingOnly ? 'upcoming' : 'all');
+  // Past-only views read like an archive: most recently held first.
+  const newestFirst = mode === 'past' && (filters.deadline?.length ?? 0) <= 1;
   return groupConferences(conferences)
     .filter(group => group[0].year >= startYear && group[0].year <= endYear)
     .filter(group => matchesConferenceSet(group[0], confSet))
@@ -251,6 +254,11 @@ export function filterSchedule(conferences: ConferenceRecord[], {
       ? matchesKeywordOptions(filters.deadline, value => DEADLINE_MODES.includes(value as DeadlineMode) && matchesDeadline(group, value as DeadlineMode, now))
       : matchesDeadline(group, mode, now))
     .sort((a, b) => {
+      if (newestFirst) {
+        const heldA = conferenceStart(a[0].date, a[0].year) ?? Date.UTC(a[0].year, 0, 1);
+        const heldB = conferenceStart(b[0].date, b[0].year) ?? Date.UTC(b[0].year, 0, 1);
+        return heldB - heldA || a[0].name.localeCompare(b[0].name);
+      }
       const deadlineA = scheduleSortKey(a, now);
       const deadlineB = scheduleSortKey(b, now);
       if (deadlineA !== deadlineB) return deadlineA - deadlineB;
