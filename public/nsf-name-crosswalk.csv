@@ -1,5 +1,5 @@
 # Faculty whose CSRankings roster name differs from their publication-table name.
-# Generated 2026-11-07T05:15:01.449Z by scripts/sync-nsf-roster-names.mjs.
+# Generated 2026-12-03T00:39:02.531Z by scripts/sync-nsf-roster-names.mjs.
 # The publication-table name is what the site matches on; edit a row to correct a resolution.
 faculty_name,roster_name,affiliation
 Aaron D. Striegel,Aaron Striegel,University of Notre Dame
@@ -15,6 +15,7 @@ Anand Tripathi,Anand R. Tripathi,University of Minnesota
 Andrew Robb,Andrew C. Robb,Clemson University
 Anil Kumar S. Vullikanti,Anil Vullikanti,University of Virginia
 Aniruddha Gokhale,Aniruddha S. Gokhale,Vanderbilt University
+Ankur Srivastava,Ankur Srivastava 0001,Univ. of Maryland - College Park
 Anneliese Andrews,Anneliese Amschler Andrews,University of Denver
 Antonio R. Nicolosi,Antonio Nicolosi,Stevens Institute of Technology
 Arlei Lopes da Silva,Arlei Silva,Rice University
@@ -92,6 +93,7 @@ Fei-Fei Li 0001,Fei Li 0001,Stanford University
 Feng Zhu 0010,Feng Zhu 0006,University of Alabama - Huntsville
 Fengjun Li,Fengjun Li 0001,University of Kansas
 Fernando D. Diaz,Fernando Diaz 0001,Carnegie Mellon University
+Gaurav Sharma,Gaurav Sharma 0001,University of Rochester
 George K. Atia,George Atia,University of Central Florida
 Gita Sukthankar,Gita Reese Sukthankar,University of Central Florida
 Gordon L. Kindlmann,Gordon Kindlmann,University of Chicago
@@ -197,6 +199,7 @@ Pavan K. Turaga,Pavan Turaga,Arizona State University
 Peter Milder,Peter A. Milder,Stony Brook University
 Peter Sadowski,Peter J. Sadowski,University of Hawaii at Manoa
 Prabhanjan Ananth,Prabhanjan Vijendra Ananth,Univ. of California - Santa Barbara
+Prateek Sharma,Prateek Sharma 0001,Indiana University
 Pravesh K. Kothari,Pravesh Kothari,Princeton University
 Purushotham Bangalore,Purushotham V. Bangalore,University of Alabama - Birmingham
 Qi Rose Yu,Qi Yu 0001,Univ. of California - San Diego
@@ -227,6 +230,7 @@ Seda Ogrenci-Memik,Seda Ogrenci Memik,Northwestern University
 Sham Kakade,Sham M. Kakade,Harvard University
 Shawn Newsam,Shawn D. Newsam,Univ. of California - Merced
 Shravan R. Narayan,Shravan Narayan,University of Texas at Austin
+Shubham Jain,Shubham Jain 0003,Stony Brook University
 Shwetak Patel,Shwetak N. Patel,University of Washington
 Sidney D'Mello,Sidney K. D'Mello,University of Colorado Boulder
 Song Li 0007,Song Li 0006,Virginia Tech
@@ -271,6 +275,8 @@ Xia Hu 0001,Xia Ben Hu,Rice University
 Xiao Chen 0001,Xiao Chen 0002,Texas State University
 Xiaolin Hu 0002,Xiaolin Hu 0001,Georgia State University
 Xiuwen Liu,Xiuwen Liu 0001,Florida State University
+Xubo Song,Xubo B. Song,OHSU
 Yingyan Celine Lin,Yingyan (Celine) Lin,Georgia Institute of Technology
 Yixin Sun,Yixin Sun 0004,University of Virginia
+Yufeng Wu,Yufeng Wu 0001,University of Connecticut
 Zhijie Shi,Zhijie Jerry Shi,University of Connecticut

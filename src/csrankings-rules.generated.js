@@ -460,6 +460,6 @@ export default {
       ]
     }
   },
-  "sourceVersion": "W/\"09be14e7d577838564d391684531752e27fc30c3685a53b97c0f39217ff0b149\"",
-  "syncedAt": "2026-11-07T05:15:29.365Z"
+  "sourceVersion": "W/\"298b510afe241d77801261a264a490a55c2560f505864ff41dfafa6817991a53\"",
+  "syncedAt": "2026-12-03T00:39:03.011Z"
 };
