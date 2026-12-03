@@ -173,37 +173,15 @@
       ]
     },
     "LICS": {
-      "lastCheckedAt": "2026-10-27T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
       "outcome": "complete",
-      "summary": "LICS 2027 CFP lists abstract, full paper and notification dates.",
+      "summary": "LICS 2027 CFP (cfp.php) confirms abstract Jan 14, paper Jan 21 (AoE), notification Apr 15 2027; home page confirms Montreal Jun 21-24. No change.",
       "checkedUrls": [
         "https://lics.siglog.org/lics27/",
         "https://lics.siglog.org/lics27/cfp.php"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            {
-              "field": "abstractDeadline",
-              "url": "https://lics.siglog.org/lics27/cfp.php",
-              "evidence": "Title and short abstract due 14 January 2027 (AoE)."
-            },
-            {
-              "field": "deadline",
-              "url": "https://lics.siglog.org/lics27/cfp.php",
-              "evidence": "Full paper due 21 January 2027."
-            },
-            {
-              "field": "notificationDate",
-              "url": "https://lics.siglog.org/lics27/cfp.php",
-              "evidence": "Author notification 15 April 2027."
-            }
-          ]
-        }
-      ]
+      "proposals": []
     },
     "MobiSys": {
       "lastCheckedAt": "2026-11-12T20:10:00.000Z",
@@ -709,26 +687,14 @@
       ]
     },
     "ISMB/ECCB": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
-      "outcome": "complete",
-      "summary": "Latest DB record is 2023 (deadline 2023-05-04 likely not the proceedings track); 2027 record uses the proceedings track deadline. Conference chairs page did not render; chairs left null.",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
+      "outcome": "incomplete",
+      "summary": "Page confirms Copenhagen Jul 18-22 2027; proceedings-track dates not on the page fetched; no change.",
       "checkedUrls": [
-        "https://www.iscb.org/ismbeccb2027/home",
-        "https://www.iscb.org/ismbeccb2027/call-for-submissions/proceedings",
-        "https://transition.iscb.org/cms_addon/conferences/ismbeccb2027/schedule/proceedings?keydate"
+        "https://www.iscb.org/ismbeccb2027"
       ],
-      "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://www.iscb.org/ismbeccb2027/home — ISMB/ECCB 2027 (35th ISMB, 26th ECCB), July 18–22 in Copenhagen, Denmark",
-            "https://www.iscb.org/ismbeccb2027/call-for-submissions/proceedings — papers due January 14, 2027 11:59 PM AoE, no extension",
-            "https://transition.iscb.org/cms_addon/conferences/ismbeccb2027/schedule/proceedings?keydate (iframe on official key-dates page) — Jan 14, 2027 submission; Mar 2 conditional acceptance; Mar 18 revisions; Mar 30 final acceptance"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-10T20:10:00.000Z",
+      "proposals": []
     },
     "WINE": {
       "lastCheckedAt": "2026-11-29T20:04:57.000Z",
@@ -891,14 +857,13 @@
       ]
     },
     "ASIACRYPT": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
-      "outcome": "incomplete",
-      "summary": "IACR meetings page lists Asiacrypt 2027 in Nagoya, Japan; asiacrypt.iacr.org/2027 returned 404 so no dates or deadline verified. Not added.",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "asiacrypt.iacr.org/2027/ returns 404; no 2027 edition announced on checked page.",
       "checkedUrls": [
-        "https://iacr.org/meetings/asiacrypt/",
-        "https://asiacrypt.iacr.org/2027"
+        "https://asiacrypt.iacr.org/2027/"
       ],
-      "deferredUntil": "2026-12-01T20:30:00.000Z",
+      "deferredUntil": "2026-12-24T20:10:00.000Z",
       "proposals": []
     },
     "ASSETS": {
@@ -982,26 +947,15 @@
       "proposals": []
     },
     "DIS": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
       "outcome": "complete",
-      "summary": "Online presentations June 21-25, 2027 (hybrid). Organisers page lists a 4-person 'Technical Programme Committee' (adds Linda Hirsch); used the CFP's 'Paper Chairs' list.",
+      "summary": "DIS 2027 pages confirm Stockholm Jun 28-Jul 2 2027, abstract Jan 11, paper Jan 18 (AoE), notification Mar 19. No change.",
       "checkedUrls": [
-        "https://dis.acm.org/2027/call-for-papers/",
         "https://dis.acm.org/2027/",
-        "https://dis.acm.org/2027/organisers/"
+        "https://dis.acm.org/2027/call-for-papers/"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://dis.acm.org/2027/call-for-papers/ — Title and Abstract 11 January 2027; Paper and Pictorial Submission 18 January 2027; Acceptance Notification 19 March 2027; conference 28 June – 2 July 2027 (AoE); Paper Chairs Chris Le Dantec, Paul Tennent, Laia Turmo Vidal",
-            "https://dis.acm.org/2027/ — Stockholm, Sweden, June 28th – July 2nd 2027 (hosted by KTH)",
-            "https://dis.acm.org/2027/organisers/ — General Chairs Kia Höök, Madeline Balaam"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "EC": {
       "lastCheckedAt": "2026-11-26T20:05:00.239Z",
@@ -1218,25 +1172,15 @@
       ]
     },
     "IMC": {
-      "lastCheckedAt": "2026-11-01T20:00:00.000Z",
-      "outcome": "complete",
-      "summary": "IMC 2027 found: Atlanta, Oct 25-29 2027, two cycles with deadlines, general and program chairs from committees page. Two records added.",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
+      "outcome": "incomplete",
+      "summary": "IMC 2027 site confirms Atlanta Oct 25-29 and all cycle dates in record; CFP gives no cutoff times, so cycle 1 deadlineTime left unset. No change.",
       "checkedUrls": [
         "https://conferences.sigcomm.org/imc/2027/",
-        "https://conferences.sigcomm.org/imc/2027/cfp/",
-        "https://conferences.sigcomm.org/imc/2027/committees/"
+        "https://conferences.sigcomm.org/imc/2027/cfp/"
       ],
-      "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://conferences.sigcomm.org/imc/2027/",
-            "https://conferences.sigcomm.org/imc/2027/committees/"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-10T20:10:00.000Z",
+      "proposals": []
     },
     "ISLPED": {
       "lastCheckedAt": "2026-11-28T20:05:57.505Z",
@@ -1260,27 +1204,14 @@
       "proposals": []
     },
     "ISSRE": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
       "outcome": "complete",
-      "summary": "Edition hosted on conf.researchr.org rather than issre.net (issre.net returned 406 to curl; series page on researchr lists it). Kept seriesLink as existing.",
+      "summary": "ISSRE 2027 site confirms Macau Oct 19-22 and research-track dates in record. No change.",
       "checkedUrls": [
-        "https://conf.researchr.org/series/issre",
-        "https://conf.researchr.org/home/issre-2027",
-        "https://conf.researchr.org/track/issre-2027/issre-2027-papers",
-        "https://conf.researchr.org/committee/issre-2027/issre-2027-organizing-committee"
+        "https://conf.researchr.org/home/issre-2027"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://conf.researchr.org/series/issre — ISSRE series page links ISSRE 2027",
-            "https://conf.researchr.org/home/issre-2027 — 38th ISSRE, Oct 19-22, 2027, Galaxy Macau, Taipa, Macao SAR",
-            "https://conf.researchr.org/track/issre-2027/issre-2027-papers — abstract Apr 9 2027, paper Apr 16 2027, rebuttal Jun 7-11, early notification Jun 15, revision Jun 16-Jul 2, notification Jul 9 2027"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "MSR": {
       "lastCheckedAt": "2026-11-03T02:14:09.000Z",
@@ -1404,35 +1335,14 @@
       "proposals": []
     },
     "Middleware": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
       "outcome": "complete",
-      "summary": "Site says 'under construction' but CFP with full schedule is published.",
+      "summary": "Middleware 2027 page confirms Kyoto Dec 13-17 and both cycles abstract/paper dates. No change.",
       "checkedUrls": [
-        "https://middleware-conf.github.io/2027/",
-        "https://middleware-conf.github.io/2027/call-for-papers/",
-        "https://middleware-conf.github.io/"
+        "https://middleware-conf.github.io/2027/"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://middleware-conf.github.io/2027/ — 28th Middleware, Kyoto, Japan, December 13–17, 2027; GC Kazuyuki Shudo; PC co-chairs Klara Nahrstedt, Etienne Rivière; two cycles (abstract Nov 27 2026 / paper Dec 4 2026; abstract May 28 2027 / paper Jun 4 2027)",
-            "https://middleware-conf.github.io/2027/call-for-papers/ — per-cycle early rejection, rebuttal (Mar 3-7 / Aug 18-22, 2027), notification (Mar 29 / Sep 13, 2027)",
-            "https://middleware-conf.github.io/ — series site links Middleware 2027 Kyoto"
-          ]
-        },
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://middleware-conf.github.io/2027/ — 28th Middleware, Kyoto, Japan, December 13–17, 2027; GC Kazuyuki Shudo; PC co-chairs Klara Nahrstedt, Etienne Rivière; two cycles (abstract Nov 27 2026 / paper Dec 4 2026; abstract May 28 2027 / paper Jun 4 2027)",
-            "https://middleware-conf.github.io/2027/call-for-papers/ — per-cycle early rejection, rebuttal (Mar 3-7 / Aug 18-22, 2027), notification (Mar 29 / Sep 13, 2027)",
-            "https://middleware-conf.github.io/ — series site links Middleware 2027 Kyoto"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "RSS": {
       "lastCheckedAt": "2026-11-03T02:14:09.000Z",
@@ -1457,24 +1367,14 @@
       ]
     },
     "ITC": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
-      "outcome": "complete",
-      "summary": "Page fetched via headless render (curl got 403).",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
+      "outcome": "incomplete",
+      "summary": "Site confirms Oct 10-15 2027 San Antonio and abstract Mar 5 2027; other dates not stated on page. No change.",
       "checkedUrls": [
-        "https://www.itctestweek.org/",
-        "https://www.itctestweek.org/wp-content/uploads/2026/10/ITC_2027_CFP_v2026Oct10.pdf"
+        "https://www.itctestweek.org/"
       ],
-      "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://www.itctestweek.org/ — ITC October 10–15, 2027, Grand Hyatt River Walk, San Antonio TX; title/abstract due March 5, 2027",
-            "https://www.itctestweek.org/wp-content/uploads/2026/10/ITC_2027_CFP_v2026Oct10.pdf — 2027 CFP: title/abstract Mar 5, final paper PDF Apr 9, notification Jun 1, 2027; General Chair Sandeep Kumar Goel (TSMC), Program Chair Hung-Pin (Charles) Wen (NYCU)"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-10T20:10:00.000Z",
+      "proposals": []
     },
     "RecSys": {
       "lastCheckedAt": "2026-11-29T20:04:57.000Z",
@@ -1531,26 +1431,14 @@
       ]
     },
     "KR": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
-      "outcome": "complete",
-      "summary": "Index page contains commented-out leftover 2026 text (FLoC keynotes) — ignored; only live (uncommented) content used. No CFP page live yet (call_main_track.html 404), but dates.html is linked in the live menu.",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
+      "outcome": "incomplete",
+      "summary": "KR 2027 home confirms Buenos Aires Sep 21-24 (workshops Sep 18-20); deadlines not on the page fetched (cfp page 404). No change.",
       "checkedUrls": [
-        "https://kr.org/KR2027/",
-        "https://kr.org/KR2027/dates.html",
-        "https://kr.org/KR2027/organization.html"
+        "https://kr.org/KR2027/"
       ],
-      "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://kr.org/KR2027/ — KR 2027, 24th conference, September 21-24, 2027, Buenos Aires, Argentina; workshops Sept 18-20; homepage launched Oct 2, 2026",
-            "https://kr.org/KR2027/dates.html — Main track: title/abstract April 23, 2027; paper April 28, 2027; author response June 15-18, 2027; notification June 30, 2027 (AoE)",
-            "https://kr.org/KR2027/organization.html — General Chair Marie-Laure Mugnier; Program Chairs Eduardo Fermé, Maria Vanina Martinez"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-10T20:10:00.000Z",
+      "proposals": []
     },
     "UbiComp / ISWC": {
       "lastCheckedAt": "2026-11-24T20:30:00.000Z",
@@ -1563,15 +1451,22 @@
       "proposals": []
     },
     "SAT": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
       "outcome": "incomplete",
-      "summary": "SAT 2027 site confirms July 5-9 Barcelona; CFP page not reachable (404 at guessed URL), deadlines unverified. No change.",
+      "summary": "SAT 2027 site: Jul 5-9 Barcelona; abstract Feb 15, paper Feb 22 2027 (AoE). Notification and chairs not stated; record left verified=false.",
       "checkedUrls": [
-        "https://satisfiability.org/SAT27/",
-        "https://satisfiability.org/SAT27/cfp.html"
+        "https://satisfiability.org/SAT27/"
       ],
-      "deferredUntil": "2026-12-01T20:30:00.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-10T20:10:00.000Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://satisfiability.org/SAT27/"
+          ]
+        }
+      ]
     },
     "SOUPS": {
       "lastCheckedAt": "2026-11-28T20:05:57.505Z",
@@ -1585,13 +1480,13 @@
       "proposals": []
     },
     "PPSN": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
+      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
       "outcome": "not_found",
-      "summary": "ppsn-conference.org not reachable from the session network (host does not resolve); no next edition confirmed. No change.",
+      "summary": "ppsn-conference.org not resolvable from the session network; next edition unverified.",
       "checkedUrls": [
         "https://ppsn-conference.org/"
       ],
-      "deferredUntil": "2026-12-01T20:05:19.265Z",
+      "deferredUntil": "2026-12-24T20:10:00.000Z",
       "proposals": []
     },
     "AAMAS": {
