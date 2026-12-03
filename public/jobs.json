@@ -15185,7 +15185,8 @@
     "summary": "Research scientist on Gemini vision/multimodal models (LLMs, large vision models, evaluations). Requires a PhD in CS or related (or equivalent) and 2 years leading a research agenda; locations Mountain View, Zurich, Los Angeles, New York.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "google-deepmind-research-scientist-human-ai-interaction-deepmind-2026",
@@ -15209,7 +15210,8 @@
     "summary": "Senior research scientist on human-centered AI and novel human-computer interaction prototypes. Requires a PhD in CS/HCC/Cognitive Science plus 6 years post-PhD research; London, Mountain View, New York, or remote in Washington state.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "google-deepmind-research-scientistengineer-autonomous-security-dee-2026",
@@ -15233,7 +15235,8 @@
     "summary": "Research on autonomous AI agents for cybersecurity (vulnerability discovery, automated patching) via LLM post-training and RL. Requires a PhD in CS/cybersecurity/ML (or equivalent) and multi-year ML and security experience; Mountain View, New York, San Francisco.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "google-deepmind-senior-staff-research-scientist-recommendation-sys-2026",
@@ -15257,7 +15260,8 @@
     "summary": "Senior staff research scientist on ML for recommendation systems. Requires a PhD in CS/CE/EE/Math or related (or equivalent) and 5 years of ML/AI experience; AI/ML publications preferred.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "meta-ai-postdoctoral-researcher-phd-fair-core-learning-2026",
@@ -15424,7 +15428,7 @@
     "city": "Santa Clara",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Research-Scientist--Fundamental-Generative-AI_JR2013039",
     "visaSponsorship": "not-stated",
     "summary": "Fundamental research on generative AI methods for biomolecular design (small molecules, proteins, RNA) and other scientific data. Requires a PhD in CS/engineering/statistics (or equivalent) plus 2+ years industry or postdoc research.",
@@ -15448,7 +15452,7 @@
     "city": "Seattle",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-WA-Seattle/Research-Scientist--Robotics-Research----PhD-New-College-Grad-2026_JR2011473",
     "visaSponsorship": "not-stated",
     "summary": "New-PhD-grad research scientist role on learning-based robotic manipulation and loco-manipulation, publishing and transferring into Isaac products. Requires completing a PhD in robotics/ML/CS/EE/ME with publications at RSS/CoRL/ICRA/NeurIPS/CVPR etc.",
@@ -15474,7 +15478,7 @@
     "city": "Westford",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-MA-Westford/Senior-Research-Scientist--Security-and-Privacy_JR2008904",
     "visaSponsorship": "not-stated",
     "summary": "Research on secure, private, and safe AI systems co-designed across hardware/software (architecture, PL, systems, applied cryptography). Requires a PhD in CE/CS/EE (or equivalent) and 4+ years of research; Westford MA or Santa Clara CA.",
@@ -15703,7 +15707,7 @@
     "city": "Mountain View",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://sra.samsung.com/careers/detail?id=8648284002&type=fte",
     "visaSponsorship": "not-stated",
     "summary": "Principal-level researcher in SRA's Robot Intelligence Lab developing AI for robot reasoning so robots generalize to real-world tasks, with patenting and publication. PhD in CS/EE/Robotics or equivalent experience.",
@@ -15727,7 +15731,7 @@
     "city": "Mountain View",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://sra.samsung.com/careers/detail?id=8648288002&type=fte",
     "visaSponsorship": "not-stated",
     "summary": "Research role in SRA's new Robot Intelligence Lab (manipulation, navigation, reasoning), hiring at Senior, Staff, and Senior Staff levels. PhD in EECS/Robotics or equivalent experience.",
@@ -15751,7 +15755,7 @@
     "city": "Mountain View",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://sra.samsung.com/careers/detail?id=8861884002&type=fte",
     "visaSponsorship": "not-stated",
     "summary": "PhD-level AI researcher for SRA's Digital Health team working on digital biomarkers, physiological signal processing, and deep learning at scale on real-world data. PhD in AI, ML, biomedical engineering, CS, or related field (or equivalent).",
@@ -16053,7 +16057,7 @@
     "city": "San Francisco",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://jobs.ashbyhq.com/openai/d4983a0f-1004-4f27-94b3-e1a38c168c1a",
     "visaSponsorship": "not-stated",
     "summary": "Develops and executes a research plan in mechanistic interpretability to keep increasingly capable models safe. Ph.D. or research experience in CS, ML, or related field.",
@@ -16076,7 +16080,7 @@
     "city": "San Francisco",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://jobs.ashbyhq.com/openai/ac371165-c2b3-4289-9e97-0abc68287b91",
     "visaSponsorship": "not-stated",
     "summary": "Develops novel safety mitigations for frontier models drawing on interpretability, control, and alignment techniques. Ph.D. or other degree in CS/ML or related field; locations San Francisco and London, UK.",
@@ -16099,7 +16103,7 @@
     "city": "San Francisco",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://jobs.ashbyhq.com/openai/941bad28-7abe-43c7-b20a-2bc7e5b3c6e8",
     "visaSponsorship": "not-stated",
     "summary": "Research engineer/scientist on the Alignment team designing scalable methods so models follow human intent and integrating human oversight. PhD or equivalent research experience in CS or related fields; may be based in San Francisco or London.",
@@ -16249,7 +16253,7 @@
     "city": "Clifton Park",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://jobs.lever.co/kitware/ff25a349-a362-45d2-b1e4-2487c1df4f75",
     "visaSponsorship": "no",
     "summary": "Ph.D.-student research internship on computer vision, NLP, LLMs, VLMs, and foundation models, with encouragement to publish at top venues. On-site in Clifton Park NY, Carrboro NC, or Minneapolis MN, at $40-$60/hour; only U.S. citizens will be considered.",
@@ -16275,7 +16279,7 @@
     "city": "Clifton Park",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://jobs.lever.co/kitware/102aa9fd-44bd-4c54-b49c-b15935e058e7",
     "visaSponsorship": "no",
     "summary": "Develop AI algorithms in computer vision, NLP, LLMs, VLMs, and foundation models for national-security projects, with support for publishing. Requires a PhD in CS or a related AI field and a strong publication record; U.S. citizens only, with willingness to obtain a TS/SCI clearance. On-site in Clifton Park NY or Minneapolis MN (a separate posting covers Arlington VA); $125K-$170K.",
@@ -16304,7 +16308,8 @@
     "summary": "Research camera calibration, registration, and 3D reconstruction from aerial and satellite imagery, and contribute to open-source tools such as TeleSculptor and KWIVER. Requires a PhD in CS or a related field and publications at venues such as CVPR, ICCV, or ECCV; U.S. citizens only, with willingness to obtain a TS/SCI clearance. A separate posting covers Arlington VA.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "kitware-computational-imaging-researcher-2026",
@@ -16321,7 +16326,7 @@
     "city": "Minneapolis",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://jobs.lever.co/kitware/7289713c-6882-44cc-8650-72030738b0b3",
     "visaSponsorship": "no",
     "summary": "Build computational imaging and computer vision solutions for difficult capture conditions such as turbulence and low light, with support for publishing. Requires a PhD in CS, EE, Optics, or a related field and a strong publication record; U.S. citizens only, with willingness to obtain a TS/SCI clearance. Also based in Clifton Park NY.",
@@ -16941,7 +16946,7 @@
     "city": "Lemont",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://argonne.wd1.myworkdayjobs.com/en-US/Argonne_Careers/job/Lemont-IL-USA/Staff-Scientist---Agents-for-Science_422673",
     "visaSponsorship": "not-stated",
     "summary": "Staff scientist designing agentic AI systems that plan, use tools, and orchestrate scientific workflows and HPC resources for DOE's Genesis mission. Accepts BS/MS with experience or a PhD; PhD preferred.",
@@ -16966,7 +16971,7 @@
     "city": "Lemont",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://argonne.wd1.myworkdayjobs.com/en-US/Argonne_Careers/job/Lemont-IL-USA/Staff-Scientist---Post-Training-and-Reinforcement-Learning-for-AI-for-Science_422696",
     "visaSponsorship": "not-stated",
     "summary": "Staff scientist advancing post-training and reinforcement learning for scientific foundation models on leadership-class supercomputers. Accepts BS/MS with experience or a PhD.",
@@ -16995,7 +17000,8 @@
     "summary": "Postdoc developing and verifying deep-learning models of large dynamical Earth systems (weather, hydrology) with data/model-parallel training. Requires a recent PhD (within 0-5 years) in geophysical sciences, CS, or ML.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "brookhaven-ai-computational-scientist-2026",
@@ -17018,7 +17024,8 @@
     "summary": "Scientist developing ML algorithms for data acquisition and online analysis at NSLS-II beamlines and supporting the user community. Requires a PhD in physics, biology, CS, or similar.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "brookhaven-postdoctoral-research-associate-physicalembodied-a-2026",
@@ -17036,7 +17043,7 @@
     "city": "Upton",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://bnl.wd1.myworkdayjobs.com/en-US/Externa/job/Upton-NY/Postdoctoral-Research-Associate---Physical-Embodied-AI_JR102717",
     "visaSponsorship": "not-stated",
     "summary": "Postdoc researching embodied and physical AI (robotics foundation models, VLAs, world models, robotic agents) to support scientific workflows. Requires a PhD in CS, CE, or EE (or related field with AI/robotics experience) within the past 5 years; fully onsite.",
@@ -17295,7 +17302,8 @@
     "summary": "Postdoc at the intersection of machine learning, computer vision and large-scale data analytics for photovoltaic fleet performance. Must be a PhD graduate within the last three years.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "nlr-post-doctoral-researcher-statistical-learning-and-2026",
@@ -17319,7 +17327,8 @@
     "summary": "Postdoc combining statistical modeling with deep learning, including writing statistics/deep-learning software and algorithm design. Requires a recent (within 3 years) Ph.D. in statistics, applied math, or data science.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "nlr-graduate-intern-llm-reliability-and-uncertainty-fo-2026",
@@ -17343,7 +17352,8 @@
     "summary": "Graduate student researcher investigating uncertainty quantification and reliability of LLM-based science assistants. Eligibility tiers include enrolled master's and PhD students; remote-site option listed.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-02"
   },
   {
     "id": "grinnell-cs-tenure-track-2027",
@@ -17787,7 +17797,7 @@
     "city": "Cambridge",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://merl.clearcompany.com/careers/jobs/41c4d258-6852-5761-d577-5e0fd561c7d1/apply",
     "visaSponsorship": "not-stated",
     "summary": "Postdoc pursuing an independent research agenda on capable, trustworthy, efficient agentic systems (multi-agent reasoning, self-improving agents, foundation models). Requires a PhD in CS, EE, applied math, or a related field.",
@@ -17811,7 +17821,7 @@
     "city": "Cambridge",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://merl.clearcompany.com/careers/jobs/f73b6d67-06ed-a6e0-e56a-c8f6a24b0589/apply",
     "visaSponsorship": "not-stated",
     "summary": "Postdoc leading an independent research agenda at the intersection of AI and scientific discovery, from AI for math and scientific computing to physics-informed models.",
@@ -17835,7 +17845,7 @@
     "city": "Cambridge",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://merl.clearcompany.com/careers/jobs/abb318d2-f056-320d-f9c5-f6dece5fcae1/apply",
     "visaSponsorship": "not-stated",
     "summary": "Research scientist on robot learning, perception, motion planning, and manipulation for quadrupeds, humanoids, and other platforms; requires a PhD in robotics, CS, EE, ME, or a related field.",
@@ -17859,7 +17869,7 @@
     "city": "Cambridge",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://www.merl.com/employment/internship-openings#CV0075",
     "visaSponsorship": "not-stated",
     "summary": "Research internship on multimodal LLMs and embodied AI in dynamic indoor environments; the ideal candidate is a PhD student with a strong top-venue publication record.",
@@ -17883,7 +17893,7 @@
     "city": "Upton",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-04",
+    "lastSeenAt": "2026-12-02",
     "url": "https://bnl.wd1.myworkdayjobs.com/en-US/Externa/job/Upton-NY/Postdoctoral-Research-Associate---Robotics-and-Embodied-AI_JR102750",
     "visaSponsorship": "not-stated",
     "summary": "Postdoc on robotic perception, control, and manipulation with single-arm, bimanual, and humanoid robots in the SEAL lab, supporting scientific workflows.",
@@ -22863,5 +22873,53 @@
     "deadline": "2027-01-15",
     "verified": true,
     "addedAt": "2026-12-01"
+  },
+  {
+    "id": "nlr-postdoctoral-researcher-operations-research-and-transport-2026",
+    "school": "National Laboratory of the Rockies",
+    "lab": "nlr",
+    "department": "Advanced Computing Solutions Group, Computational Science Center",
+    "title": "Postdoctoral Researcher – Operations Research and Transportation Systems Optimization",
+    "track": "postdoc",
+    "areas": [
+      "act",
+      "ai"
+    ],
+    "state": "CO",
+    "city": "Golden",
+    "level": null,
+    "deadline": null,
+    "rolling": false,
+    "visaSponsorship": "not-stated",
+    "source": "crawl",
+    "verified": true,
+    "addedAt": "2026-12-02",
+    "lastSeenAt": "2026-12-02",
+    "url": "https://nrel.wd5.myworkdayjobs.com/en-US/NLR/job/Golden-CO/Postdoctoral-Researcher---Operations-Research-and-Transportation-Systems-Optimization_R14607",
+    "summary": "Postdoc developing scalable optimization models and algorithms (mathematical programming, network optimization) for mobility, connected/automated vehicle operations and energy-efficient routing."
+  },
+  {
+    "id": "brookhaven-postdoctoral-ai-researcher-in-power-systems-2026",
+    "school": "Brookhaven National Laboratory",
+    "lab": "brookhaven",
+    "department": "Energy and Photon Science Directorate",
+    "title": "Postdoctoral AI Researcher in Power Systems",
+    "track": "postdoc",
+    "areas": [
+      "mlmining",
+      "ai"
+    ],
+    "state": "NY",
+    "city": "Upton",
+    "level": null,
+    "deadline": null,
+    "rolling": false,
+    "visaSponsorship": "not-stated",
+    "source": "crawl",
+    "verified": true,
+    "addedAt": "2026-12-02",
+    "lastSeenAt": "2026-12-02",
+    "url": "https://bnl.wd1.myworkdayjobs.com/en-US/Externa/job/Upton-NY/Postdoctoral-AI-Researcher-in-Power-Systems_JR102531",
+    "summary": "Two-year postdoc (one-year renewal possible) extending GridFM, a grid foundation model for power systems: graph-based ML, training-data generation and benchmarks. Requires a PhD in CS, EE, math, physics or a related field."
   }
 ]
