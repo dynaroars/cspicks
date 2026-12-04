@@ -52992,16 +52992,17 @@
     "seriesLink": "https://satisfiability.org/",
     "date": "July 5-9, 2027",
     "place": "Barcelona, Spain",
-    "abstractDeadline": null,
-    "deadline": null,
+    "abstractDeadline": "2027-02-15",
+    "deadline": "2027-02-22",
     "rebuttalDate": null,
     "notificationDate": null,
     "programChair": null,
     "acceptanceRate": null,
     "submissions": null,
-    "estimated": true,
+    "estimated": false,
     "verified": false,
-    "generalChair": null
+    "generalChair": null,
+    "deadlineTime": "AoE"
   },
   {
     "name": "SAT",
