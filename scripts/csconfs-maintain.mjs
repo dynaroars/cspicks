@@ -267,10 +267,14 @@ async function runProcess(command, args, {
     }, timeoutMinutes * 60_000);
     timeout.unref();
   }
-  const result = await closed;
-  if (timeout) clearTimeout(timeout);
-  outputStream?.end();
-  activeChild = null;
+  let result;
+  try {
+    result = await closed;
+  } finally {
+    if (timeout) clearTimeout(timeout);
+    outputStream?.end();
+    activeChild = null;
+  }
   if (state) {
     state.activeChild = null;
     await saveState();

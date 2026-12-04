@@ -20,15 +20,25 @@ function escapeText(value: string) {
   return value.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 }
 
-/** Fold lines longer than 75 octets, as RFC 5545 requires (approximated by UTF-16 units, safe for ASCII-heavy text). */
+const UTF8 = new TextEncoder();
+
+/** Fold lines longer than 75 UTF-8 octets without splitting multibyte code points (RFC 5545). */
 function fold(line: string) {
   const parts: string[] = [];
-  let rest = line;
-  while (rest.length > 74) {
-    parts.push(rest.slice(0, 74));
-    rest = ` ${rest.slice(74)}`;
+  let current = '';
+  let bytes = 0;
+  for (const ch of line) {
+    const chBytes = UTF8.encode(ch).length;
+    if (bytes + chBytes > 75 && current) {
+      parts.push(current);
+      current = ` ${ch}`;
+      bytes = 1 + chBytes;
+    } else {
+      current += ch;
+      bytes += chBytes;
+    }
   }
-  parts.push(rest);
+  parts.push(current);
   return parts.join('\r\n');
 }
 

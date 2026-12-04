@@ -1,12 +1,11 @@
 import { isPubAtSchool, renderAreaTrends, renderConferenceFilters, renderConferenceTrends, renderFacultyTrends, renderSchoolTrends, renderSubfieldEffort, setupConferenceFilterButtons } from './analysis-trends.js';
 import { onThemeChange } from './charts.js';
-import bundledRules from './csrankings-rules.generated.js';
-import { filterByYears, getConferenceAreaMap } from './data.js';
+import { getConferenceAreaMap } from './data.js';
 import { fetchFrequentCoauthors } from './dblp.js';
-import { applyPerCapitaRanks, buildPriorPeriodData, calculateAreaMomentum, calculateFragility, calculateResearcherPatterns, calculateSchoolMetrics, collectVariantRanks, rankStabilityVariants, summarizeRankStability } from './metrics.js';
+import { CONF_SET_LABELS } from './filters.js';
+import { calculateAreaMomentum, calculateFragility, calculateResearcherPatterns, calculateSchoolMetrics, collectVariantRanks, rankStabilityVariants, summarizeRankStability } from './metrics.js';
 import { areaLabels, cleanName, escapeHtml, getConferenceLabel, getInstitutionShortName } from './shared.js';
 import type { Chart } from './charts.js';
-import type { CsrankingsRules } from './csrankings-rules.js';
 import type { ConferenceSetId } from './data/conference-sets.js';
 import type { FilterController } from './filters.js';
 import type { RankStabilitySample } from './metrics.js';
@@ -23,7 +22,6 @@ interface AnalysisState {
   chartInstance: Chart | null;
   currentTab: string;
   selectedTarget: AnalysisTarget | null;
-  activeVenueRules: CsrankingsRules;
   conferenceFilterContext: string | null;
   analysisReady: boolean;
 }
@@ -34,7 +32,6 @@ export const state: AnalysisState = {
   chartInstance: null,
   currentTab: 'schools',
   selectedTarget: null,
-  activeVenueRules: bundledRules as CsrankingsRules,
   conferenceFilterContext: null,
   analysisReady: false
 };
@@ -78,28 +75,35 @@ function renderInsightList(insights: string[] | null | undefined, title = 'Notab
 type ResearcherPatterns = NonNullable<ReturnType<typeof calculateResearcherPatterns>>;
 type FrequentCoauthors = Awaited<ReturnType<typeof fetchFrequentCoauthors>>;
 
+const TABS: Record<string, { viewId: string; render: () => void }> = {
+    schools: { viewId: 'school-trends-view', render: renderSchoolTrends },
+    areas: { viewId: 'area-growth-view', render: renderAreaTrends },
+    faculty: { viewId: 'faculty-diversity-view', render: renderFacultyTrends },
+    effort: { viewId: 'effort-view', render: renderSubfieldEffort },
+    'conf-trends': { viewId: 'conf-trends-view', render: renderConferenceTrends },
+    collaboration: { viewId: 'collaboration-view', render: renderCollaborationStats },
+    stability: { viewId: 'stability-view', render: () => { void renderRankStability(); } }
+};
+
 function refreshActiveTabChart() {
     if (!state.selectedTarget) return;
     renderResearcherHighlights();
-    if (state.currentTab === 'schools') renderSchoolTrends();
-    else if (state.currentTab === 'areas') renderAreaTrends();
-    else if (state.currentTab === 'faculty') renderFacultyTrends();
-    else if (state.currentTab === 'effort') renderSubfieldEffort();
-    else if (state.currentTab === 'conf-trends') renderConferenceTrends();
-    else if (state.currentTab === 'collaboration') renderCollaborationStats();
-    else if (state.currentTab === 'stability') renderRankStability();
+    TABS[state.currentTab]?.render();
 }
 
 onThemeChange(refreshActiveTabChart);
 
 
 // Called once by the Search page, which owns the data load and the filter bar.
-export async function initAnalysis(data: RawData, filterBar: FilterController) {
+export function initAnalysis(data: RawData, filterBar: FilterController) {
     state.rawData = data;
     state.filters = filterBar;
     try {
         renderConferenceFilters();
         setupTabs();
+        document.getElementById('researcher-highlights')?.addEventListener('click', event => {
+            if (event.target instanceof Element && event.target.closest('[data-action="load-coauthors"]')) loadCoauthors(getTargetName());
+        });
         document.getElementById('integrated-analysis')?.addEventListener('toggle', () => {
             const panel = document.querySelector<HTMLDetailsElement>('#integrated-analysis');
             if (panel?.open && state.selectedTarget) showSelectedTarget();
@@ -204,27 +208,10 @@ function setupTabs() {
                 return;
             }
 
-            if (tabName === 'schools') {
-                document.getElementById('school-trends-view')!.hidden = false;
-                renderSchoolTrends();
-            } else if (tabName === 'areas') {
-                document.getElementById('area-growth-view')!.hidden = false;
-                renderAreaTrends();
-            } else if (tabName === 'faculty') {
-                document.getElementById('faculty-diversity-view')!.hidden = false;
-                renderFacultyTrends();
-            } else if (tabName === 'effort') {
-                document.getElementById('effort-view')!.hidden = false;
-                renderSubfieldEffort();
-            } else if (tabName === 'conf-trends') {
-                document.getElementById('conf-trends-view')!.hidden = false;
-                renderConferenceTrends();
-            } else if (tabName === 'collaboration') {
-                document.getElementById('collaboration-view')!.hidden = false;
-                renderCollaborationStats();
-            } else if (tabName === 'stability') {
-                document.getElementById('stability-view')!.hidden = false;
-                renderRankStability();
+            const activeTab = TABS[tabName];
+            if (activeTab) {
+                document.getElementById(activeTab.viewId)!.hidden = false;
+                activeTab.render();
             }
 
             requestAnimationFrame(() => {
@@ -237,14 +224,14 @@ function setupTabs() {
 }
 
 export function getAnalysisData() {
-    const { startYear: start, endYear: end, region, confSet, historyMap, aliasMap, perCapita } = state.filters;
-    const current = filterByYears(state.rawData, start, end, region, historyMap, aliasMap, confSet);
-    const prior = buildPriorPeriodData(state.rawData, start, end, region, historyMap, aliasMap, confSet);
-    if (perCapita) {
-        applyPerCapitaRanks(current);
-        applyPerCapitaRanks(prior);
-    }
-    return { current, prior, start, end, confSet };
+    const { startYear: start, endYear: end, confSet } = state.filters;
+    return {
+        current: state.filters.apply(state.rawData),
+        prior: state.filters.applyPrior(state.rawData),
+        start,
+        end,
+        confSet
+    };
 }
 
 export function getResearcherPatterns() {
@@ -275,13 +262,13 @@ function researcherHighlightText(patterns: ResearcherPatterns | null) {
     if (!patterns) return [];
     const insights: string[] = [];
     if (patterns.pivot) {
-        insights.push(`Research emphasis shifted from ${areaLabels[patterns.pivot.from] || patterns.pivot.from} to ${areaLabels[patterns.pivot.to] || patterns.pivot.to} between the earlier and later halves of this period.`);
+        insights.push(`Research emphasis shifted from ${escapeHtml(areaLabels[patterns.pivot.from] || patterns.pivot.from)} to ${escapeHtml(areaLabels[patterns.pivot.to] || patterns.pivot.to)} between the earlier and later halves of this period.`);
     }
     if (patterns.momentum !== null && Math.abs(patterns.momentum) >= 25) {
         insights.push(`Recent three-year adjusted output is ${Math.abs(patterns.momentum).toFixed(0)}% ${patterns.momentum > 0 ? 'higher' : 'lower'} than the preceding three-year window.`);
     }
     if (patterns.primaryArea && patterns.primaryAreaShare >= 60) {
-        insights.push(`${patterns.primaryAreaShare.toFixed(0)}% of adjusted output is in ${areaLabels[patterns.primaryArea[0]] || patterns.primaryArea[0]}.`);
+        insights.push(`${patterns.primaryAreaShare.toFixed(0)}% of adjusted output is in ${escapeHtml(areaLabels[patterns.primaryArea[0]] || patterns.primaryArea[0])}.`);
     }
     if (patterns.similarPeers.length) {
         insights.push(`Closest area profiles at other universities: ${peerNames(patterns.similarPeers)}.`);
@@ -293,9 +280,10 @@ function researcherHighlightText(patterns: ResearcherPatterns | null) {
 // Coauthors come from DBLP, which rate-limits bursts, so the lookup happens
 // only when the reader asks for it rather than on every profile view.
 const coauthorsByResearcher = new Map<string, 'loading' | FrequentCoauthors>();
+const coauthorKey = (name: string) => `${name}|${state.filters.startYear}|${state.filters.endYear}`;
 
 function coauthorHighlight(name: string) {
-    const coauthorState = coauthorsByResearcher.get(name);
+    const coauthorState = coauthorsByResearcher.get(coauthorKey(name));
     if (coauthorState === 'loading') return ['Looking up coauthors on DBLP…'];
     if (!coauthorState) return [];
     if (!coauthorState.length) return ['No DBLP coauthors found for this name and period.'];
@@ -304,23 +292,21 @@ function coauthorHighlight(name: string) {
 }
 
 function loadCoauthors(name: string) {
-    if (coauthorsByResearcher.has(name)) return;
-    coauthorsByResearcher.set(name, 'loading');
+    const key = coauthorKey(name);
+    if (coauthorsByResearcher.has(key)) return;
+    coauthorsByResearcher.set(key, 'loading');
     renderResearcherHighlights();
     fetchFrequentCoauthors(name, { startYear: state.filters.startYear, endYear: state.filters.endYear })
         .then(coauthors => {
-            coauthorsByResearcher.set(name, coauthors);
+            coauthorsByResearcher.set(key, coauthors);
             // The user may have moved on while DBLP was answering.
             if (state.selectedTarget?.type === 'researcher' && getTargetName() === name) renderResearcherHighlights();
         })
         .catch(() => {
-            coauthorsByResearcher.delete(name);
+            coauthorsByResearcher.delete(key);
+            if (state.selectedTarget?.type === 'researcher' && getTargetName() === name) renderResearcherHighlights();
         });
 }
-
-document.getElementById('researcher-highlights')?.addEventListener('click', event => {
-    if (event.target instanceof Element && event.target.closest('[data-action="load-coauthors"]')) loadCoauthors(getTargetName());
-});
 
 function renderResearcherHighlights() {
     const container = document.getElementById('researcher-highlights');
@@ -335,7 +321,7 @@ function renderResearcherHighlights() {
     const name = getTargetName();
     const insights = [...researcherHighlightText(patterns), ...coauthorHighlight(name)];
     container.innerHTML = renderInsightList(insights, 'Profile highlights', true)
-        + (coauthorsByResearcher.has(name)
+        + (coauthorsByResearcher.has(coauthorKey(name))
             ? ''
             : '<button type="button" class="inline-link" data-action="load-coauthors">Show most frequent coauthors (from DBLP)</button>');
 }
@@ -447,15 +433,6 @@ function renderCollaborationStats() {
     `;
 }
 
-const CONF_SET_LABELS = {
-    'csrankings-default': 'CSRankings default',
-    csrankings: 'CSRankings all',
-    'core-a': 'CORE A + A*',
-    'core-a-only': 'CORE A only',
-    core: 'CORE A* only',
-    'all-union': 'All (union)'
-};
-
 // One sweep serves every school, so it is cached per region rather than per
 // school. Historical mode changes which school a publication counts for, so it
 // is part of the key too.
@@ -478,7 +455,7 @@ function buildStabilitySweep(cacheKey: string, onProgress: (done: number, total:
     }
 
     const listeners = new Set([onProgress]);
-    const { region, historyMap, aliasMap, endYear } = state.filters;
+    const { region, historyMap, aliasMap, endYear, corePubsMap } = state.filters;
     const promise = (async () => {
         const variants = rankStabilityVariants(endYear);
         const samples: RankStabilitySample[] = [];
@@ -486,7 +463,7 @@ function buildStabilitySweep(cacheKey: string, onProgress: (done: number, total:
             // Each pass is ~100ms over the full dataset; yielding between them keeps
             // the page responsive instead of freezing it for a second and a half.
             await new Promise(resolve => setTimeout(resolve, 0));
-            samples.push(collectVariantRanks(state.rawData, variant, { region, historyMap, aliasMap }));
+            samples.push(collectVariantRanks(state.rawData, variant, { region, historyMap, aliasMap, corePubsMap }));
             listeners.forEach(listener => listener?.(samples.length, variants.length));
         }
         stabilityCache.set(cacheKey, samples);
@@ -548,11 +525,20 @@ async function renderRankStability() {
             <p class="summary-note" id="stability-progress">Recomputing the ranking under every setting…</p>`;
     }
 
-    const samples = await buildStabilitySweep(cacheKey, (done, total) => {
-        if (token !== stabilityToken) return;
-        const progress = document.getElementById('stability-progress');
-        if (progress) progress.textContent = `Recomputing the ranking under every setting… ${done} of ${total}`;
-    });
+    let samples: RankStabilitySample[];
+    try {
+        samples = await buildStabilitySweep(cacheKey, (done, total) => {
+            if (token !== stabilityToken) return;
+            const progress = document.getElementById('stability-progress');
+            if (progress) progress.textContent = `Recomputing the ranking under every setting… ${done} of ${total}`;
+        });
+    } catch {
+        if (token === stabilityToken && getTargetName() === schoolName) {
+            container.innerHTML = `<h2>${escapeHtml(schoolName)} rank stability</h2>
+                <p class="summary-note">Could not compute rank stability right now. Please try again.</p>`;
+        }
+        return;
+    }
     // A newer render (or a different target) started while this one was running.
     if (token !== stabilityToken || getTargetName() !== schoolName) return;
 

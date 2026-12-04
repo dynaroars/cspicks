@@ -112,17 +112,22 @@ export function wireSubmissionForm<T>(options: SubmissionFormOptions<T>) {
     });
   });
 
+  const setExpanded = (open: boolean) => {
+    suggestionsBox.hidden = !open;
+    targetInput.setAttribute('aria-expanded', String(open));
+  };
+
   targetInput.addEventListener('input', () => {
     const query = targetInput.value.trim().toLowerCase();
     if (!query) {
-      suggestionsBox.hidden = true;
+      setExpanded(false);
       return;
     }
     const matches = options.items.filter(item => options.matches(item, query)).slice(0, 8);
     suggestionsBox.innerHTML = matches.length
-      ? matches.map(item => `<button type="button" class="correction-suggestion" data-target-id="${escapeHtml(options.getId(item))}"><strong>${escapeHtml(options.suggestionTitle(item))}</strong><span>${escapeHtml(options.suggestionDetail(item))}</span></button>`).join('')
+      ? matches.map(item => `<button type="button" role="option" class="correction-suggestion" data-target-id="${escapeHtml(options.getId(item))}"><strong>${escapeHtml(options.suggestionTitle(item))}</strong><span>${escapeHtml(options.suggestionDetail(item))}</span></button>`).join('')
       : `<div style="padding: 0.6rem 0.85rem; color: var(--text-secondary); font-size: 0.82rem;">${escapeHtml(options.emptyText)}</div>`;
-    suggestionsBox.hidden = false;
+    setExpanded(true);
   });
 
   suggestionsBox.addEventListener('click', event => {
@@ -130,14 +135,14 @@ export function wireSubmissionForm<T>(options: SubmissionFormOptions<T>) {
     const item = button?.dataset.targetId ? byId.get(button.dataset.targetId) : undefined;
     if (!item) return;
     targetInput.value = options.targetInputValue(item);
-    suggestionsBox.hidden = true;
+    setExpanded(false);
     options.prefill(item);
   });
 
   document.addEventListener('click', event => {
     const target = event.target instanceof Node ? event.target : null;
     if (target && !targetInput.contains(target) && !suggestionsBox.contains(target)) {
-      suggestionsBox.hidden = true;
+      setExpanded(false);
     }
   });
 

@@ -4,7 +4,7 @@
  */
 import { FAVORITES_KEYWORD_SPEC } from '../favorites.js';
 import { PROGRESS_KEYWORD_SPEC } from '../progress.js';
-import { addedWindowDays, daysSince } from '../opportunity-card.js';
+import { addedWindowDays, isRecentlyAdded } from '../opportunity-card.js';
 import type { CalendarEvent } from '../calendar.js';
 import { matchesKeywordOptions, parseKeywordQuery } from '../search-keywords.js';
 import { areaLabels } from '../shared.js';
@@ -123,7 +123,7 @@ function deadlineKeywordMatches(job: Job, value: string, now: number) {
     const days = daysUntilDeadline(job, now);
     return !job.rolling && days !== null && days >= 0 && days <= (value === 'week' ? 7 : 30);
   }
-  return true;
+  return false;
 }
 
 /** Calendar events for a posting: its deadline (or priority date) and when review begins, if still ahead. */
@@ -202,8 +202,8 @@ export function deadlineLabel(job: Job, now = Date.now()) {
   const when = formatDay(job.deadline);
   const prefix = job.rolling ? 'Priority date ' : '';
   if (job.rolling && deadline < now) return { text: `Rolling review · priority date ${when} passed`, className: '' };
-  if (days <= 0) return { text: `${prefix}${when} · closes today (AoE)`, className: 'is-urgent' };
-  const left = `${days} day${days === 1 ? '' : 's'} left`;
+  if (deadline - now < DAY) return { text: `${prefix}${when} · closes today (AoE)`, className: 'is-urgent' };
+  const left = `in ${days} day${days === 1 ? '' : 's'}`;
   return { text: `${prefix}${when} · ${left}`, className: days <= 7 ? 'is-urgent' : days <= 30 ? 'is-soon' : '' };
 }
 
@@ -376,16 +376,11 @@ export function filterJobs(jobs: Job[], filters: JobFilters = {}, ignoreState = 
     if (!matchesKeywordOptions(keywords.track, value => `${job.track} ${TRACK_LABELS[job.track]}`.toLowerCase().includes(value))) return false;
     if (!matchesKeywordOptions(keywords.level, value => Boolean(job.level && `${job.level} ${LEVEL_LABELS[job.level]}`.toLowerCase().includes(value)))) return false;
     if (!ignoreState && !matchesKeywordOptions(keywords.loc, value => stateMatches(job, value))) return false;
-    if (keywords.country && !matchesKeywordOptions(keywords.country, value => {
-      const c = (job.country || 'US').toLowerCase();
-      const v = value.toLowerCase();
-      return c === v || (v === 'usa' && c === 'us') || (v === 'united states' && c === 'us');
-    })) return false;
+    if (keywords.country && !matchesKeywordOptions(keywords.country, value => countryMatches(job.country || 'US', value))) return false;
     if (keywords.deadline && !matchesKeywordOptions(keywords.deadline, value => deadlineKeywordMatches(job, value, now))) return false;
     if (keywords.added && !matchesKeywordOptions(keywords.added, value => {
       const window = addedWindowDays(value);
-      const age = daysSince(job.addedAt, now);
-      return window !== null && age !== null && age <= window;
+      return window !== null && isRecentlyAdded(job.addedAt, now, window);
     })) return false;
     if (!terms.length) return true;
     const text = searchText(job);
@@ -433,9 +428,30 @@ export function continentCounts(jobs: Job[]): Array<[continent: string, count: n
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
+const COUNTRY_DISPLAY = typeof Intl !== 'undefined' && Intl.DisplayNames
+  ? new Intl.DisplayNames(['en'], { type: 'region' })
+  : null;
+const COUNTRY_ALIASES: Record<string, string> = { usa: 'US', 'united states': 'US', uk: 'GB', 'united kingdom': 'GB' };
+
+function countryDisplayName(code: string) {
+  const upper = code.toUpperCase();
+  try { return COUNTRY_DISPLAY?.of(upper) || upper; } catch { return upper; }
+}
+
+function countryMatches(jobCountry: string, queryValue: string) {
+  const code = jobCountry.toUpperCase();
+  const normalized = queryValue.trim().toLowerCase();
+  if (!normalized) return false;
+  if (COUNTRY_ALIASES[normalized]) return code === COUNTRY_ALIASES[normalized];
+  if (code.toLowerCase() === normalized) return true;
+  return countryDisplayName(code).toLowerCase().includes(normalized);
+}
+
 export function stateCounts(jobs: Job[]) {
   const counts: Record<string, number> = {};
-  jobs.forEach(job => { counts[job.state] = (counts[job.state] || 0) + 1; });
+  jobs.forEach(job => {
+    if (job.state && job.state in US_STATES) counts[job.state] = (counts[job.state] || 0) + 1;
+  });
   return counts;
 }
 
@@ -455,16 +471,23 @@ export function jobsSuggestions(jobs: Job[]) {
   const schools = new Map<string, number>();
   const areas = new Map<string, number>();
   const states = new Map<string, number>();
+  const countries = new Map<string, number>();
   jobs.forEach(job => {
     schools.set(job.school, (schools.get(job.school) || 0) + 1);
     job.areas.forEach(area => areas.set(area, (areas.get(area) || 0) + 1));
-    states.set(job.state, (states.get(job.state) || 0) + 1);
+    if (job.state) states.set(job.state, (states.get(job.state) || 0) + 1);
+    const country = (job.country || 'US').toUpperCase();
+    countries.set(country, (countries.get(country) || 0) + 1);
   });
   const plural = (count: number) => `${count} position${count === 1 ? '' : 's'}`;
   return {
     schools: [...schools].map(([label, count]) => ({ label, detail: plural(count), searchTerms: label })).sort((a, b) => a.label.localeCompare(b.label)),
     areas: [...areas].map(([key, count]) => ({ label: areaLabels[key] || key, detail: `Research area · ${plural(count)}`, searchTerms: key })).sort((a, b) => a.label.localeCompare(b.label)),
     states: [...states].map(([code, count]) => ({ label: US_STATES[code] || code, detail: `${US_STATES[code] ? 'State' : 'Region'} · ${plural(count)}`, searchTerms: `${code} ${US_STATES[code] || ''}`.trim() })).sort((a, b) => a.label.localeCompare(b.label)),
+    countries: [...countries].map(([code, count]) => {
+      const name = countryDisplayName(code);
+      return { value: code, label: name, detail: `Country · ${plural(count)}`, searchTerms: `${code} ${name}`.trim() };
+    }).sort((a, b) => a.label.localeCompare(b.label)),
     tracks: (Object.keys(TRACK_LABELS) as JobTrack[]).map(key => ({ label: TRACK_LABELS[key], detail: 'Position type', searchTerms: key }))
   };
 }

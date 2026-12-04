@@ -217,7 +217,7 @@ function convertToHistoryFormat(openAlexData) {
     for (const aff of openAlexData.affiliations) {
         if (!aff.years || aff.years.length === 0) continue;
 
-        const sortedYears = [...aff.years].sort((a, b) => a - b);
+        const sortedYears = [...new Set(aff.years)].sort((a, b) => a - b);
 
         // Group consecutive years into segments
         let segmentStart = sortedYears[0];
@@ -334,7 +334,6 @@ async function main() {
                 break;
             }
             console.error(`Error fetching ${name}: ${err.message}`);
-            progress[name] = null;
             notFound++;
         }
 
@@ -351,8 +350,6 @@ async function main() {
         const stillRemaining = names.filter(name => !(name in progress)).length;
         const daysLeft = Math.ceil(stillRemaining / dailyBudget);
         console.log(`\n${stillRemaining} professors still not attempted (~${daysLeft} more run(s) at this budget).`);
-    } else {
-        writeMergedOutput(progress);
     }
 
     console.log('\n=== Done ===');

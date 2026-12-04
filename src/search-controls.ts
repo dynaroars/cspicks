@@ -98,7 +98,7 @@ export function createSearchControls(options: Omit<SuggestionOptions, 'onSelect'
         const prefix = input.value.slice(0, match.index) + match[1];
         const items = specs.filter(spec => spec.key.startsWith(term) || spec.aliases?.some(alias => alias.startsWith(term)))
           .map(spec => ({ label: `${spec.key}:`, detail: spec.description, query: `${prefix}${spec.key}: ` }));
-        if (items.length) groups.unshift(['Keywords', { items, total: items.length }]);
+        if (items.length) return [['Keywords', { items, total: items.length }], ...groups];
       }
       return groups;
     },

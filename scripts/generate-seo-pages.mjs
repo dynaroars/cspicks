@@ -16,7 +16,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadData, filterByYears, DEFAULT_START_YEAR, DEFAULT_END_YEAR } from '../src/data.ts';
-import { areaLabels, escapeHtml, slugify } from '../src/shared.ts';
+import { areaLabels, escapeHtml, safeExternalUrl, slugify } from '../src/shared.ts';
 import { parentMap } from '../src/data/conference-sets.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -46,7 +46,9 @@ function renderHeader() {
   </header>`;
 }
 
-function renderSchoolPage(school, faculty, allSchools) {
+const safeJsonLd = (json) => json.replace(/</g, '\\u003c');
+
+function renderSchoolPage(school, faculty) {
   const slug = slugify(school.name);
   const canonicalUrl = `${ORIGIN}/schools/${slug}/`;
   const facultyCount = faculty.length;
@@ -121,8 +123,8 @@ function renderSchoolPage(school, faculty, allSchools) {
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${ORIGIN}/og-image.png">
-  <script type="application/ld+json">${schemaJson}</script>
-  <script type="application/ld+json">${breadcrumbJson}</script>
+  <script type="application/ld+json">${safeJsonLd(schemaJson)}</script>
+  <script type="application/ld+json">${safeJsonLd(breadcrumbJson)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
@@ -206,7 +208,7 @@ function renderSchoolPage(school, faculty, allSchools) {
                 ${fAreas.map(tag => `<span class="faculty-tag">${escapeHtml(tag)}</span>`).join('')}
               </div>
               <div class="faculty-links">
-                ${f.homepage ? `<a href="${escapeHtml(f.homepage)}" target="_blank" rel="noopener noreferrer">Homepage</a>` : ''}
+                ${safeExternalUrl(f.homepage) !== '#' ? `<a href="${escapeHtml(safeExternalUrl(f.homepage))}" target="_blank" rel="noopener noreferrer">Homepage</a>` : ''}
                 ${f.scholarid ? `<a href="https://scholar.google.com/citations?user=${escapeHtml(f.scholarid)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>` : ''}
                 <a href="/index.html?q=${encodeURIComponent(f.name)}">Analysis &rarr;</a>
               </div>
@@ -288,8 +290,8 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${ORIGIN}/og-image.png">
-  <script type="application/ld+json">${schemaJson}</script>
-  <script type="application/ld+json">${breadcrumbJson}</script>
+  <script type="application/ld+json">${safeJsonLd(schemaJson)}</script>
+  <script type="application/ld+json">${safeJsonLd(breadcrumbJson)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
@@ -366,7 +368,7 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
               <span class="faculty-tag">${f.totalPapers} total papers</span>
             </div>
             <div class="faculty-links">
-              ${f.homepage ? `<a href="${escapeHtml(f.homepage)}" target="_blank" rel="noopener noreferrer">Homepage</a>` : ''}
+              ${safeExternalUrl(f.homepage) !== '#' ? `<a href="${escapeHtml(safeExternalUrl(f.homepage))}" target="_blank" rel="noopener noreferrer">Homepage</a>` : ''}
               ${f.scholarid ? `<a href="https://scholar.google.com/citations?user=${escapeHtml(f.scholarid)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>` : ''}
               <a href="/schools/${slugify(f.affiliation)}/">${escapeHtml(f.affiliation)} &rarr;</a>
             </div>
@@ -412,7 +414,7 @@ export async function generateSeoPages() {
     const schoolSubDir = path.join(schoolsDir, slug);
     await fs.mkdir(schoolSubDir, { recursive: true });
 
-    const html = renderSchoolPage(school, faculty, filtered.schools);
+    const html = renderSchoolPage(school, faculty);
     await fs.writeFile(path.join(schoolSubDir, 'index.html'), html);
     schoolPageCount++;
   }
@@ -440,19 +442,16 @@ export async function generateSeoPages() {
 
     // Find top professors for this area
     const topProfessors = Object.values(filtered.professors)
-      .map(p => {
-        const pArea = p.areas?.[areaKey];
-        return {
-          name: p.name,
-          affiliation: p.affiliation,
-          homepage: p.homepage,
-          scholarid: p.scholarid,
-          turingAwardYear: p.turingAwardYear,
-          acmFellowYear: p.acmFellowYear,
-          totalPapers: p.totalPapers,
-          areaPubs: p.areas?.[areaKey]?.adjusted || 0
-        };
-      })
+      .map(p => ({
+        name: p.name,
+        affiliation: p.affiliation,
+        homepage: p.homepage,
+        scholarid: p.scholarid,
+        turingAwardYear: p.turingAwardYear,
+        acmFellowYear: p.acmFellowYear,
+        totalPapers: p.totalPapers,
+        areaPubs: p.areas?.[areaKey]?.adjusted || 0
+      }))
       .filter(p => p.areaPubs > 0)
       .sort((a, b) => b.areaPubs - a.areaPubs);
 

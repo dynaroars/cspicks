@@ -18,6 +18,7 @@
  * live in scripts/data/social-sources.json. See TASKS/jobs.md and TASKS/grants.md, "Social-media leads".
  */
 import fs from 'node:fs/promises';
+import he from 'he';
 
 const API = 'https://api.bsky.app/xrpc';
 const DAY = 86_400_000;
@@ -135,10 +136,7 @@ export function tweetIds(text) {
   return [...new Set([...String(text).matchAll(X_STATUS)].map(match => match[1]))];
 }
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", mdash: '—', ndash: '–', hellip: '…', nbsp: ' ' };
-const decode = html => html.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, name) => name[0] === '#'
-  ? String.fromCodePoint(name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1)))
-  : ENTITIES[name.toLowerCase()] ?? whole);
+const decode = html => he.decode(html);
 
 /** A post's link to the poster's own photo/video, a hashtag, or a profile: not a page to follow. */
 const X_INTERNAL = /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/(?:hashtag\/|[^/]+\/?(?:\?|$)|[^/]+\/status\/\d+\/(?:photo|video))|^https?:\/\/pic\.(?:x|twitter)\.com\//;

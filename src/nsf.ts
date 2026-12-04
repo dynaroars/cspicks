@@ -52,6 +52,12 @@ export function parseNsfDataset(payload: unknown): NsfDataset {
   return payload as NsfDataset;
 }
 
+export async function loadNsfDataset() {
+  const response = await fetch('./nsf-awards.json');
+  if (!response.ok) throw new Error(`NSF dataset returned ${response.status}`);
+  return parseNsfDataset(await response.json());
+}
+
 // Confirmed NSF award transfers need an explicit marker: estimated funding can
 // exceed current obligations for ordinary continuing grants as well.
 const confirmedTransferAwards = new Set(['2304748']);

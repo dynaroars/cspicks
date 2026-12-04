@@ -1,4 +1,4 @@
-import { buildFundingIndex, formatFunding, fundingFacultyNameMatches, fundingMatches, fundingSchoolNameMatches, NSF_KEYWORD_SPECS, parseNsfDataset, renderFundingFacultyCard, renderFundingSchoolCard } from './nsf.js';
+import { buildFundingIndex, formatFunding, fundingFacultyNameMatches, fundingMatches, fundingSchoolNameMatches, loadNsfDataset, NSF_KEYWORD_SPECS, renderFundingFacultyCard, renderFundingSchoolCard } from './nsf.js';
 import { parseComparisonQuery } from './comparison.js';
 import { compareNumber, renderComparisonNotice, renderScoreboard } from './compare-view.js';
 import { createFilterBar } from './filters.js';
@@ -236,6 +236,7 @@ function setupSuggestions(input: HTMLInputElement) {
 }
 
 function rebuild() {
+  if (!dataset) return;
   setIndex();
   render(document.querySelector<HTMLInputElement>('#funding-search')!.value);
 }
@@ -259,9 +260,7 @@ function renderExamples() {
 async function init() {
   initTooltipPositioning();
   setupYears();
-  const response = await fetch('./nsf-awards.json');
-  if (!response.ok) throw new Error(`NSF dataset returned ${response.status}`);
-  dataset = parseNsfDataset(await response.json());
+  dataset = await loadNsfDataset();
   setIndex();
   const input = document.querySelector<HTMLInputElement>('#funding-search')!;
   input.disabled = false;
@@ -283,7 +282,6 @@ async function init() {
     render(input.value);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  input.focus();
 }
 
 init().catch(error => {

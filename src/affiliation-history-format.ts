@@ -46,7 +46,7 @@ export function encodeAffiliationHistory(history: AffiliationHistory, aliasMap: 
   for (const [name, segments] of Object.entries(decodeAffiliationHistory(history))) {
     const encoded: [number, number, number][] = [];
     for (const segment of segments || []) {
-      const school = Object.prototype.hasOwnProperty.call(aliasMap, segment.school)
+      const school = Object.hasOwn(aliasMap, segment.school)
         ? aliasMap[segment.school]
         : segment.school;
       if (!school) continue;

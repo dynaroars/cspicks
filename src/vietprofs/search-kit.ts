@@ -8,11 +8,7 @@ export type KeywordMeta = { label: string; icon?: string };
 
 // Case/diacritic-insensitive compare, e.g. so "Nguyen" matches "Nguyễn" and "Dang" matches "Đặng".
 export function normalizeText(value: string): string {
-  return value
-    .toLocaleLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd');
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
 }
 
 // "Keyword: value" prefix parsing shared by every consumer's search box, e.g.
@@ -30,8 +26,9 @@ export function parseKeywordQuery(
   if (typeof key !== 'string' || !key) return null;
   let query = (match[2] ?? '').trim();
   if (
-    (query.startsWith('"') && query.endsWith('"')) ||
-    (query.startsWith("'") && query.endsWith("'"))
+    query.length >= 2 &&
+    ((query.startsWith('"') && query.endsWith('"')) ||
+      (query.startsWith("'") && query.endsWith("'")))
   ) {
     query = query.slice(1, -1).trim();
   }
@@ -41,12 +38,12 @@ export function parseKeywordQuery(
 export function showCommandOutput(el: HTMLElement | null, message: string) {
   if (!el) return;
   el.textContent = message;
-  (el as any).hidden = false;
+  el.hidden = false;
 }
 
 export function hideCommandOutput(el: HTMLElement | null) {
   if (!el) return;
-  (el as any).hidden = true;
+  el.hidden = true;
   el.textContent = '';
 }
 
@@ -180,6 +177,9 @@ function termsInOrder(words: readonly string[], terms: readonly string[], exact:
   return true;
 }
 
+const WORD_SPLIT_RE = /[^\p{L}\p{N}]+/u;
+const VALUE_COLLATOR = new Intl.Collator(undefined, { sensitivity: 'base' });
+
 // Every value containing the query, best first: values that start with it, then values with a
 // word that starts with it (words split on spaces and hyphens, so "phung" ranks "Tuan Phung-Duc"
 // with "Dinh Phung"), then other substring matches; alphabetical within each tier. A multi-word
@@ -187,11 +187,12 @@ function termsInOrder(words: readonly string[], terms: readonly string[], exact:
 // words equal the query words in order rank first, and in-order word-prefix matches come last.
 export function rankMatches(values: readonly string[], rawQuery: string): string[] {
   const query = normalizeText(rawQuery);
+  if (!query) return values.slice().sort(VALUE_COLLATOR.compare);
   const terms = query.split(/\s+/).filter(Boolean);
   const multi = terms.length > 1;
   const tier = (value: string): number | null => {
     const text = normalizeText(value);
-    const words = text.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const words = text.split(WORD_SPLIT_RE).filter(Boolean);
     if (multi && termsInOrder(words, terms, true)) return 0;
     if (text.startsWith(query)) return 1;
     if (words.some((word) => word.startsWith(query))) return 2;
@@ -201,7 +202,7 @@ export function rankMatches(values: readonly string[], rawQuery: string): string
   return values
     .map((value) => ({ value, tier: tier(value) }))
     .filter((m): m is { value: string; tier: number } => m.tier !== null)
-    .sort((a, b) => a.tier - b.tier || a.value.localeCompare(b.value))
+    .sort((a, b) => a.tier - b.tier || VALUE_COLLATOR.compare(a.value, b.value))
     .map(({ value }) => value);
 }
 
@@ -267,10 +268,15 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
     }
   }
 
+  // The blur delay lets a click on a suggestion land; refocusing or reopening cancels it, or a
+  // blur-then-refocus within the delay would close the list the user just opened.
+  let blurTimer: ReturnType<typeof setTimeout> | undefined;
+
   function hideSuggestions() {
+    clearTimeout(blurTimer);
     activeSuggestion = -1;
     optionEls = [];
-    (suggestionPanel as any).hidden = true;
+    suggestionPanel.hidden = true;
     suggestionPanel.replaceChildren();
     input.setAttribute('aria-expanded', 'false');
     input.removeAttribute('aria-activedescendant');
@@ -346,6 +352,7 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
   }
 
   function showSuggestions() {
+    clearTimeout(blurTimer);
     const context = suggestionContext();
     const groups = opts.getSuggestionGroups
       ? opts.getSuggestionGroups(context.raw, activeScope)
@@ -389,7 +396,8 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
         empty.textContent = opts.emptyText;
         hideSuggestions();
         suggestionPanel.replaceChildren(empty);
-        (suggestionPanel as any).hidden = false;
+        suggestionPanel.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
         return;
       }
       hideSuggestions();
@@ -398,7 +406,7 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
     optionEls = nextOptions;
     suggestionPanel.replaceChildren(...children);
     setActive(-1);
-    (suggestionPanel as any).hidden = false;
+    suggestionPanel.hidden = false;
     input.setAttribute('aria-expanded', 'true');
   }
 
@@ -451,9 +459,6 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
     showSuggestions();
     debouncedChange.trigger();
   });
-  // The blur delay lets a click on a suggestion land; refocusing cancels it, or a blur-then-refocus within the delay
-  // (e.g. closing the help panel, then typing) would close the list the user just opened.
-  let blurTimer: ReturnType<typeof setTimeout> | undefined;
   // A focus given via focusQuietly() (page-load autofocus) doesn't open the list.
   input.addEventListener('focus', () => {
     clearTimeout(blurTimer);
@@ -465,14 +470,15 @@ export function createSearchController(opts: SearchControllerOptions): SearchCon
   input.addEventListener('keydown', (e) => {
     if (e.isComposing) return;
     if (e.key === 'Escape') {
-      debouncedChange.cancel();
-      hideSuggestions();
       if (input.value || activeScope) {
         e.preventDefault();
         resetScope();
         input.value = '';
         if (opts.onClear) opts.onClear();
         onChange();
+      } else {
+        debouncedChange.cancel();
+        hideSuggestions();
       }
       return;
     }
@@ -586,7 +592,7 @@ export function setupSearchHelp({
     toggle();
   });
   document.addEventListener('click', (e) => {
-    if (isOpen() && !panel.contains(e.target as Node) && e.target !== btn) hide();
+    if (isOpen() && !panel.contains(e.target as Node) && !btn.contains(e.target as Node)) hide();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen()) {
@@ -743,11 +749,16 @@ export function setupKeyboardShortcuts(opts: KeyboardShortcutOptions) {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') handleEscape(e);
+    if (e.isComposing) return;
+    if (e.key === 'Escape') {
+      handleEscape(e);
+      return;
+    }
 
     const target = e.target instanceof Element ? e.target : null;
     const typing = Boolean(
-      target && target.matches('input, textarea, select, [contenteditable="true"]'),
+      target &&
+        (target.matches('input, textarea, select') || (target as HTMLElement).isContentEditable),
     );
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
 

@@ -124,6 +124,7 @@ function getFormData() {
 
   const submission: Record<string, unknown> = {
     submissionType: kind === 'correction' ? 'edit_existing_award' : 'new_award_proposal',
+    existingId: kind === 'correction' ? (form.dataset.grantId || null) : null,
     officialUrl: url || null,
     awardName: name || null,
     sponsor: sponsor || null,
@@ -136,12 +137,6 @@ function getFormData() {
     additionalNotes: comments || null
   };
 
-  for (const [k, v] of Object.entries(submission)) {
-    if (v === null || (Array.isArray(v) && v.length === 0)) {
-      delete submission[k];
-    }
-  }
-
   return { label: name ? `${name} (${url})` : url, submission };
 }
 
@@ -149,14 +144,15 @@ function prefillFromGrant(grant: Grant) {
   const form = document.getElementById('grants-submit-form');
   if (!form) return;
 
-  if (grant.url) form.querySelector<HTMLInputElement>('#url')!.value = grant.url;
-  if (grant.name) form.querySelector<HTMLInputElement>('#name')!.value = grant.name;
-  if (grant.sponsor) form.querySelector<HTMLInputElement>('#sponsor')!.value = grant.sponsor;
-  if (grant.sponsorCategory) form.querySelector<HTMLSelectElement>('#sponsorCategory')!.value = grant.sponsorCategory;
-  if (grant.deadline) form.querySelector<HTMLInputElement>('#deadline')!.value = grant.deadline;
-  if (grant.amount) form.querySelector<HTMLInputElement>('#amount')!.value = grant.amount;
-  if (grant.summary) form.querySelector<HTMLTextAreaElement>('#summary')!.value = grant.summary;
-  if (grant.topics) form.querySelector<HTMLInputElement>('#topics')!.value = grant.topics.join(', ');
+  form.dataset.grantId = grant.id;
+  form.querySelector<HTMLInputElement>('#url')!.value = grant.url || '';
+  form.querySelector<HTMLInputElement>('#name')!.value = grant.name || '';
+  form.querySelector<HTMLInputElement>('#sponsor')!.value = grant.sponsor || '';
+  form.querySelector<HTMLSelectElement>('#sponsorCategory')!.value = grant.sponsorCategory || '';
+  form.querySelector<HTMLInputElement>('#deadline')!.value = grant.deadline || '';
+  form.querySelector<HTMLInputElement>('#amount')!.value = grant.amount || '';
+  form.querySelector<HTMLTextAreaElement>('#summary')!.value = grant.summary || '';
+  form.querySelector<HTMLInputElement>('#topics')!.value = (grant.topics || []).join(', ');
 
   const auds = (grant.targetAudience || []).map(a => a.toLowerCase());
   const facEl = form.querySelector<HTMLInputElement>('input[name="audience_faculty"]');
@@ -165,7 +161,7 @@ function prefillFromGrant(grant: Grant) {
   const postEl = form.querySelector<HTMLInputElement>('input[name="audience_postdoc"]');
 
   if (facEl) facEl.checked = auds.some(a => a.includes('faculty'));
-  if (phdEl) phdEl.checked = auds.some(a => a.includes('phd') || a.includes('doctoral') || a.includes('student'));
+  if (phdEl) phdEl.checked = auds.some(a => /phd|doctoral|graduate student/.test(a) && !a.includes('undergrad'));
   if (undEl) undEl.checked = auds.some(a => a.includes('undergrad'));
   if (postEl) postEl.checked = auds.some(a => a.includes('postdoc'));
 }

@@ -47,25 +47,35 @@ export interface ProgressStore {
 }
 
 export function createProgressStore(storageKey: string): ProgressStore {
+  let cachedRaw: string | null | undefined;
+  let cached: Record<string, ProgressStatus> = {};
   function load(): Record<string, ProgressStatus> {
+    const raw = storage()?.getItem(storageKey) ?? null;
+    if (raw === cachedRaw) return cached;
+    cachedRaw = raw;
     try {
-      const parsed: unknown = JSON.parse(storage()?.getItem(storageKey) ?? '{}');
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
-      return Object.fromEntries(Object.entries(parsed).filter(([, value]) => isStatus(value))) as Record<string, ProgressStatus>;
+      const parsed: unknown = JSON.parse(raw ?? '{}');
+      cached = (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+        ? {}
+        : Object.fromEntries(Object.entries(parsed).filter(([, value]) => isStatus(value))) as Record<string, ProgressStatus>;
     } catch {
-      return {};
+      cached = {};
     }
+    return cached;
   }
   return {
     get: id => load()[id],
     set: (id, status) => {
       const local = storage();
       if (!local) throw new Error('Browser storage is unavailable');
-      const all = load();
-      if (isStatus(status)) all[id] = status; else delete all[id];
-      local.setItem(storageKey, JSON.stringify(all));
+      const next = { ...load() };
+      if (isStatus(status)) next[id] = status; else delete next[id];
+      const serialized = JSON.stringify(next);
+      local.setItem(storageKey, serialized);
+      cachedRaw = serialized;
+      cached = next;
     },
-    all: load
+    all: () => ({ ...load() })
   };
 }
 
@@ -81,7 +91,9 @@ export function progressMatches(status: ProgressStatus | undefined, value: strin
 /** Filter a list of items by the `progress:` keyword in `query` using the given progress store. */
 export function filterByProgress<T>(items: T[], query: string, specs: KeywordSpec[], getId: (item: T) => string, store: ProgressStore): T[] {
   const values = parseKeywordQuery(query, specs).filters.progress;
-  return values?.length ? items.filter(item => values.some(value => progressMatches(store.get(getId(item)), value))) : items;
+  if (!values?.length) return items;
+  const statuses = store.all();
+  return items.filter(item => values.some(value => progressMatches(statuses[getId(item)], value)));
 }
 
 /** Delegated change listener for `[data-progress-id]` selects inside `container`. */

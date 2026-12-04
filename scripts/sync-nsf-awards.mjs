@@ -459,10 +459,12 @@ const collaborativeTitles = new Map();
 Object.values(cache.awards).forEach(award => {
   if (isCollaborativeTitle(award.title)) collaborativeTitles.set(projectTitleKey(award.title), award.title);
 });
-const pendingCollaborative = [...collaborativeTitles].filter(([key, title]) => {
-  const selected = !collaborativeFilter || projectTitleKey(title).includes(projectTitleKey(collaborativeFilter));
-  return selected && (!cache.collaborativeChecked[key] || Boolean(collaborativeFilter));
-});
+const pendingCollaborative = cacheOnly
+  ? []
+  : [...collaborativeTitles].filter(([key, title]) => {
+    const selected = !collaborativeFilter || projectTitleKey(title).includes(projectTitleKey(collaborativeFilter));
+    return selected && (!cache.collaborativeChecked[key] || Boolean(collaborativeFilter));
+  });
 process.stdout.write(`Collaborative enrichment: ${collaborativeTitles.size} project titles; ${pendingCollaborative.length} require API queries.\n`);
 
 nextIndex = 0;

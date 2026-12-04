@@ -21,5 +21,5 @@ test('grants submission helper formats readable text and URLs', () => {
 
   const emailUrl = grantSubmission.buildEmailUrl('Example Award', content);
   assert.ok(emailUrl.startsWith('mailto:root@roars.dev?'));
-  assert.ok(emailUrl.includes('subject=CS+Picks+award+submission'));
+  assert.ok(emailUrl.includes('subject=CS%20Picks%20award%20submission'));
 });

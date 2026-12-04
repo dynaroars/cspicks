@@ -120,7 +120,7 @@ function renderFacultyList(filter = facultyFilter) {
     const status = dblpFacultyLoading
       ? '<div class="sim-search-status">Searching DBLP…</div>'
       : (resultHtml || '<div class="sim-search-status">No DBLP matches</div>');
-    dblpHtml = `<div class="sim-list-heading">DBLP results · affiliation unavailable</div>${status}${resultHtml}`;
+    dblpHtml = `<div class="sim-list-heading">DBLP results · affiliation unavailable</div>${status}`;
   }
 
   const localHeading = filter
@@ -166,23 +166,35 @@ function searchFaculty(filter: string) {
 
   if (facultyFilter.length < 2 || localMatches.length > 0) return;
   dblpSearchTimer = setTimeout(async () => {
-    const results = await searchAuthor(facultyFilter);
-    if (sequence !== dblpSearchSequence) return;
-    dblpFacultyResults = results.slice(0, 10);
-    dblpFacultyLoading = false;
-    renderFacultyList();
+    try {
+      const results = await searchAuthor(facultyFilter);
+      if (sequence !== dblpSearchSequence) return;
+      dblpFacultyResults = results.slice(0, 10);
+    } catch {
+      if (sequence !== dblpSearchSequence) return;
+      dblpFacultyResults = [];
+    } finally {
+      if (sequence === dblpSearchSequence) {
+        dblpFacultyLoading = false;
+        renderFacultyList();
+      }
+    }
   }, 350);
 }
 
 
 
+let analysisSequence = 0;
+
 function resetSimulation() {
+  analysisSequence++;
   resetFacultySearch();
   selectedDblpProfiles.clear();
   selectedUniv = null;
   byId('step-univ-first').classList.remove('hidden');
   byId('step-candidates').classList.add('hidden');
   byId('step-results').classList.add('hidden');
+  byId('sim-loading').classList.add('hidden');
   byId<HTMLInputElement>('sim-univ-search').value = '';
   byId<HTMLTextAreaElement>('sim-candidates-input').value = '';
   byId('sim-univ-results').innerHTML = '';
@@ -194,7 +206,9 @@ function resetSimulation() {
 
 function resetCandidates() {
   if (!selectedUniv) return;
+  analysisSequence++;
   byId('step-results').classList.add('hidden');
+  byId('sim-loading').classList.add('hidden');
   byId('step-candidates').classList.remove('hidden');
   byId<HTMLTextAreaElement>('sim-candidates-input').value = '';
   selectedDblpProfiles.clear();
@@ -228,6 +242,14 @@ function setupSimulator() {
 
   byId('sim-reset-btn').addEventListener('click', resetSimulation);
   byId('sim-change-candidates-btn').addEventListener('click', resetCandidates);
+  byId('sim-candidates-results').addEventListener('click', event => {
+    const button = event.target instanceof Element ? event.target.closest<HTMLElement>('.papers-toggle') : null;
+    if (!button) return;
+    const list = button.nextElementSibling;
+    if (!list) return;
+    list.classList.toggle('visible');
+    button.textContent = list.classList.contains('visible') ? '▼ Hide Papers' : '▶ Show Papers';
+  });
   wireSearchInput(byId<HTMLInputElement>('sim-faculty-search'), searchFaculty);
 
   byId('sim-select-all').addEventListener('click', () => {
@@ -306,22 +328,16 @@ async function runAnalysis() {
   byId('selected-univ-display-results').textContent = `Target: ${selectedUniv.name} (${currentRankLabel(selectedUniv)})`;
   updateSimulatorUrl();
 
+  const sequence = ++analysisSequence;
   const loading = byId('sim-loading');
   const resultsContainer = byId('sim-candidates-results');
   loading.classList.remove('hidden');
   resultsContainer.innerHTML = '';
 
   const results = await performCandidatesAnalysis(selectedUniv, names, { filters, selectedDblpProfiles, appData });
+  if (sequence !== analysisSequence) return;
   loading.classList.add('hidden');
   resultsContainer.innerHTML = renderCandidateResults(results);
-  resultsContainer.querySelectorAll('.papers-toggle').forEach(button => {
-    button.addEventListener('click', () => {
-      const list = button.nextElementSibling;
-      if (!list) return;
-      list.classList.toggle('visible');
-      button.textContent = list.classList.contains('visible') ? '▼ Hide Papers' : '▶ Show Papers';
-    });
-  });
 }
 
 // A shareable link for the current setup: filters, the selected university,
@@ -395,9 +411,9 @@ function restoreFromUrl() {
   byId('selected-univ-display').textContent = `Target: ${selectedUniv.name} (${currentRankLabel(selectedUniv)})`;
   byId('step-univ-first').classList.add('hidden');
   byId('step-candidates').classList.remove('hidden');
-  populateFacultyList(selectedUniv);
   const candidates = params.get('candidates');
   if (candidates) byId<HTMLTextAreaElement>('sim-candidates-input').value = candidates;
+  populateFacultyList(selectedUniv);
 }
 
 async function init() {
@@ -414,7 +430,7 @@ async function init() {
     restoreFromUrl();
     byId('sim-loading-page').classList.add('hidden');
     byId('simulator-workflow').classList.remove('hidden');
-    byId('sim-univ-search').focus();
+    if (!selectedUniv) byId('sim-univ-search').focus();
   } catch (error) {
     console.error('Failed to initialize simulator:', error);
     byId('sim-loading-page').textContent = 'Unable to load ranking data. Please try again.';
@@ -477,8 +493,6 @@ async function performCandidatesAnalysis(
         const yearFiltered = profData.pubs.filter(p => p.year >= filters.startYear && p.year <= filters.endYear);
 
         const confFilteredPubs = yearFiltered.filter(p => publicationMatchesConferenceSet(p, filters.confSet));
-
-        console.log('CSRankings match for:', name, '→', profData.name, 'pubs:', profData.pubs.length, 'filtered:', confFilteredPubs.length);
 
         if (confFilteredPubs.length === 0) {
           // No papers in this year range/conf set - show as such

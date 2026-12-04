@@ -52,11 +52,8 @@ function sleep(ms) {
  *  since a single dead lookup must not kill the whole run. */
 async function fetchJsonWithRetry(url, { attempts = 3, timeoutMs = 15000 } = {}) {
   for (let attempt = 1; attempt <= attempts; attempt++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, { signal: controller.signal });
-      clearTimeout(timer);
+      const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
       if (res.status === 429) {
         await sleep(2000 * attempt);
         continue;
@@ -64,7 +61,6 @@ async function fetchJsonWithRetry(url, { attempts = 3, timeoutMs = 15000 } = {})
       if (!res.ok) return null;
       return await res.json();
     } catch {
-      clearTimeout(timer);
       if (attempt < attempts) await sleep(1000 * attempt);
     }
   }

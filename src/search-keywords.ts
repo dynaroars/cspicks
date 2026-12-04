@@ -20,21 +20,30 @@ interface ParsedKeywordQuery {
 
 // Whitespace after the colon is allowed ("loc: usa"), matching the help text's own examples. A quote still
 // open at the end of the query (a value being typed, e.g. `loc: "new yo`) counts as the value so far.
-const TOKEN_RE = /(^|\s)([a-z][a-z0-9_-]{0,20}):[ \t]*("[^"]*(?:"|$)|'[^']*(?:'|$)|\S+)/gi;
+export const KEYWORD_TOKEN_RE = /(^|\s)([a-z][a-z0-9_-]{0,20}):[ \t]*("[^"]*(?:"|$)|'[^']*(?:'|$)|\S+)/gi;
+
+export function unquoteKeywordValue(value: string) {
+  return value.trim().replace(/^(["'])([^]*?)\1?$/, '$2').trim();
+}
+
+export function buildKeywordAliasMap(specs: KeywordSpec[]) {
+  const keyByAlias = new Map<string, string>();
+  for (const spec of specs) {
+    keyByAlias.set(spec.key.toLowerCase(), spec.key);
+    for (const alias of spec.aliases || []) keyByAlias.set(alias.toLowerCase(), spec.key);
+  }
+  return keyByAlias;
+}
 
 export function parseKeywordQuery(raw: string, specs: KeywordSpec[]): ParsedKeywordQuery {
-  const keyByAlias = new Map<string, string>();
-  specs.forEach(spec => {
-    keyByAlias.set(spec.key.toLowerCase(), spec.key);
-    (spec.aliases || []).forEach(alias => keyByAlias.set(alias.toLowerCase(), spec.key));
-  });
+  const keyByAlias = buildKeywordAliasMap(specs);
 
   const filters: Record<string, string[]> = {};
   const rest = raw
-    .replace(TOKEN_RE, (match, lead: string, typedKey: string, rawValue: string) => {
+    .replace(KEYWORD_TOKEN_RE, (match, lead: string, typedKey: string, rawValue: string) => {
       const canonical = keyByAlias.get(typedKey.toLowerCase());
       if (!canonical) return match;
-      const value = rawValue.replace(/^(["'])([^]*?)\1?$/, '$2').trim().toLowerCase();
+      const value = unquoteKeywordValue(rawValue).toLowerCase();
       if (value) (filters[canonical] ||= []).push(value);
       return lead;
     })
@@ -64,10 +73,13 @@ export function keywordValue(value: string) {
 }
 
 export function setQueryKeyword(query: string, key: string, values: string[], specs: KeywordSpec[]) {
-  const spec = specs.find(spec => spec.key === key)!;
-  const aliases = [key, ...(spec.aliases || [])];
-  const rest = query.replace(TOKEN_RE, (match, lead: string, typedKey: string) =>
-    aliases.includes(typedKey.toLowerCase()) ? lead : match).trim();
+  const spec = specs.find(spec => spec.key === key);
+  const aliases = new Set([key, ...(spec?.aliases || [])].map(alias => alias.toLowerCase()));
+  const rest = query
+    .replace(KEYWORD_TOKEN_RE, (match, lead: string, typedKey: string) => (aliases.has(typedKey.toLowerCase()) ? lead : match))
+    .replace(/(^|\s)([a-z][a-z0-9_-]{0,20}):\s*$/i, (match, lead: string, typedKey: string) => (aliases.has(typedKey.toLowerCase()) ? lead : match))
+    .replace(/\s+/g, ' ')
+    .trim();
   return [rest, values.length ? `${key}: ${keywordValue(values.join(','))}` : ''].filter(Boolean).join(' ');
 }
 

@@ -34,7 +34,6 @@ const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getEl
 // Renders the Search page's result sections. The page injects its live state
 // and callbacks through `ctx` so these functions stay free of module globals.
 let ctx: SearchResultsContext;
-let profObserver: IntersectionObserver | null = null;
 
 export function initSearchResults(context: SearchResultsContext) {
   ctx = context;
@@ -57,6 +56,7 @@ function stopInfiniteLists() {
   infiniteObserver?.disconnect();
   infiniteObserver = null;
   infiniteColumns = [];
+  queuedColumns = [];
 }
 
 function extendInfiniteLists() {
@@ -240,10 +240,6 @@ export function searchProfessorByAffiliation(name: string, affiliation: string) 
 
 export function searchProfessors(query: string) {
   exitRankingsView();
-  if (profObserver) {
-    profObserver.disconnect();
-    profObserver = null;
-  }
 
   const allProfs = Object.values(ctx.appData.professors);
   const tokens = query.toLowerCase().split(/\s+/).filter(t => t.length > 0);
@@ -256,41 +252,7 @@ export function searchProfessors(query: string) {
 
   const container = byId('prof-results');
   container.classList.toggle('single-result', results.length === 1);
-  container.innerHTML = '';
-
-  const CHUNK_SIZE = 20;
-  let renderedCount = 0;
-
-  const renderChunk = () => {
-    const chunk = results.slice(renderedCount, renderedCount + CHUNK_SIZE);
-    if (chunk.length === 0) return;
-
-    const oldSentinel = document.getElementById('prof-sentinel');
-    if (oldSentinel) oldSentinel.remove();
-
-    const html = chunk.map(professor => ctx.renderProfessorCard(professor)).join('');
-    container.insertAdjacentHTML('beforeend', html);
-    renderedCount += CHUNK_SIZE;
-
-    if (renderedCount < results.length) {
-      const sentinel = document.createElement('div');
-      sentinel.id = 'prof-sentinel';
-      sentinel.style.height = '50px';
-      container.appendChild(sentinel);
-
-      if (profObserver) profObserver.observe(sentinel);
-    }
-  };
-
-  profObserver = new IntersectionObserver((entries) => {
-    const entry = entries[0];
-    if (entry?.isIntersecting) {
-      profObserver?.unobserve(entry.target);
-      renderChunk();
-    }
-  }, { rootMargin: '400px' });
-
-  renderChunk();
+  queueInfiniteList(container, results, professor => ctx.renderProfessorCard(professor));
 }
 
 export function findMatchingArea(query: string) {
@@ -335,9 +297,10 @@ export function searchSchools(query: string) {
   }
 
   if (confKeyMatch) {
+    const { professors, schools } = ctx.appData;
     const schoolStats: Record<string, SchoolAreaStats> = {};
 
-    Object.entries(ctx.appData.professors).forEach(([profName, prof]) => {
+    Object.entries(professors).forEach(([profName, prof]) => {
       const pubsInConf = prof.pubs.filter(p => p.area === confKeyMatch);
       if (pubsInConf.length === 0) return;
 
@@ -347,7 +310,7 @@ export function searchSchools(query: string) {
           pub,
           ctx.filters.historyMap,
           ctx.filters.aliasMap
-        ).filter(schoolName => ctx.appData.schools[schoolName]);
+        ).filter(schoolName => schools[schoolName]);
 
         publicationSchools.forEach(schoolName => {
           const stats = schoolStats[schoolName]
@@ -367,7 +330,7 @@ export function searchSchools(query: string) {
 
     results = Object.entries(schoolStats)
       .map(([schoolName, stats]) => {
-        const school = ctx.appData.schools[schoolName];
+        const school = schools[schoolName];
         if (!school) return null;
 
         return {
@@ -430,6 +393,7 @@ export function searchSchools(query: string) {
 
 export function clearSearchSections() {
   document.body.classList.remove('showing-rankings');
+  stopInfiniteLists();
   document.querySelectorAll('#conference-results, #school-results, #area-people-results, #prof-results, #dblp-results')
     .forEach(container => { container.innerHTML = ''; });
   document.getElementById('prof-results')?.classList.remove('single-result');

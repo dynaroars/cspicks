@@ -1,5 +1,5 @@
 import { drawChart } from './charts.js';
-import { areaLabels, cleanName, escapeHtml } from './shared.js';
+import { areaLabels, cleanName, escapeHtml, renderHonorBadges } from './shared.js';
 import { describeVerdict } from './metrics.js';
 import type { Chart, ChartItem } from 'chart.js';
 import type { AreaStats } from './types.js';
@@ -161,12 +161,7 @@ const sideSpan = (side: ComparisonSide, name: string) => `<span class="compariso
 
 // Turing Award / ACM Fellow badges sit next to the name in the head-to-head
 // header rather than a separate card.
-function honorBadges(entry: ComparisonEntry) {
-  return [
-    entry.turingAwardYear ? `<span class="honor-badge honor-turing" title="Turing Award recipient in ${entry.turingAwardYear}">🏆 Turing Award · ${entry.turingAwardYear}</span>` : '',
-    entry.acmFellowYear ? `<span class="honor-badge honor-acm" title="Named an ACM Fellow in ${entry.acmFellowYear}">ACM Fellow · ${entry.acmFellowYear}</span>` : ''
-  ].filter(Boolean).join('');
-}
+const honorBadges = renderHonorBadges;
 
 function verdict(type: ComparisonType, safeNameA: string, safeNameB: string, entryA: ComparisonEntry, entryB: ComparisonEntry, aWins: number, bWins: number, areaCount: number) {
   const { leader, phrase, verb, areaLeader, kind } = describeVerdict(type, entryA, entryB, aWins, bWins);

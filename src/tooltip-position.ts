@@ -115,6 +115,6 @@ export function initTooltipPositioning() {
     close(trigger);
   });
 
-  window.addEventListener('scroll', reposition, true);
+  window.addEventListener('scroll', reposition, { capture: true, passive: true });
   window.addEventListener('resize', reposition);
 }

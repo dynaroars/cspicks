@@ -1,4 +1,4 @@
-import { parentMap, scoreFromAreaCounts } from './data.js';
+import { assignCompetitionRanks, parentMap, scoreFromAreaCounts } from './data.js';
 import { rankSchoolsPerCapita } from './metrics.js';
 import { cleanName } from './shared.js';
 import type { AreaStats, FilteredSchool } from './types.js';
@@ -187,16 +187,9 @@ export function calculateRankImpact(schools: Record<string, FilteredSchool>, ops
     s._simScore = calcScore(s);
   });
 
-  allSchools.sort((a, b) => b._simScore - a._simScore || a.name.localeCompare(b.name));
-
-  let overallRank = 0;
-  let previousScore: number | null = null;
-  const overallRanks = new Map<string, number>();
-  allSchools.forEach((school, index) => {
-    if (school._simScore !== previousScore) overallRank = index + 1;
-    overallRanks.set(school.name, overallRank);
-    previousScore = school._simScore;
-  });
+  const overallRanks = new Map(
+    assignCompetitionRanks(allSchools, s => s._simScore).map(s => [s.name, s.rank])
+  );
 
   // Per-capita ranks mirror the toggle on Search and Discoveries: same rule,
   // computed once over the real (unmodified) schools for "before" and once
@@ -213,17 +206,10 @@ export function calculateRankImpact(schools: Record<string, FilteredSchool>, ops
   });
 
   areaList.forEach(area => {
-    const sorted = allSchools
-      .filter(s => (s.areas[area]?.adjusted || 0) > 0)
-      .sort((a, b) => (b.areas[area]?.adjusted || 0) - (a.areas[area]?.adjusted || 0));
-    let rank = 0;
-    let previousValue: number | null = null;
-    sorted.forEach((school, index) => {
-      const value = school.areas[area]!.adjusted;
-      if (value !== previousValue) rank = index + 1;
-      if (areaRanksAfter[school.name] !== undefined) areaRanksAfter[school.name]![area] = rank;
-      previousValue = value;
-    });
+    const active = allSchools.filter(s => (s.areas[area]?.adjusted || 0) > 0);
+    for (const school of assignCompetitionRanks(active, s => s.areas[area]!.adjusted)) {
+      if (areaRanksAfter[school.name] !== undefined) areaRanksAfter[school.name]![area] = school.rank;
+    }
   });
 
   const deltaMap = new Map<string, SimulationImpact>();

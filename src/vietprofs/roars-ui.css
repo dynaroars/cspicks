@@ -392,6 +392,7 @@
   color: var(--text-primary);
   font: inherit;
   text-align: left;
+  cursor: pointer;
 }
 
 .search-suggestion:last-child {
@@ -562,7 +563,8 @@
   display: none;
 }
 
-.back-to-top:hover {
+.back-to-top:hover,
+.back-to-top:focus-visible {
   background: var(--hover-bg);
   border-color: var(--accent-color);
   color: var(--accent-color);

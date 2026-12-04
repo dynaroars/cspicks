@@ -128,7 +128,7 @@ export function getConferenceFullLabel(key: string) {
   return full && !label.includes('(') ? `${label} (${full})` : label;
 }
 
-const VALID_REGIONS = new Set(['world', 'us', 'europe', 'asia', 'canada', 'australasia']);
+export const VALID_REGIONS = new Set(['world', 'us', 'europe', 'asia', 'canada', 'australasia']);
 const EUROPE_COUNTRIES = new Set('AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH TR UA GB VA'.split(' '));
 const ASIA_COUNTRIES = new Set('AF AM AZ BH BD BT BN KH CN GE HK IN ID IR IQ IL JP JO KZ KW KG LA LB MO MY MV MN MM NP KP KR OM PK PS PH QA SA SG LK SY TW TJ TH TL TM AE UZ VN YE'.split(' '));
 const AUSTRALASIA_COUNTRIES = new Set('AU NZ FJ PG SB VU WS TO KI FM MH PW NR TV'.split(' '));
@@ -182,10 +182,21 @@ export function getConferenceLabel(key: string) {
   return conferenceLabels[key] || key.toUpperCase();
 }
 
-function getChartColors() {
-  const isDark = typeof window !== 'undefined' && window.matchMedia
+export function isDarkMode() {
+  return typeof window !== 'undefined' && window.matchMedia
     ? window.matchMedia('(prefers-color-scheme: dark)').matches
     : false;
+}
+
+export function renderHonorBadges(entry: { turingAwardYear?: number | null; acmFellowYear?: number | null }) {
+  return [
+    entry.turingAwardYear ? `<span class="honor-badge honor-turing" title="Turing Award recipient in ${escapeHtml(entry.turingAwardYear)}">🏆 Turing Award · ${escapeHtml(entry.turingAwardYear)}</span>` : '',
+    entry.acmFellowYear ? `<span class="honor-badge honor-acm" title="Named an ACM Fellow in ${escapeHtml(entry.acmFellowYear)}">ACM Fellow · ${escapeHtml(entry.acmFellowYear)}</span>` : ''
+  ].filter(Boolean).join('');
+}
+
+function getChartColors() {
+  const isDark = isDarkMode();
   return {
     text: isDark ? '#e0e0e0' : '#666666',
     grid: isDark ? '#3d4043' : '#e5e7eb',

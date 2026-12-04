@@ -1,6 +1,6 @@
 import he from 'he';
 import { schoolAliases } from './data.js';
-import { areaLabels, cleanName, countryFlag, escapeHtml, getConferenceLabel, getInstitutionShortName, safeExternalUrl, slugify } from './shared.js';
+import { areaLabels, cleanName, countryFlag, escapeHtml, getConferenceLabel, getInstitutionShortName, renderHonorBadges, safeExternalUrl, slugify } from './shared.js';
 import type { AffiliationHistory, AreaStats, FilteredData, FilteredProfessor, FilteredSchool, RawData, SchoolAliasMap, SchoolAreaStats } from './types.js';
 
 export interface CardContext {
@@ -24,13 +24,19 @@ export interface CardContext {
 // pruned so a long session doesn't pin every superseded result set.
 const deferredBodies = new Map<string, () => string>();
 let nextDeferredId = 0;
+let pruneThreshold = 500;
 
 function cardContent(collapsed: boolean, render: () => string) {
   if (!collapsed) return `<div class="card-content">${render()}</div>`;
-  if (deferredBodies.size > 500 && typeof document !== 'undefined') {
+  if (deferredBodies.size > pruneThreshold && typeof document !== 'undefined') {
+    const liveIds = new Set<string>();
+    document.querySelectorAll<HTMLElement>('[data-deferred]').forEach(el => {
+      if (el.dataset.deferred) liveIds.add(el.dataset.deferred);
+    });
     for (const id of deferredBodies.keys()) {
-      if (!document.querySelector(`[data-deferred="${id}"]`)) deferredBodies.delete(id);
+      if (!liveIds.has(id)) deferredBodies.delete(id);
     }
+    pruneThreshold = Math.max(500, deferredBodies.size * 2);
   }
   const id = String(nextDeferredId++);
   deferredBodies.set(id, render);
@@ -153,10 +159,7 @@ export function renderProfessorCard(prof: FilteredProfessor, context: CardContex
   const sortedAreas = Object.entries(prof.areas).sort(([, a], [, b]) => b.adjusted - a.adjusted);
   const exact = cleanName(prof.name).toLowerCase() === context.currentQuery;
   const papers = [...(prof.pubs || [])].sort((a, b) => b.year - a.year);
-  const honors = [
-    prof.turingAwardYear ? `<span class="honor-badge honor-turing" title="Turing Award recipient in ${prof.turingAwardYear}">🏆 Turing Award · ${prof.turingAwardYear}</span>` : '',
-    prof.acmFellowYear ? `<span class="honor-badge honor-acm" title="Named an ACM Fellow in ${prof.acmFellowYear}">ACM Fellow · ${prof.acmFellowYear}</span>` : ''
-  ].filter(Boolean).join('');
+  const honors = renderHonorBadges(prof);
   const headerTag = exact ? 'div' : 'button';
   const headerAttributes = exact
     ? ''

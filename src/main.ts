@@ -3,9 +3,10 @@ import { initAnalysis, refreshAnalysis, setAnalysisTarget } from './analysis.js'
 import { hideComparison, initComparison, isComparing, renderComparison, resolveComparison } from './comparison.js';
 import { getConferenceAreaMap, loadData, publicationMatchesConferenceSet, schoolAliases } from './data.js';
 import { createFilterBar } from './filters.js';
-import { applyPerCapitaRanks, buildPriorPeriodData, calculateDiscoveryInsights, calculateSubfieldDiscoveries } from './metrics.js';
+import { calculateDiscoveryInsights, calculateSubfieldDiscoveries } from './metrics.js';
 import { renderDeferredContent, renderProfessorCard as renderProfessorCardView, renderSchoolCard as renderSchoolCardView } from './search-cards.js';
 import { createSearchControls, focusSearchOnLoad, renderSearchExamples as renderExampleChips, sample, updateSearchUrl } from './search-controls.js';
+import type { SearchExample } from './search-controls.js';
 import { parseKeywordQuery } from './search-keywords.js';
 import { clearSearchSections, createDblpAuthorSearch, filterSearchRecords, initSearchResults, searchAreaPeople, searchProfessorByAffiliation, searchProfessors, searchSchools, showDefaultRankings } from './search-results.js';
 import { SITE_NAME, updatePageMeta } from './seo.js';
@@ -43,13 +44,6 @@ let applyingHistory = false;
 function clearSearchDebounce() {
   if (searchDebounce) clearTimeout(searchDebounce);
   searchDebounce = undefined;
-}
-
-interface SearchExample {
-  label: string;
-  query?: string;
-  href?: string;
-  title?: string;
 }
 
 function getCardContext(): CardContext & { confSet: string } {
@@ -119,10 +113,18 @@ async function init() {
     get priorAppData() { return priorAppData; },
     resolveTarget: resolveAnalysisTarget
   });
+  let cachedSearchKey = '';
+  let cachedSearchBase: FilteredData | null = null;
+  let cachedSearchData: FilteredData = appData;
   initSearchResults({
     get appData() {
       const query = document.querySelector<HTMLInputElement>('#main-search')?.value || '';
-      return filterSearchRecords(appData, parseKeywordQuery(query, MAIN_KEYWORD_SPECS).filters, filters.confSet, { historyMap: filters.historyMap, aliasMap: filters.aliasMap });
+      const key = `${query}\0${filters.confSet}\0${filters.historical}`;
+      if (cachedSearchBase === appData && cachedSearchKey === key) return cachedSearchData;
+      cachedSearchBase = appData;
+      cachedSearchKey = key;
+      cachedSearchData = filterSearchRecords(appData, parseKeywordQuery(query, MAIN_KEYWORD_SPECS).filters, filters.confSet, { historyMap: filters.historyMap, aliasMap: filters.aliasMap });
+      return cachedSearchData;
     },
     get filters() { return filters; },
     renderProfessorCard,
@@ -357,18 +359,7 @@ function refreshData() {
 
 function updatePriorData() {
   if (!rawData) return;
-  priorAppData = buildPriorPeriodData(
-    rawData,
-    filters.startYear,
-    filters.endYear,
-    filters.region,
-    filters.historyMap,
-    filters.aliasMap,
-    filters.confSet
-  );
-  if (filters.perCapita) {
-    applyPerCapitaRanks(priorAppData);
-  }
+  priorAppData = filters.applyPrior(rawData);
 }
 
 function setupSearch() {
@@ -549,10 +540,9 @@ function renderSearchExamples() {
   // Prefer schools with a short name so a comparison chip stays on one line.
   const abbreviated = schools.map(asSchool).filter(entry => entry.label !== entry.query);
 
-  const conferenceLabel = (area: string) => (area === 'nips' ? 'NeurIPS' : area.toUpperCase());
   const familiarConferences = ['pldi', 'nips', 'icml', 'cvpr', 'sigcomm', 'sosp', 'chi', 'sigmod', 'fse', 'icse']
     .filter(area => publicationMatchesConferenceSet({ area }, filters.confSet))
-    .map(area => ({ label: conferenceLabel(area), query: conferenceLabel(area) }));
+    .map(area => { const label = getConferenceLabel(area); return { label, query: label }; });
   const areaItems = Object.values(areaLabels).map(label => ({ label, query: label }));
 
   const examples: SearchExample[] = [

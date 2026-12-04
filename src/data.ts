@@ -93,19 +93,21 @@ async function loadDataFromSources(): Promise<RawData> {
     return rosterNamesByBase.get(base)?.size === 1 ? honorMap.get(base) : null;
   };
 
+  const normalizeOrcid = (raw?: string) => {
+    const orcid = raw?.trim() || '';
+    return /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(orcid) && orcid !== '0000-0000-0000-0000' ? orcid : null;
+  };
+
   csrankings.forEach(row => {
     if (row.name?.trim() && row.affiliation?.trim()) {
       const name = row.name.trim();
       const affiliation = row.affiliation.trim();
-      const orcid = row.orcid?.trim() || '';
       professors[name] = {
         name: name,
         affiliation,
         homepage: row.homepage,
         scholarid: row.scholarid,
-        orcid: /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(orcid) && orcid !== '0000-0000-0000-0000'
-          ? orcid
-          : null,
+        orcid: normalizeOrcid(row.orcid),
         aliases: [],
         unitNotes: [],
         turingAwardYear: lookupHonor(turingByName, name) || null,
@@ -144,11 +146,6 @@ async function loadDataFromSources(): Promise<RawData> {
         professor.unitNotes.push(unitNote);
       }
 
-      // Skip next-tier conferences (matches CSRankings default behavior)
-      // if (nextTier[row.area]) {
-      //   return;
-      // }
-
       professor.pubs.push({
         area: row.area.trim(),
         year,
@@ -186,8 +183,8 @@ async function loadDataFromSources(): Promise<RawData> {
     attachAlias(row.old_name, row.new_name);
     const canonicalName = row.new_name?.trim();
     const professor = canonicalName ? professors[canonicalName] : undefined;
-    const orcid = row.orcid?.trim() || '';
-    if (professor && !professor.orcid && /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(orcid)) {
+    const orcid = normalizeOrcid(row.orcid);
+    if (professor && !professor.orcid && orcid) {
       professor.orcid = orcid;
     }
   });
@@ -315,9 +312,12 @@ export function loadCoreExtraPubs(): Promise<Map<string, Publication[]>> {
 // the benefit of the doubt and is used as-is.
 const IMPLAUSIBLE_HISTORY_INSTITUTION_COUNT = 8;
 
+function resolveAliasSchool(school: string, aliasMap: SchoolAliasMap | null): string | null {
+  return aliasMap && Object.hasOwn(aliasMap, school) ? (aliasMap[school] ?? null) : school;
+}
+
 function isImplausibleHistory(history: AffiliationSegment[], currentAffiliation: string, aliasMap: SchoolAliasMap | null) {
-  const resolved = new Set(history.map(segment =>
-    (aliasMap && Object.prototype.hasOwnProperty.call(aliasMap, segment.school) ? aliasMap[segment.school] : null) ?? segment.school));
+  const resolved = new Set(history.map(segment => resolveAliasSchool(segment.school, aliasMap)).filter((s): s is string => Boolean(s)));
   return resolved.size >= IMPLAUSIBLE_HISTORY_INSTITUTION_COUNT && !resolved.has(currentAffiliation);
 }
 
@@ -337,19 +337,17 @@ export function getPublicationSchools(
   if (!history || history.length === 0) return fallback;
   if (isImplausibleHistory(history, professor.affiliation, aliasMap)) return fallback;
 
-  const matches = history.filter(segment =>
-    publication.year >= segment.start && publication.year <= segment.end
-  );
+  return getSchoolsFromHistory(history, publication.year, aliasMap);
+}
 
-  if (matches.length === 0) return [];
-
-  const schools = matches
-    .map(segment => Object.prototype.hasOwnProperty.call(aliasMap || {}, segment.school)
-      ? aliasMap![segment.school]!
-      : segment.school)
-    .filter(Boolean);
-
-  return [...new Set(schools)];
+function getSchoolsFromHistory(history: AffiliationSegment[], year: number, aliasMap: SchoolAliasMap | null): string[] {
+  const schools: string[] = [];
+  for (const segment of history) {
+    if (year < segment.start || year > segment.end) continue;
+    const school = resolveAliasSchool(segment.school, aliasMap);
+    if (school && !schools.includes(school)) schools.push(school);
+  }
+  return schools;
 }
 
 
@@ -414,9 +412,14 @@ function collectFilteredData(
 
     const areaStats: Record<string, AreaStats> = {};
     const credited: Publication[] = [];
+    const history = historyMap?.[name];
+    const useFallbackSchool = !history || history.length === 0 || isImplausibleHistory(history, prof.affiliation, aliasMap);
+    const fallbackSchools = useFallbackSchool && isInRegion(prof.affiliation) ? [prof.affiliation] : [];
 
     inRange.forEach(pub => {
-      const pubSchools = getPublicationSchools(prof, pub, historyMap, aliasMap).filter(isInRegion);
+      const pubSchools = useFallbackSchool
+        ? fallbackSchools
+        : getSchoolsFromHistory(history, pub.year, aliasMap).filter(isInRegion);
       // A professor's regional totals should contain only publications credited
       // to a school in the selected region.
       if (pubSchools.length === 0) return;
@@ -434,16 +437,18 @@ function collectFilteredData(
         school.totalCount += pub.count;
         school.totalAdjusted += pub.adjustedcount;
 
-        if (!school.areas[area]) school.areas[area] = { count: 0, adjusted: 0, faculty: [], facultyStats: {} };
-        school.areas[area].count += pub.count;
-        school.areas[area].adjusted += pub.adjustedcount;
-        if (!school.areas[area].faculty.includes(name)) school.areas[area].faculty.push(name);
+        const schoolArea = school.areas[area] || (school.areas[area] = { count: 0, adjusted: 0, faculty: [], facultyStats: {} });
+        schoolArea.count += pub.count;
+        schoolArea.adjusted += pub.adjustedcount;
 
         // Per-area, per-person totals have to be accumulated here: in historical
         // mode a professor's own area stats span every school they published
         // from, so they cannot be re-derived for one school after the fact.
-        const areaFaculty = school.areas[area].facultyStats[name]
-          || (school.areas[area].facultyStats[name] = { count: 0, adjusted: 0 });
+        let areaFaculty = schoolArea.facultyStats[name];
+        if (!areaFaculty) {
+          schoolArea.faculty.push(name);
+          areaFaculty = schoolArea.facultyStats[name] = { count: 0, adjusted: 0 };
+        }
         areaFaculty.count += pub.count;
         areaFaculty.adjusted += pub.adjustedcount;
 
@@ -505,16 +510,10 @@ function scoreSchools(schoolList: FilteredSchool[]) {
 export function assignCompetitionRanks<T>(items: T[], valueOf: (item: T) => number): Array<T & { rank: number }> {
   const ordered = [...items].sort((a, b) => valueOf(b) - valueOf(a));
   let rank = 0;
-  let ties = 1;
   let previousValue: number | null = null;
-  ordered.forEach(item => {
+  ordered.forEach((item, index) => {
     const value = valueOf(item);
-    if (value !== previousValue) {
-      rank += ties;
-      ties = 1;
-    } else {
-      ties++;
-    }
+    if (value !== previousValue) rank = index + 1;
     (item as T & { rank: number }).rank = rank;
     previousValue = value;
   });
@@ -525,17 +524,12 @@ function rankSchools(schoolList: FilteredSchool[]) {
   schoolList.sort((a, b) => (b.score || 0) - (a.score || 0) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
   let rank = 0;
-  let ties = 1;
-  let previousScore = -1;
-  schoolList.forEach(school => {
-    if (school.score !== previousScore) {
-      rank += ties;
-      ties = 1;
-    } else {
-      ties++;
-    }
+  let previousScore: number | null = null;
+  schoolList.forEach((school, index) => {
+    const score = school.score ?? 0;
+    if (score !== previousScore) rank = index + 1;
     school.rank = rank;
-    previousScore = school.score!;
+    previousScore = score;
   });
 
   topLevelAreas.forEach(area => {
@@ -670,8 +664,8 @@ function mergeAffiliationHistory(
     if (!manualGroups[name]) manualGroups[name] = [];
     manualGroups[name].push({
       school: item.school.trim(),
-      start: parseInt(item.start || '') || 1970,
-      end: parseInt(item.end || '') || new Date().getFullYear()
+      start: parseInt(item.start || '', 10) || 1970,
+      end: parseInt(item.end || '', 10) || new Date().getFullYear()
     });
   });
 

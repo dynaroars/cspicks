@@ -20,20 +20,29 @@ interface FavoritesStore {
 }
 
 export function createFavoritesStore(storageKey: string): FavoritesStore {
+  let cachedRaw: string | null | undefined;
+  let cached = new Set<string>();
   function load(): Set<string> {
+    const raw = storage()?.getItem(storageKey) ?? null;
+    if (raw === cachedRaw) return cached;
+    cachedRaw = raw;
     try {
-      const parsed = JSON.parse(storage()?.getItem(storageKey) ?? '[]');
-      return new Set(Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : []);
+      const parsed = JSON.parse(raw ?? '[]');
+      cached = new Set(Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : []);
     } catch {
-      return new Set();
+      cached = new Set();
     }
+    return cached;
   }
 
   // Throws when storage is blocked or full, so the star never claims a save that didn't happen.
   function save(ids: Set<string>) {
     const local = storage();
     if (!local) throw new Error('Browser storage is unavailable');
-    local.setItem(storageKey, JSON.stringify([...ids]));
+    const serialized = JSON.stringify([...ids]);
+    local.setItem(storageKey, serialized);
+    cachedRaw = serialized;
+    cached = ids;
   }
 
   function isFavorite(id: string) {
@@ -41,11 +50,11 @@ export function createFavoritesStore(storageKey: string): FavoritesStore {
   }
 
   function toggle(id: string) {
-    const ids = load();
-    const next = ids.has(id);
-    if (next) ids.delete(id); else ids.add(id);
+    const ids = new Set(load());
+    const had = ids.has(id);
+    if (had) ids.delete(id); else ids.add(id);
     save(ids);
-    return !next;
+    return !had;
   }
 
   return { isFavorite, toggle, all: () => [...load()] };

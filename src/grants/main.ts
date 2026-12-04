@@ -93,34 +93,30 @@ function render() {
 }
 
 function buildSuggestions() {
+  const items = grantsSuggestions(allGrants);
+  const keywordSources = {
+    sponsor: items.sponsors, audience: searchChoices(['faculty', 'students', 'phd', 'undergrad', 'postdoc']), topic: items.topics,
+    category: searchChoices(['government', 'industry', 'foundation', 'society']),
+    deadline: searchChoices({ soon: 'Next 30 days', week: 'Next 7 days', rolling: 'Rolling / open', fixed: 'Fixed dates' }), status: searchChoices(['all', 'current', 'historical']),
+    citizenship: searchChoices({ international: 'Not limited to US citizens or residents', open: 'Stated open to international applicants', pr: 'US permanent residents eligible', 'us-only': 'US citizens only' }),
+    added: searchChoices({ week: 'Added in the last 7 days', month: 'Added in the last month' }),
+    loc: searchChoices([...new Set(allGrants.flatMap(grant => grant.locations || []))]),
+    progress: searchChoices(PROGRESS_SEARCH_CHOICES),
+    favorites: searchChoices(['only'])
+  };
   return createSearchControls({
     input,
     listbox: document.getElementById('universal-suggestions')!,
     specs: GRANTS_KEYWORD_SPECS, example: 'audience: phd category: industry topic: AI',
     examples: document.getElementById('grants-examples'), onQuery: () => render(),
-    getKeywordSources: () => {
-      const items = grantsSuggestions(allGrants);
-      return {
-        sponsor: items.sponsors, audience: searchChoices(['faculty', 'students', 'phd', 'undergrad', 'postdoc']), topic: items.topics,
-        category: searchChoices(['government', 'industry', 'foundation', 'society']),
-        deadline: searchChoices({ soon: 'Next 30 days', week: 'Next 7 days', rolling: 'Rolling / open', fixed: 'Fixed dates' }), status: searchChoices(['all', 'current', 'historical']),
-        citizenship: searchChoices({ international: 'Not limited to US citizens or residents', open: 'Stated open to international applicants', pr: 'US permanent residents eligible', 'us-only': 'US citizens only' }),
-        added: searchChoices({ week: 'Added in the last 7 days', month: 'Added in the last month' }),
-        loc: searchChoices([...new Set(allGrants.flatMap(grant => grant.locations || []))]),
-        progress: searchChoices(PROGRESS_SEARCH_CHOICES),
-        favorites: searchChoices(['only'])
-      };
-    },
+    getKeywordSources: () => keywordSources,
     emptyText: 'No matching grant, sponsor, or topic',
-    getGroups: query => {
-      const items = grantsSuggestions(allGrants);
-      return [
-        ['Awards & Fellowships', rankSuggestions(items.awards, query, 8)],
-        ['Sponsors & Agencies', rankSuggestions(items.sponsors, query, 5)],
-        ['Target Audience', rankSuggestions(items.audiences, query, 4)],
-        ['Topics & Research Areas', rankSuggestions(items.topics, query, 5)]
-      ];
-    },
+    getGroups: query => [
+      ['Awards & Fellowships', rankSuggestions(items.awards, query, 8)],
+      ['Sponsors & Agencies', rankSuggestions(items.sponsors, query, 5)],
+      ['Target Audience', rankSuggestions(items.audiences, query, 4)],
+      ['Topics & Research Areas', rankSuggestions(items.topics, query, 5)]
+    ],
     onSelect: item => {
       if (!item.value && item.type === 'award' && item.grantId) {
         input.value = item.value || item.label;

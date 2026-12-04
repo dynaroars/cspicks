@@ -54,7 +54,7 @@ export function summarizeJobs(jobs: Job[], now = Date.now()): Stat[] {
   const active = jobs.filter(job => isActive(job, now));
   return [
     { label: 'Active job postings', value: count(active.length), note: `${count(jobs.length)} listed including closed` },
-    { label: 'Hiring universities', value: count(new Set(active.map(job => job.school)).size), note: `in ${count(new Set(active.map(job => job.state)).size)} states` }
+    { label: 'Hiring universities', value: count(new Set(active.map(job => job.school)).size), note: `in ${count(new Set(active.map(job => job.state).filter(Boolean)).size)} states` }
   ];
 }
 
@@ -120,11 +120,14 @@ export function crawlCompleteness(crawl: CrawlFreshness): Completeness[] {
 const pct = (part: number, whole: number) => whole ? Math.round(part / whole * 1000) / 10 : 0;
 
 export function renderCompleteness(metrics: Completeness[]) {
-  return `<div class="completeness-grid">${metrics.map(m => `<div class="completeness-card">
-    <div class="completeness-header"><span class="completeness-label">${escapeHtml(m.label)}</span><strong class="completeness-pct">${pct(m.count, m.total)}%</strong></div>
-    <div class="progress-bar-bg" role="progressbar" aria-label="${escapeHtml(m.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct(m.count, m.total)}"><div class="progress-bar-fill" style="width: ${pct(m.count, m.total)}%"></div></div>
+  return `<div class="completeness-grid">${metrics.map(m => {
+    const percent = pct(m.count, m.total);
+    return `<div class="completeness-card">
+    <div class="completeness-header"><span class="completeness-label">${escapeHtml(m.label)}</span><strong class="completeness-pct">${percent}%</strong></div>
+    <div class="progress-bar-bg" role="progressbar" aria-label="${escapeHtml(m.label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><div class="progress-bar-fill" style="width: ${percent}%"></div></div>
     <div class="completeness-meta"><span>${count(m.count)} of ${count(m.total)} records</span><span class="completeness-desc">${escapeHtml(m.description)}</span></div>
-  </div>`).join('')}</div>`;
+  </div>`;
+  }).join('')}</div>`;
 }
 
 /** The pulse badge: postings confirmed recently and hiring pages crawled this week. */
@@ -132,7 +135,8 @@ export function renderRecentUpdates(jobs: Job[] | null, crawl: CrawlFreshness | 
   const parts: string[] = [];
   if (jobs) {
     const seen = (days: number) => jobs.filter(job => now - Date.parse(job.lastSeenAt) <= days * DAY).length;
-    if (seen(30)) parts.push(`<strong>${count(seen(30))} job postings</strong> confirmed on hiring pages in the past 30 days (${count(seen(7))} this week)`);
+    const seen30 = seen(30);
+    if (seen30) parts.push(`<strong>${count(seen30)} job postings</strong> confirmed on hiring pages in the past 30 days (${count(seen(7))} this week)`);
   }
   if (crawl?.checked7) parts.push(`<strong>${count(crawl.checked7)} schools</strong> crawled this week`);
   if (!parts.length) return '';
@@ -318,7 +322,7 @@ function wireGrowth(history: HistoryPoint[]) {
     if (!themeWired) { themeWired = true; onThemeChange(() => void draw()); }
   };
   document.getElementById('stats-health')?.addEventListener('click', event => {
-    const button = (event.target as Element).closest<HTMLButtonElement>('.growth-metric-btn');
+    const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('.growth-metric-btn') : null;
     if (!button?.dataset.metric || button.dataset.metric === active) return;
     active = button.dataset.metric as GrowthMetric;
     const section = document.querySelector('.health-growth-section');

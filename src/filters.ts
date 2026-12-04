@@ -1,6 +1,6 @@
 import { DEFAULT_END_YEAR, DEFAULT_START_YEAR, filterByYears, loadAffiliationData, loadCoreExtraPubs, normalizeConferenceSet } from './data.js';
-import { applyPerCapitaRanks } from './metrics.js';
-import { getInitialRegion, rememberRegion } from './shared.js';
+import { applyPerCapitaRanks, buildPriorPeriodData } from './metrics.js';
+import { escapeHtml, getInitialRegion, rememberRegion, VALID_REGIONS } from './shared.js';
 import type { ConferenceSetId } from './data/conference-sets.js';
 import type { AffiliationHistory, FilteredData, Publication, RawData, SchoolAliasMap } from './types.js';
 
@@ -23,6 +23,7 @@ export interface FilterController extends FilterState {
   readonly corePubsMap: Map<string, Publication[]> | null;
   setDisabled(disabled: boolean): void;
   apply(rawData: RawData): FilteredData;
+  applyPrior(rawData: RawData): FilteredData;
   toParams(target?: URLSearchParams): URLSearchParams;
   ready(): Promise<FilterController>;
 }
@@ -59,8 +60,6 @@ const REGIONS: Array<[string, string]> = [
   ['canada', 'Canada'],
   ['australasia', 'Australasia']
 ];
-const REGION_IDS = new Set(REGIONS.map(([value]) => value));
-
 const isCoreConfSet = (confSet: ConferenceSetId) =>
   confSet === 'core' || confSet === 'core-a-only' || confSet === 'core-a';
 
@@ -72,6 +71,8 @@ const CONF_SETS: Array<[ConferenceSetId, string]> = [
   ['core-a', 'CORE A*/A'],
   ['all-union', 'All (Union)']
 ];
+
+export const CONF_SET_LABELS: Record<string, string> = Object.fromEntries(CONF_SETS);
 
 // Versioned: the conference-set default changed from CSRankings-default to
 // All (Union), so readers carrying the old stored value would otherwise
@@ -207,7 +208,7 @@ export function createFilterBar(mount: string | Element, {
   if (persisted.percapita && typeof stored.perCapita === 'boolean') state.perCapita = stored.perCapita;
 
   const regionParam = params.get('region');
-  if (regionParam && REGION_IDS.has(regionParam)) state.region = regionParam;
+  if (regionParam && VALID_REGIONS.has(regionParam)) state.region = regionParam;
   if (params.has('start')) {
     const startYear = Number.parseInt(params.get('start')!, 10);
     if (Number.isFinite(startYear)) state.startYear = startYear;
@@ -222,12 +223,15 @@ export function createFilterBar(mount: string | Element, {
   if (params.has('percapita')) state.perCapita = params.get('percapita') === 'true';
   state.startYear = Math.min(Math.max(state.startYear, years.min), years.max);
   state.endYear = Math.min(Math.max(state.endYear, years.min), years.max);
+  if (state.startYear > state.endYear) {
+    [state.startYear, state.endYear] = [state.endYear, state.startYear];
+  }
   storeFilters(state, persisted);
 
   element.className = ['filters', 'search-filters', className].filter(Boolean).join(' ');
   element.setAttribute('aria-label', label);
   element.innerHTML = `
-    ${prefix ? `<span class="filter-sentence-prefix"${prefixId ? ` id="${prefixId}"` : ''}>${prefix}</span>` : ''}
+    ${prefix ? `<span class="filter-sentence-prefix"${prefixId ? ` id="${escapeHtml(prefixId)}"` : ''}>${escapeHtml(prefix)}</span>` : ''}
     ${has('region') ? `<div class="filter-group search-region-control">
       <select id="region-select" class="field-select" aria-label="Region">${optionsHtml(REGIONS, state.region)}</select>
     </div>` : ''}
@@ -295,9 +299,14 @@ export function createFilterBar(mount: string | Element, {
     apply(rawData: RawData) {
       const data = filterByYears(rawData, state.startYear, state.endYear, state.region,
         controller.historyMap, controller.aliasMap, state.confSet, controller.corePubsMap);
-      if (state.perCapita) {
-        applyPerCapitaRanks(data);
-      }
+      if (state.perCapita) applyPerCapitaRanks(data);
+      return data;
+    },
+
+    applyPrior(rawData: RawData) {
+      const data = buildPriorPeriodData(rawData, state.startYear, state.endYear, state.region,
+        controller.historyMap, controller.aliasMap, state.confSet, controller.corePubsMap);
+      if (state.perCapita) applyPerCapitaRanks(data);
       return data;
     },
 
@@ -318,8 +327,10 @@ export function createFilterBar(mount: string | Element, {
     // Loads affiliation/CORE-extra data if the page starts with History
     // enabled or CORE A/A* already selected (e.g. via a shared URL).
     async ready() {
-      if (state.historical) await loadHistoryMaps();
-      if (isCoreConfSet(state.confSet)) await loadCoreExtraPubsMap();
+      await Promise.all([
+        state.historical ? loadHistoryMaps() : null,
+        isCoreConfSet(state.confSet) ? loadCoreExtraPubsMap() : null
+      ]);
       return controller;
     }
   };
@@ -336,7 +347,6 @@ export function createFilterBar(mount: string | Element, {
     summary.textContent = `Dataset settings · ${parts.join(' · ')}`;
   };
   summarizeSettings();
-  element.addEventListener('change', () => queueMicrotask(summarizeSettings));
   const readControls = () => {
     if (regionSelect) {
       state.region = regionSelect.value;
@@ -358,7 +368,6 @@ export function createFilterBar(mount: string | Element, {
   [regionSelect, startSelect, endSelect].forEach(control => {
     control?.addEventListener('change', () => {
       readControls();
-      summarizeSettings();
       onChange(controller);
     });
   });
@@ -380,7 +389,6 @@ export function createFilterBar(mount: string | Element, {
     }
     state.confSet = nextConfSet;
     readControls();
-    summarizeSettings();
     onChange(controller);
   });
 

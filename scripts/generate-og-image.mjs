@@ -10,15 +10,18 @@
  */
 import { chromium } from '@playwright/test';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const template = path.join(__dirname, 'og-card-template.html');
 const output = path.join(__dirname, '../public/og-image.png');
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-await page.goto(`file://${template}`);
-await page.screenshot({ path: output });
-await browser.close();
+try {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.goto(pathToFileURL(template).href);
+  await page.screenshot({ path: output });
+} finally {
+  await browser.close();
+}
 console.log(`Wrote ${output}`);

@@ -1,6 +1,6 @@
 import { escapeHtml, safeExternalUrl } from './shared.js';
 import { createFavoritesStore, favoriteToggleButton, onlyFavorites } from './favorites.js';
-import { downloadCalendar } from './calendar.js';
+import { downloadCalendar, downloadFile } from './calendar.js';
 import type { CalendarEvent } from './calendar.js';
 import { PROGRESS_LABELS } from './progress.js';
 import type { ProgressStatus } from './progress.js';
@@ -48,11 +48,18 @@ export function opportunityMeta(items: Array<{ label: string; value?: string; ht
 
 const DAY_MS = 86400000;
 const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
+const ISO_DAY_FORMAT = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
-/** UTC midnight of a YYYY-MM-DD day, or null. */
+/** UTC midnight of a valid YYYY-MM-DD day, or null. */
 export function dayValue(day: unknown) {
   const match = ISO_DAY.exec(String(day ?? ''));
-  return match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null;
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const dateOfMonth = Number(match[3]);
+  const value = Date.UTC(year, month, dateOfMonth);
+  const parsed = new Date(value);
+  return parsed.getUTCFullYear() === year && parsed.getUTCMonth() === month && parsed.getUTCDate() === dateOfMonth ? value : null;
 }
 
 /** Whole days from `day` to today (UTC); null for a missing or malformed day. */
@@ -63,7 +70,7 @@ export function daysSince(day: unknown, now = Date.now()) {
   return Math.round((today - value) / DAY_MS);
 }
 
-export const NEW_FOR_DAYS = 7;
+const NEW_FOR_DAYS = 7;
 
 /** True when the record was added to the dataset within the last `days` days. */
 export function isRecentlyAdded(addedAt: unknown, now = Date.now(), days = NEW_FOR_DAYS) {
@@ -86,8 +93,7 @@ export function newBadge(addedAt: unknown, now = Date.now()) {
 
 export function formatIsoDay(day: unknown) {
   const value = dayValue(day);
-  if (value === null) return '';
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(value));
+  return value === null ? '' : ISO_DAY_FORMAT.format(new Date(value));
 }
 
 function ago(days: number) {
@@ -115,7 +121,7 @@ const SOCIAL_HOSTS: Array<[RegExp, string]> = [
 ];
 
 /** "Spotted in a Bluesky post ↗": the network is named from the host; a Mastodon or other host reads "social post". */
-export function sourcePostCredit(sourcePost: unknown) {
+function sourcePostCredit(sourcePost: unknown) {
   const href = safeExternalUrl(sourcePost);
   if (href === '#') return '';
   const host = new URL(href).hostname.replace(/^www\./, '');
@@ -143,7 +149,7 @@ export interface StageView { stage: string; date: string; required?: boolean; no
 export function opportunityStages(stages: StageView[], estimated = false) {
   if (!stages.length) return '';
   const items = stages.map(stage => {
-    const left = stage.state === 'passed' ? 'passed' : stage.daysLeft === 0 ? 'today' : `${stage.daysLeft} day${stage.daysLeft === 1 ? '' : 's'} left`;
+    const left = stage.state === 'passed' ? 'passed' : stage.daysLeft === 0 ? 'today' : `in ${stage.daysLeft} day${stage.daysLeft === 1 ? '' : 's'}`;
     const tone = stage.state === 'passed' ? 'is-passed' : stage.daysLeft <= 7 ? 'is-urgent' : stage.daysLeft <= 30 ? 'is-soon' : '';
     const tags = [
       stage.required === true ? 'required' : stage.required === false ? 'optional' : '',
@@ -205,12 +211,7 @@ export function scrollToHashCard() {
 
 /** Trigger a browser download of a Markdown file. */
 export function downloadMarkdown(filename: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
-  const link = Object.assign(document.createElement('a'), { href: url, download: filename });
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  downloadFile(filename, content, 'text/markdown;charset=utf-8');
 }
 
 /** Wire the `#favorites-actions` ⋯ menu (calendar `.ics` export + Markdown shortlist export). */
@@ -230,8 +231,8 @@ export function wireFavoritesActions<T>(options: {
 
   const update = () => {
     if (!menu) return;
-    const count = options.favorites.all().length;
     const starred = onlyFavorites(options.getItems(), options.getId, options.favorites);
+    const count = starred.length;
     const dated = starred.filter(item => options.calendarEvents(item).length).length;
     if (calendarButton) {
       calendarButton.hidden = dated === 0;

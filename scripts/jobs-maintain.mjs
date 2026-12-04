@@ -19,7 +19,14 @@ const JOBS = new URL('../public/jobs.json', import.meta.url);
 const BASE = 'https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages';
 const DAY = 86400000;
 
-const readJson = async (url, fallback) => JSON.parse(await fs.readFile(url, 'utf8').catch(() => JSON.stringify(fallback)));
+async function readJson(url, fallback) {
+  try {
+    return JSON.parse(await fs.readFile(url, 'utf8'));
+  } catch (error) {
+    if (error?.code === 'ENOENT') return fallback;
+    throw error;
+  }
+}
 const args = process.argv.slice(2);
 const flag = name => args.includes(`--${name}`);
 const option = (name, fallback) => {
@@ -28,7 +35,7 @@ const option = (name, fallback) => {
 };
 
 async function fetchCsv(path) {
-  const response = await fetch(`${BASE}/${path}`);
+  const response = await fetch(`${BASE}/${path}`, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok) throw new Error(`${response.status} from ${BASE}/${path}`);
   return Papa.parse(await response.text(), { header: true, skipEmptyLines: true }).data;
 }

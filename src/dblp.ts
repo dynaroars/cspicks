@@ -103,8 +103,7 @@ export function hasEligiblePageRange(pages: string | null | undefined, dblpVenue
 export async function searchAuthor(name: string): Promise<DblpAuthorResult[]> {
     try {
         const authorUrl = `https://dblp.org/search/author/api?q=${encodeURIComponent(name)}&format=json&h=60`;
-        const authorRes = await fetch(authorUrl);
-        if (!authorRes.ok) throw new Error(`DBLP returned ${authorRes.status}`);
+        const authorRes = await fetchDblp(authorUrl);
         const authorData = await authorRes.json() as { result: { hits: { hit?: Array<{ info: { author: string, url: string } }> } } };
         const authorHits = authorData.result.hits.hit;
 
@@ -149,13 +148,14 @@ async function fetchDblp(url: string, attempts = 3): Promise<Response> {
     for (let attempt = 1; ; attempt++) {
         try {
             const response = await queueDblpRequest(() => fetch(url));
-            if (response.status === 429) throw new Error('DBLP rate limit');
-            if (!response.ok) throw new Error(`DBLP returned ${response.status}`);
-            return response;
+            if (response.ok) return response;
+            const retryable = response.status === 429 || response.status >= 500;
+            const error = new Error(response.status === 429 ? 'DBLP rate limit' : `DBLP returned ${response.status}`);
+            if (!retryable || attempt >= attempts) throw error;
         } catch (error) {
-            if (attempt >= attempts) throw error;
-            await sleep(1500 * attempt);
+            if (attempt >= attempts || (error instanceof Error && /^DBLP returned 4\d\d$/.test(error.message))) throw error;
         }
+        await sleep(1500 * attempt);
     }
 }
 
@@ -256,8 +256,7 @@ export async function fetchAuthorStats(pid: string, startYear = 2015, endYear = 
     const url = `https://dblp.org/pid/${pid}.xml`;
 
     try {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(`DBLP returned ${res.status}`);
+        const res = await fetchDblp(url);
 
         const text = await res.text();
         const xmlDoc = parseDblpXml(text);
@@ -295,7 +294,7 @@ export async function fetchAuthorStats(pid: string, startYear = 2015, endYear = 
 
             const yearNode = pub.getElementsByTagName("year")[0];
             if (!yearNode) continue;
-            const year = parseInt(yearNode.textContent || '');
+            const year = parseInt(yearNode.textContent || '', 10);
 
             if (isNaN(year) || year < startYear || year > endYear) continue;
 
@@ -328,8 +327,7 @@ export async function fetchAuthorStats(pid: string, startYear = 2015, endYear = 
             const authorCount = authors.length || 1;
 
             const adjusted = 1.0 / authorCount;
-            const area = conferenceAreaMap[confKey] || parentMap[confKey];
-            if (!area) continue;
+            const area = conferenceAreaMap[confKey]!;
 
             const titleNode = pub.getElementsByTagName("title")[0];
             const title = titleNode ? titleNode.textContent : "Untitled";

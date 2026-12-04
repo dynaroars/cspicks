@@ -3,8 +3,14 @@ import { getAnalysisData, getConferenceSet, getResearcherPatterns, getTargetName
 import { drawChart } from './charts.js';
 import { filterByYears, getConferenceAreaMap, getPublicationSchools, publicationMatchesConferenceSet } from './data.js';
 import { calculatePublishingEffort, calculateSchoolMetrics } from './metrics.js';
-import { areaLabels, escapeHtml } from './shared.js';
+import { areaLabels, escapeHtml, getConferenceLabel, isDarkMode } from './shared.js';
 import type { FilteredData, Professor, Publication, RawData } from './types.js';
+
+function professorPubs(prof: Professor | undefined): Publication[] {
+    if (!prof) return [];
+    const extras = state.filters.corePubsMap?.get(prof.name);
+    return extras?.length ? [...prof.pubs, ...extras] : prof.pubs;
+}
 
 function renderSchoolAnalysisSummary(current: FilteredData, prior: FilteredData, schoolName: string) {
     const container = document.getElementById('ranking-stats');
@@ -32,7 +38,7 @@ function renderSchoolAnalysisSummary(current: FilteredData, prior: FilteredData,
     ], 'University statistics');
 }
 
-export async function renderSchoolTrends() {
+export function renderSchoolTrends() {
     try {
         const canvas = document.querySelector<HTMLCanvasElement>('#rankingChart');
         if (!canvas) return;
@@ -47,12 +53,13 @@ export async function renderSchoolTrends() {
             renderResearcherActivityMetrics(getResearcherPatterns());
             const professor = state.rawData.professors[targetName];
             const confSet = getConferenceSet();
+            const allPubs = professorPubs(professor);
             const labels: number[] = [];
             const paperCounts: number[] = [];
             const adjustedCounts: number[] = [];
             for (let year = startYear; year <= endYear; year++) {
                 labels.push(year);
-                const yearlyPublications = (professor?.pubs || [])
+                const yearlyPublications = allPubs
                     .filter(pub => pub.year === year && publicationMatchesConferenceSet(pub, confSet));
                 paperCounts.push(yearlyPublications.reduce((sum, pub) => sum + (pub.count || 0), 0));
                 adjustedCounts.push(yearlyPublications.reduce((sum, pub) => sum + (pub.adjustedcount || 0), 0));
@@ -138,13 +145,13 @@ export async function renderSchoolTrends() {
             const wStart = y - (windowSize - 1);
             const wEnd = y;
 
-            const result = filterByYears(preFilteredData, wStart, wEnd, region, state.filters.historyMap, state.filters.aliasMap, getConferenceSet());
+            const result = filterByYears(preFilteredData, wStart, wEnd, region, state.filters.historyMap, state.filters.aliasMap, getConferenceSet(), state.filters.corePubsMap);
             const school = result.schools[targetSchool];
 
             labels.push(y);
             rankPoints.push(school?.rank ?? null);
             publicationPoints.push(Object.values(state.rawData.professors).reduce((total, professor) => {
-                const yearlyOutput = professor.pubs
+                const yearlyOutput = professorPubs(professor)
                     .filter(pub => pub.year === y
                         && publicationMatchesConferenceSet(pub, getConferenceSet())
                         && isPubAtSchool(professor, pub, targetSchool))
@@ -237,7 +244,7 @@ export function renderAreaTrends() {
     const confMap = getConferenceAreaMap(confSet);
 
     Object.values(state.rawData.professors).forEach(prof => {
-        prof.pubs.forEach(pub => {
+        professorPubs(prof).forEach(pub => {
             if (pub.year >= startYear && pub.year <= endYear && publicationMatchesConferenceSet(pub, confSet)) {
                 if (isPublicationForTarget(prof, pub)) {
                     const area = confMap[pub.area] || pub.area;
@@ -321,11 +328,11 @@ export function renderAreaTrends() {
               ${datasets.map((ds, i) => (researcherMode
                 ? `<span class="analysis-area-option is-static">
                     <span class="analysis-area-swatch" style="background: ${ds.borderColor};"></span>
-                    <span>${ds.label}</span>
+                    <span>${escapeHtml(ds.label)}</span>
                   </span>`
                 : `<label class="analysis-area-option">
                     <input type="checkbox" checked data-index="${i}" style="accent-color: ${ds.borderColor};">
-                    <span>${ds.label}</span>
+                    <span>${escapeHtml(ds.label)}</span>
                   </label>`)).join('')}
             </div>
         `;
@@ -374,7 +381,7 @@ export function renderFacultyTrends() {
         const authorAreas: Record<string, Set<string>> = {};
 
         Object.values(state.rawData.professors).forEach(prof => {
-            prof.pubs.forEach(pub => {
+            professorPubs(prof).forEach(pub => {
                 if (pub.year >= wStart && pub.year <= wEnd && publicationMatchesConferenceSet(pub, confSet)) {
                     if (isPubAtSchool(prof, pub, targetSchool)) {
                         const areas = authorAreas[prof.name] || new Set<string>();
@@ -496,10 +503,7 @@ export function renderSubfieldEffort() {
         label: areaLabels[item.subfield] || item.subfield
     }));
 
-    const isDark = typeof window !== 'undefined' && window.matchMedia
-        ? window.matchMedia('(prefers-color-scheme: dark)').matches
-        : false;
-    const barColor = isDark ? '#36c5f0' : '#475569';
+    const barColor = isDarkMode() ? '#36c5f0' : '#475569';
 
     state.chartInstance = drawChart(ctx, state.chartInstance, {
         type: 'bar',
@@ -586,7 +590,7 @@ function publishedVenues() {
     const confSet = getConferenceSet();
     const venues = new Set<string>();
     Object.values(state.rawData.professors).forEach(prof => {
-        prof.pubs.forEach(pub => {
+        professorPubs(prof).forEach(pub => {
             if (pub.year < startYear || pub.year > endYear) return;
             if (!publicationMatchesConferenceSet(pub, confSet)) return;
             if (isPublicationForTarget(prof, pub)) venues.add(pub.area);
@@ -640,14 +644,6 @@ export function renderConferenceFilters() {
         { title: 'Programming & SE', areas: ['plan', 'soft'] },
         { title: 'Interdisciplinary', areas: ['graph', 'chi', 'robotics', 'visualization', 'bio', 'ecom', 'csed'] }
     ];
-    const displayNames: Record<string, string> = {
-        nips: 'NeurIPS',
-        oakland: 'IEEE S&P',
-        usenixsec: 'USENIX Security',
-        usenixatc: 'USENIX ATC',
-        chiconf: 'CHI',
-        'siggraph-asia': 'SIGGRAPH Asia'
-    };
     const venues = Object.entries(getConferenceAreaMap(confSet))
         .filter(([venue]) => publishedConferences.has(venue));
 
@@ -669,7 +665,7 @@ export function renderConferenceFilters() {
                     ${group.venues.map(([venue, area]) => `
                         <label>
                             <input type="checkbox" value="${escapeHtml(venue)}" checked>
-                            ${escapeHtml(displayNames[venue] || venue.toUpperCase())} (${escapeHtml(areaLabels[area] || area)})
+                            ${escapeHtml(getConferenceLabel(venue))} (${escapeHtml(areaLabels[area] || area)})
                         </label>
                     `).join('')}
                 </div>
@@ -708,13 +704,13 @@ export function renderConferenceTrends() {
 
     // Aggregate conference publication volume
     Object.values(state.rawData.professors).forEach(prof => {
-        prof.pubs.forEach(pub => {
+        professorPubs(prof).forEach(pub => {
             if (pub.year >= startYear && pub.year <= endYear && publicationMatchesConferenceSet(pub, confSet)) {
                 if (!isPublicationForTarget(prof, pub)) {
                     return;
                 }
                 const conf = pub.area;
-                if (stats[pub.year] && Object.prototype.hasOwnProperty.call(stats[pub.year], conf)) {
+                if (stats[pub.year] && Object.hasOwn(stats[pub.year]!, conf)) {
                     stats[pub.year]![conf] = (stats[pub.year]![conf] || 0) + pub.adjustedcount;
                 }
             }
@@ -730,7 +726,7 @@ export function renderConferenceTrends() {
     const datasets = selectedConfs.map((conf, index) => {
         const data = years.map(y => stats[y]![conf] || 0);
         return {
-            label: conf.toUpperCase(),
+            label: getConferenceLabel(conf),
             data: data,
             borderColor: colors[index % colors.length]!,
             backgroundColor: colors[index % colors.length]!,

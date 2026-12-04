@@ -74,10 +74,10 @@ test('a recorded cutoff time overrides the AoE default (OSDI 27 closed 17:59 EST
 
 test('deadline countdown counts hours in the last two days', () => {
   const deadline = Date.UTC(2026, 11, 1, 22, 59, 59, 999);
-  assert.equal(deadlineStatus('2026-12-01', deadline - 5 * 3600000, '17:59-05:00').text, '5 hours left');
-  assert.equal(deadlineStatus('2026-12-01', deadline - 20 * 60000, '17:59-05:00').text, '20 min left');
-  assert.equal(deadlineStatus('2026-12-01', deadline - 47 * 3600000, '17:59-05:00').text, '47 hours left');
-  assert.equal(deadlineStatus('2026-12-01', deadline - 3 * 86400000, '17:59-05:00').text, '3 days left');
+  assert.equal(deadlineStatus('2026-12-01', deadline - 5 * 3600000, '17:59-05:00').text, 'in 5 hours');
+  assert.equal(deadlineStatus('2026-12-01', deadline - 20 * 60000, '17:59-05:00').text, 'in 20 min');
+  assert.equal(deadlineStatus('2026-12-01', deadline - 47 * 3600000, '17:59-05:00').text, 'in 47 hours');
+  assert.equal(deadlineStatus('2026-12-01', deadline - 3 * 86400000, '17:59-05:00').text, 'in 3 days');
 });
 
 test('conference schedule suggestions include compound venue aliases', () => {

@@ -209,15 +209,17 @@ function main() {
     let unmatched = 0;
 
     for (const school of openAlexSchools) {
-        let isExcluded = false;
-        for (const pattern of EXCLUDE_PATTERNS) {
-            if (pattern.test(school)) {
-                aliases[school] = null;
-                isExcluded = true;
-                break;
+        if (!Object.hasOwn(MANUAL_OVERRIDES, school)) {
+            let isExcluded = false;
+            for (const pattern of EXCLUDE_PATTERNS) {
+                if (pattern.test(school)) {
+                    aliases[school] = null;
+                    isExcluded = true;
+                    break;
+                }
             }
+            if (isExcluded) continue;
         }
-        if (isExcluded) continue;
 
         const match = findMatch(school, institutions, aggressiveMap);
         if (match) {

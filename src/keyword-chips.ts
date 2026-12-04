@@ -8,26 +8,25 @@
  * into chips. Filtering, URLs, and suggestions therefore work unchanged. Escape clears everything, as in VietProfs;
  * the full query is mirrored to `data-query` for tools that read the element's native value.
  */
-import { keywordValue } from './search-keywords.js';
+import { buildKeywordAliasMap, KEYWORD_TOKEN_RE, keywordValue, unquoteKeywordValue } from './search-keywords.js';
 import type { KeywordSpec } from './search-keywords.js';
 import { escapeHtml } from './shared.js';
 
 interface Chip { key: string; value: string }
 
 const NATIVE_VALUE = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!;
-// Same token shape as search-keywords' parser: `key:` then a quoted or space-free value.
-const TOKEN_RE = /(^|\s)([a-z][a-z0-9_-]{0,20}):[ \t]*("[^"]*(?:"|$)|'[^']*(?:'|$)|\S+)/gi;
 
 const label = (key: string) => key.charAt(0).toUpperCase() + key.slice(1);
-const unquote = (value: string) => value.trim().replace(/^(["'])([^]*?)\1?$/, '$2').trim();
+const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function mountKeywordChips(input: HTMLInputElement, specs: KeywordSpec[], onCommit: () => void = () => {}) {
-  const keyByAlias = new Map<string, string>();
-  specs.forEach(spec => [spec.key, ...(spec.aliases || [])].forEach(alias => keyByAlias.set(alias.toLowerCase(), spec.key)));
-  const keyPattern = [...keyByAlias.keys()].sort((a, b) => b.length - a.length).map(key => key.replace(/[-_]/g, '\\$&')).join('|');
+  const keyByAlias = buildKeywordAliasMap(specs);
+  if (!keyByAlias.size) return;
+  const keyPattern = [...keyByAlias.keys()].sort((a, b) => b.length - a.length).map(escapeRegex).join('|');
   const leadingKeyword = new RegExp(`^\\s*(${keyPattern}):[ \\t]*(.*)$`, 'is');
   // A further keyword typed after a value ("texas area:") finishes the current chip.
   const followingKeyword = new RegExp(`^(.*?\\S)\\s+(${keyPattern}):[ \\t]*(.*)$`, 'is');
+  const trailingKeyword = new RegExp(`(^|\\s)(${keyPattern}):\\s*$`, 'i');
 
   const chips: Chip[] = [];
   let pending: string | null = null;
@@ -65,15 +64,16 @@ export function mountKeywordChips(input: HTMLInputElement, specs: KeywordSpec[],
     chips.length = 0;
     pending = null;
     let text = String(raw ?? '');
-    const trailing = new RegExp(`(^|\\s)(${keyPattern}):\\s*$`, 'i').exec(text);
+    const trailing = trailingKeyword.exec(text);
     if (trailing) {
       pending = keyByAlias.get(trailing[2]!.toLowerCase())!;
       text = text.slice(0, trailing.index);
     }
-    const rest = text.replace(TOKEN_RE, (match, lead: string, typedKey: string, value: string) => {
+    const rest = text.replace(KEYWORD_TOKEN_RE, (match, lead: string, typedKey: string, value: string) => {
       const key = keyByAlias.get(typedKey.toLowerCase());
-      if (!key || !unquote(value)) return match;
-      chips.push({ key, value: unquote(value) });
+      const unquoted = unquoteKeywordValue(value);
+      if (!key || !unquoted) return match;
+      chips.push({ key, value: unquoted });
       return lead;
     }).replace(/\s+/g, ' ').trim();
     // Free text and a pending keyword can't share the box; keep the text in the query by leaving the keyword typed out.
@@ -87,7 +87,7 @@ export function mountKeywordChips(input: HTMLInputElement, specs: KeywordSpec[],
   Object.defineProperty(input, 'value', { configurable: true, get: fullQuery, set: setQuery });
 
   function commitPending() {
-    const value = unquote(nativeGet());
+    const value = unquoteKeywordValue(nativeGet());
     if (!pending || !value) return false;
     chips.push({ key: pending, value });
     pending = null;
@@ -127,7 +127,7 @@ export function mountKeywordChips(input: HTMLInputElement, specs: KeywordSpec[],
     }
     const next = followingKeyword.exec(typed);
     if (next) {
-      chips.push({ key: pending, value: unquote(next[1]!) });
+      chips.push({ key: pending, value: unquoteKeywordValue(next[1]!) });
       pending = keyByAlias.get(next[2]!.toLowerCase())!;
       nativeSet(next[3]!);
       render();

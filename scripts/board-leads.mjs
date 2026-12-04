@@ -19,6 +19,7 @@
  * A board entry is a lead, never a source: open the official posting and take every field from it (TASKS/jobs.md).
  */
 import fs from 'node:fs/promises';
+import he from 'he';
 import { normalizeUrl, matchSchool, fold } from './social-leads.mjs';
 
 const CSJOBS = 'https://raw.githubusercontent.com/dliu18/csjobs/main/js/jobs.js';
@@ -74,7 +75,7 @@ async function get(url) {
   return { url: response.url, html: await response.text() };
 }
 
-const text = html => html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim();
+const text = html => he.decode(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 const isoDate = value => value?.match(/(\d{4})\/(\d\d)\/(\d\d)/)?.slice(1).join('-') ?? null;
 
 async function fromCsjobs() {
@@ -178,7 +179,7 @@ async function main() {
     return {
       ...lead,
       matched: school?.name ?? null,
-      country: country === 'US' ? 'US' : country,
+      country,
       known: links.some(link => knownUrls.has(link)),
       crawled: links.some(link => crawledUrls.has(link)),
       relatedUnit: !CS_UNIT.test(`${lead.department} ${lead.title}`),

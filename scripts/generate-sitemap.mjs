@@ -16,14 +16,14 @@ const ORIGIN = 'https://cspicks.roars.dev';
 const ROSTER_URL = 'https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/csrankings.csv';
 const OUTPUT = new URL('../public/sitemap.xml', import.meta.url);
 
-const response = await fetch(ROSTER_URL);
+const response = await fetch(ROSTER_URL, { signal: AbortSignal.timeout(30_000) });
 if (!response.ok) throw new Error(`${response.status} from ${ROSTER_URL}`);
 const roster = Papa.parse(await response.text(), { header: true, skipEmptyLines: true }).data;
 
 const schools = [...new Set(roster.map(row => row.affiliation?.trim()).filter(Boolean))].sort();
 
 const today = new Date().toISOString().slice(0, 10);
-const xmlEscape = value => value.replace(/&/g, '&amp;');
+const xmlEscape = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 const url = (loc, { changefreq = 'weekly', priority = '0.5' } = {}) => `  <url>
     <loc>${xmlEscape(loc)}</loc>
     <lastmod>${today}</lastmod>

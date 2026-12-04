@@ -9,7 +9,7 @@
  * Usage: node --import tsx scripts/build-stats-history.mjs
  */
 import { execFileSync } from 'node:child_process';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isActive } from '../src/jobs/jobs-data.ts';
@@ -114,7 +114,14 @@ async function main() {
   const now = Date.now();
   const readJson = file => readFile(path.join(root, file), 'utf8').then(JSON.parse);
   const current = Object.fromEntries(await Promise.all(Object.entries(FILES).map(async ([key, file]) => [key, await readJson(file)])));
-  const sourceFiles = git(['ls-files', '--cached', '--others', '--exclude-standard', 'src/']).toString().trim().split('\n').filter(isSource);
+  let sourceFiles;
+  try {
+    sourceFiles = git(['ls-files', '--cached', '--others', '--exclude-standard', 'src/']).toString().trim().split('\n').filter(isSource);
+  } catch {
+    sourceFiles = (await readdir(path.join(root, 'src'), { recursive: true }))
+      .map(file => `src/${file.replace(/\\/g, '/')}`)
+      .filter(isSource);
+  }
   const codeLines = (await Promise.all(sourceFiles.map(file => readFile(path.join(root, file), 'utf8').then(countLines, () => 0)))).reduce((a, b) => a + b, 0);
   const today = new Date(now).toISOString().slice(0, 10);
   const latest = { date: today, ...datasetMetrics(current, now), codeLines };

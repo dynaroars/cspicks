@@ -124,6 +124,8 @@ function prefill(job: Job) {
   set('#visa', job.visaSponsorship || '');
   const rolling = form.querySelector<HTMLInputElement>('#rolling');
   if (rolling) rolling.checked = Boolean(job.rolling);
+  const closed = form.querySelector<HTMLInputElement>('#closed');
+  if (closed) closed.checked = Boolean(job.closedAt);
 }
 
 async function init() {

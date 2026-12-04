@@ -54,7 +54,7 @@ export function updatePageMeta({ title, description, path }: { title?: string, d
   setName('twitter:title', title || document.title);
   setName('twitter:description', safeDescription);
 
-  const url = `${SITE_ORIGIN}${path ?? (window.location.pathname + window.location.search)}`;
+  const url = new URL(path ?? (window.location.pathname + window.location.search), SITE_ORIGIN).href;
   setCanonical(url);
   setProperty('og:url', url);
 }

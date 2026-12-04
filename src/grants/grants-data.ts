@@ -7,7 +7,7 @@ import { matchesKeywordOptions, parseKeywordQuery } from '../search-keywords.js'
 import type { KeywordSpec } from '../search-keywords.js';
 import { FAVORITES_KEYWORD_SPEC } from '../favorites.js';
 import { PROGRESS_KEYWORD_SPEC } from '../progress.js';
-import { addedWindowDays, dayValue, daysSince } from '../opportunity-card.js';
+import { addedWindowDays, dayValue, isRecentlyAdded } from '../opportunity-card.js';
 import type { StageView } from '../opportunity-card.js';
 import type { CalendarEvent } from '../calendar.js';
 import type { Grant, GrantCitizenship } from '../types.js';
@@ -44,9 +44,9 @@ const TEXT_DATE = /\b(January|February|March|April|May|June|July|August|Septembe
  */
 export function grantDeadlinePresentation(grant: Grant, now = new Date()) {
   const deadline = grant.deadline;
-  if (!/\bannual(?:ly)?\b/i.test(deadline)) return { text: deadline, estimated: Boolean(grant.estimated) };
+  if (!ANNUAL.test(deadline)) return { text: deadline, estimated: Boolean(grant.estimated) };
 
-  const match = deadline.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?[,]?\s+(20\d{2})\b/i);
+  const match = deadline.match(TEXT_DATE);
   if (!match) return { text: deadline, estimated: Boolean(grant.estimated) };
 
   const [, monthName, dayText, yearText] = match;
@@ -63,9 +63,9 @@ export function grantDeadlinePresentation(grant: Grant, now = new Date()) {
   });
   if (anyUpcoming) return { text: deadline, estimated: Boolean(grant.estimated) };
   while (Date.UTC(projectedYear, month, day) < today) projectedYear += 1;
-  if (projectedYear === Number(yearText)) return { text: deadline, estimated: Boolean(grant.estimated) };
 
-  const projectedDate = `${monthName} ${day}, ${projectedYear}`;
+  const lastDay = new Date(Date.UTC(projectedYear, month + 1, 0)).getUTCDate();
+  const projectedDate = `${monthName} ${Math.min(day, lastDay)}, ${projectedYear}`;
   return {
     text: `Estimated ${deadline.replace(match[0], projectedDate)}`,
     estimated: true
@@ -86,8 +86,11 @@ export function firstTextDate(text: string) {
 }
 
 function shiftYears(day: string, years: number) {
+  if (dayValue(day) === null) return day;
   const [y, m, d] = day.split('-').map(Number) as [number, number, number];
-  return iso(Date.UTC(y + years, m - 1, d));
+  const targetYear = y + years;
+  const lastDay = new Date(Date.UTC(targetYear, m, 0)).getUTCDate();
+  return iso(Date.UTC(targetYear, m - 1, Math.min(d, lastDay)));
 }
 
 /**
@@ -168,7 +171,7 @@ function citizenshipMatches(grant: Grant, value: string) {
   if (value === 'us-only' || value === 'us') return rule === 'us-citizen';
   if (value === 'restricted') return rule === 'us-citizen' || rule === 'us-citizen-or-pr' || rule === 'other';
   if (value === 'unknown') return rule === undefined;
-  return true;
+  return false;
 }
 
 /** Calendar events for every upcoming stage (or the next dated deadline) of a grant. */
@@ -269,7 +272,8 @@ function deadlineMatches(grant: Grant, value: string, now = new Date()) {
     const days = daysUntilNextDeadline(grant, now);
     return days !== null && days >= 0 && days <= (value === 'week' ? 7 : 30);
   }
-  return !Number.isNaN(Number(value)) && grant.deadlineMonth === Number(value);
+  const month = Number(value);
+  return Number.isInteger(month) && month >= 1 && month <= 12 && grant.deadlineMonth === month;
 }
 
 export function filterGrants(grants: Grant[], {
@@ -299,8 +303,7 @@ export function filterGrants(grants: Grant[], {
     if (!matchesKeywordOptions(keywordFilters.citizenship, value => citizenshipMatches(grant, value))) return false;
     if (keywordFilters.added && !matchesKeywordOptions(keywordFilters.added, value => {
       const window = addedWindowDays(value);
-      const age = daysSince(grant.addedAt, now.getTime());
-      return window !== null && age !== null && age <= window;
+      return window !== null && isRecentlyAdded(grant.addedAt, now.getTime(), window);
     })) return false;
 
     // Retain the pure filter API for callers using structured options.

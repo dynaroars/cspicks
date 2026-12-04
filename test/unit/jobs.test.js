@@ -95,7 +95,7 @@ test('starred postings export to Markdown with dates and safe links, without ran
   assert.match(md, /- \*\*School:\*\* Georgia Institute of Technology\n/);
   assert.match(md, /- \*\*Research areas:\*\* AI\n/);
   assert.ok(!md.includes('CSRankings'));
-  assert.match(md, /- \*\*Status:\*\* Dec 15, 2026 · 45 days left/);
+  assert.match(md, /- \*\*Status:\*\* Dec 15, 2026 · in 45 days/);
   assert.match(md, /- \*\*Review begins:\*\* Nov 15, 2026/);
   assert.match(md, /- \*\*Official posting:\*\* <https:\/\/example\.edu\/jobs\/1>/);
   assert.match(md, /> Hiring in all of AI\./);
@@ -115,7 +115,7 @@ test('state counts ignore the state filter; school grouping preserves order', ()
 });
 
 test('deadline labels', () => {
-  assert.match(deadlineLabel(jobs[1], NOW).text, /3 days left/);
+  assert.match(deadlineLabel(jobs[1], NOW).text, /in 3 days/);
   assert.equal(deadlineLabel(jobs[1], NOW).className, 'is-urgent');
   assert.equal(deadlineLabel(jobs[2], NOW).text, 'Rolling review');
   assert.match(deadlineLabel(jobs[3], NOW).text, /^Closed Sep 1, 2026/);

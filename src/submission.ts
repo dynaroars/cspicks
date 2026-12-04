@@ -48,7 +48,7 @@ function createSubmissionUrlBuilders({ typeLabel, updateNoun, verifyNote, emailI
         subject: `CS Picks ${typeLabel} submission: ${label}`,
         body: `Hello CS Picks maintainers,\n\n${emailIntro}\n\n${content}\n`
       });
-      return `mailto:${SUBMISSION_EMAIL}?${params.toString()}`;
+      return `mailto:${SUBMISSION_EMAIL}?${params.toString().replace(/\+/g, '%20')}`;
     }
   };
 }

@@ -60,7 +60,7 @@ out.stability = {
   // Do the top-10 under one setting stay in the top 10 under all of them?
   alwaysTop10: topN(10).filter(s => s.worst <= 10).length,
   examples: ['Carnegie Mellon University', 'George Mason University', 'Univ. of Illinois at Urbana-Champaign',
-    'Massachusetts Institute of Technology', 'University of California - Irvine', 'Northeastern University']
+    'Massachusetts Inst. of Technology', 'Univ. of California - Irvine', 'Northeastern University']
     .map(name => summaries.find(s => s.name === name))
     .filter(Boolean)
     .map(s => ({ name: s.name, baseline: s.baseline, best: s.best, worst: s.worst, spread: s.spread, median: s.median }))

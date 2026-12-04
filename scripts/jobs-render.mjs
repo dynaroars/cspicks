@@ -107,13 +107,16 @@ async function main() {
   if (args.out) fs.mkdirSync(args.out, { recursive: true });
   const results = new Array(args.urls.length);
   let next = 0;
-  await Promise.all(Array.from({ length: Math.min(args.concurrency, args.urls.length) }, async () => {
-    while (next < args.urls.length) {
-      const index = next++;
-      results[index] = await renderOne(browser, args.urls[index], args);
-    }
-  }));
-  await browser.close();
+  try {
+    await Promise.all(Array.from({ length: Math.min(args.concurrency, args.urls.length) }, async () => {
+      while (next < args.urls.length) {
+        const index = next++;
+        results[index] = await renderOne(browser, args.urls[index], args);
+      }
+    }));
+  } finally {
+    await browser.close();
+  }
   results.forEach((text, index) => {
     if (args.out) fs.writeFileSync(path.join(args.out, `${index + 1}.txt`), `${text}\n`);
     else console.log(`${index ? '\n' : ''}===== ${args.urls[index]}\n${text}`);

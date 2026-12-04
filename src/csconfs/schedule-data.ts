@@ -16,17 +16,26 @@ export const CSCONFS_KEYWORD_SPECS: KeywordSpec[] = [
 ];
 
 const DAY = 86400000;
+const CALENDAR_DATE_FORMAT = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 function calendarParts(value: unknown): [number, number, number] | null {
   if (!value || String(value).toUpperCase() === 'TBD') return null;
   const text = String(value).trim();
   const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
-  if (iso) return [Number(iso[1]!), Number(iso[2]!), Number(iso[3]!)];
+  if (iso) {
+    const year = Number(iso[1]!);
+    const month = Number(iso[2]!);
+    const day = Number(iso[3]!);
+    const check = new Date(Date.UTC(year, month - 1, day));
+    return check.getUTCFullYear() === year && check.getUTCMonth() === month - 1 && check.getUTCDate() === day
+      ? [year, month, day]
+      : null;
+  }
   // Event ranges are display text, not single instants. Native Date parsing
   // famously reads "January 10-16, 2027" as January 10, 2016.
   if (/\b\d{1,2}\s*[-–—]\s*\d{1,2}\b/.test(text)) return null;
   const parsed = new Date(text);
-  if (!Number.isNaN(parsed.getTime())) return [parsed.getFullYear(), parsed.getMonth() + 1, parsed.getDate()];
+  if (!Number.isNaN(parsed.getTime())) return [parsed.getUTCFullYear(), parsed.getUTCMonth() + 1, parsed.getUTCDate()];
   return null;
 }
 
@@ -82,7 +91,7 @@ export function conferenceStart(value: unknown, fallbackYear: number) {
   const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(text);
   if (iso) return Date.UTC(Number(iso[1]!), Number(iso[2]!) - 1, Number(iso[3]!));
   const monthNames = 'january february march april may june july august september october november december';
-  const match = text.toLowerCase().match(new RegExp(`(${monthNames.split(' ').join('|')}|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[^0-9]*([0-9]{1,2})?`, 'i'));
+  const match = text.toLowerCase().match(new RegExp(`\\b(${monthNames.split(' ').join('|')}|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\\.?\\b`, 'i'));
   if (!match) return null;
   const month = monthNames.split(' ').findIndex(name => name.startsWith(match[1]!.slice(0, 3).toLowerCase()));
   const yearMatch = text.match(/\b(20\d{2})\b/);
@@ -97,8 +106,7 @@ export function formatCalendarDate(value: unknown): string {
   if (range) return `${formatCalendarDate(range[1])} – ${formatCalendarDate(range[2])}`;
   const parts = calendarParts(value);
   if (!parts) return value && String(value).toUpperCase() !== 'TBD' ? String(value) : '';
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-    .format(new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])));
+  return CALENDAR_DATE_FORMAT.format(new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])));
 }
 
 export function deadlineStatus(value: unknown, now = Date.now(), time?: string | null) {
@@ -107,11 +115,11 @@ export function deadlineStatus(value: unknown, now = Date.now(), time?: string |
   if (instant < now) return { text: 'Passed', className: 'is-passed', instant };
   // Inside the last two days, count hours: "1 day left" used to cover anything up to 24 hours.
   const hours = Math.floor((instant - now) / 3600000);
-  if (hours < 1) return { text: `${Math.max(1, Math.floor((instant - now) / 60000))} min left`, className: 'is-urgent', instant };
-  if (hours < 48) return { text: `${hours} hour${hours === 1 ? '' : 's'} left`, className: 'is-urgent', instant };
+  if (hours < 1) return { text: `in ${Math.max(1, Math.floor((instant - now) / 60000))} min`, className: 'is-urgent', instant };
+  if (hours < 48) return { text: `in ${hours} hour${hours === 1 ? '' : 's'}`, className: 'is-urgent', instant };
   const days = Math.ceil((instant - now) / DAY);
   return {
-    text: `${days} day${days === 1 ? '' : 's'} left`,
+    text: `in ${days} day${days === 1 ? '' : 's'}`,
     className: days <= 7 ? 'is-urgent' : days <= 30 ? 'is-soon' : '',
     instant
   };
@@ -238,7 +246,7 @@ export function filterSchedule(conferences: ConferenceRecord[], {
   now = Date.now()
 }: { startYear: number, endYear: number, confSet?: ConferenceSetId, query?: string, upcomingOnly?: boolean, deadline?: DeadlineMode, location?: string, now?: number }) {
   const { filters, rest } = parseKeywordQuery(query, CSCONFS_KEYWORD_SPECS);
-  const normalized = rest.trim().toLowerCase();
+  const terms = rest.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const typedMode = filters.deadline?.[0] as DeadlineMode | undefined;
   const mode: DeadlineMode = typedMode && DEADLINE_MODES.includes(typedMode) ? typedMode : deadline ?? (upcomingOnly ? 'upcoming' : 'all');
   // Past-only views read like an archive: most recently held first.
@@ -246,7 +254,11 @@ export function filterSchedule(conferences: ConferenceRecord[], {
   return groupConferences(conferences)
     .filter(group => group[0].year >= startYear && group[0].year <= endYear)
     .filter(group => matchesConferenceSet(group[0], confSet))
-    .filter(group => !normalized || searchText(group).includes(normalized))
+    .filter(group => {
+      if (!terms.length) return true;
+      const text = searchText(group);
+      return terms.every(term => text.includes(term));
+    })
     .filter(group => matchesLocation(group, [...(filters.loc || []), ...(location ? [location] : [])]))
     .filter(group => matchesArea(group, filters.area))
     .filter(group => matchesVerified(group, filters.verified))

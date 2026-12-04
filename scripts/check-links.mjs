@@ -68,19 +68,17 @@ export function pageText(html) {
 }
 
 async function check(item) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const response = await fetch(item.url, { redirect: 'follow', signal: controller.signal, headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml,*/*' } });
+    const response = await fetch(item.url, { redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS), headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml,*/*' } });
     const type = response.headers.get('content-type') || '';
-    const body = /html|text|json/.test(type) ? await response.text() : '';
+    let body = '';
+    if (response.ok && /html|text|json/.test(type)) body = await response.text();
+    else await response.body?.cancel();
     const hash = body ? crypto.createHash('sha256').update(pageText(body)).digest('hex').slice(0, 16) : null;
     return { ...item, status: response.status, finalUrl: response.url, hash, result: classify({ status: response.status, from: item.url, to: response.url }) };
   } catch (error) {
     const message = error?.cause?.code || error?.cause?.message || error?.name || String(error);
     return { ...item, status: null, error: message, result: classify({ error: message }) };
-  } finally {
-    clearTimeout(timer);
   }
 }
 

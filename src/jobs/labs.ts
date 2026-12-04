@@ -37,14 +37,17 @@ export const LAB_KIND_LABELS: Record<LabKind, string> = {
 };
 
 /** Job-only keywords: a search using any of them is about postings, so the lab list stays out of the way. */
-const POSTING_ONLY_KEYWORDS = ['level', 'visa', 'status', 'favorites'];
+const POSTING_ONLY_KEYWORDS = ['level', 'visa', 'status', 'favorites', 'deadline', 'added', 'progress'];
 /** `track:` and `dept:` values that labs hire for; any other value hides the lab list. */
 const LAB_TRACKS = ['industry', 'internship', 'postdoc', 'lab'];
 
 let cachedLabs: Lab[] | null = null;
 
 const isIsoDay = (value: unknown) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
-const isHttps = (value: unknown) => typeof value === 'string' && value.startsWith('https://');
+const isHttps = (value: unknown) => {
+  if (typeof value !== 'string' || !value.startsWith('https://')) return false;
+  try { return new URL(value).protocol === 'https:'; } catch { return false; }
+};
 const isStringList = (value: unknown) => Array.isArray(value) && value.every(item => typeof item === 'string' && item.length > 0);
 
 /** Every problem in the labs dataset, one line each; empty when it is valid. */
@@ -123,7 +126,8 @@ function locationMatches(lab: Lab, value: string) {
 export function filterLabs(labs: Lab[], query = ''): Lab[] {
   const { filters: keywords, rest } = parseKeywordQuery(query, JOBS_KEYWORD_SPECS);
   if (POSTING_ONLY_KEYWORDS.some(key => keywords[key]?.length)) return [];
-  const labOnly = (values?: string[]) => (values || []).every(value => value.split(',').every(part => LAB_TRACKS.some(track => track.startsWith(part.trim()))));
+  const labOnly = (values?: string[]) => (values || []).every(value =>
+    value.split(',').map(part => part.trim()).filter(Boolean).some(part => LAB_TRACKS.some(track => track.startsWith(part))));
   if (!labOnly(keywords.track) || !labOnly(keywords.dept)) return [];
   const terms = rest.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return labs.filter(lab => {

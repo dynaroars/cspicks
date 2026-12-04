@@ -77,11 +77,12 @@ export function renderJobCard(job: Job, isFavorite: IsFavorite = () => false, no
 
 export function renderSchoolCard(group: SchoolJobs, isFavorite: IsFavorite = () => false, now = Date.now(), getProgress: GetProgress = () => undefined) {
   const first = group.jobs[0]!;
+  const place = [first.city, US_STATES[group.state] || group.state].filter(Boolean).join(', ');
   return opportunityGroup({
     label: group.school,
     className: 'job-school-card',
     headingButtonHtml: `<button type="button" class="job-school-btn" data-search-school="${escapeHtml(group.school)}">${escapeHtml(group.school)}</button>`,
-    metaHtml: `<p class="job-meta">${first.city ? `${escapeHtml(first.city)}, ` : ''}${escapeHtml(US_STATES[group.state] || group.state)} · ${group.jobs.length} position${group.jobs.length === 1 ? '' : 's'}</p>`,
+    metaHtml: `<p class="job-meta">${place ? `${escapeHtml(place)} · ` : ''}${group.jobs.length} position${group.jobs.length === 1 ? '' : 's'}</p>`,
     extraHeaderHtml: first.lab ? '' : `<p class="job-school-links">${schoolLinks(group.school)}</p>`,
     itemsHtml: group.jobs.map(job => renderJobCard(job, isFavorite, now, false, getProgress)).join('')
   });
@@ -89,7 +90,8 @@ export function renderSchoolCard(group: SchoolJobs, isFavorite: IsFavorite = () 
 
 /** The US tile map: one button per state, shaded by posting count. `selected` is USPS codes, one code, or 'all'. */
 export function renderStateMap(rows: string[][], counts: Record<string, number>, selected: FilterChoice) {
-  const max = Math.max(1, ...Object.values(counts));
+  const usValues = Object.entries(counts).filter(([code]) => code in US_STATES).map(([, n]) => n);
+  const max = Math.max(1, ...usValues);
   const chosen = new Set(filterValues(selected));
   const cells = rows.flat().map(code => {
     if (code === '.') return '<span class="job-map-gap" aria-hidden="true"></span>';

@@ -163,33 +163,29 @@ function populateOptions() {
 }
 
 function buildSuggestions() {
+  const items = jobsSuggestions(allJobs);
+  const keywordSources = {
+    school: items.schools, area: Object.entries(areaLabels).map(([value, label]) => ({ value, label, detail: 'Research area' })),
+    loc: items.states, country: items.countries, track: searchChoices(TRACK_LABELS), level: searchChoices(LEVEL_LABELS), dept: searchChoices(DEPARTMENT_LABELS), visa: searchChoices({ ...VISA_FILTER_LABELS, possible: 'Anything but no sponsorship' }),
+    status: searchChoices({ active: 'Active postings', closed: 'Closed postings', all: 'All postings' }),
+    favorites: searchChoices({ only: 'Starred postings only' }),
+    deadline: searchChoices({ soon: 'Deadline in the next 30 days', week: 'Deadline in the next 7 days', rolling: 'Rolling review', none: 'No deadline listed' }),
+    added: searchChoices({ week: 'Added in the last 7 days', month: 'Added in the last month' }),
+    progress: searchChoices(PROGRESS_SEARCH_CHOICES)
+  };
   return createSearchControls({
     input,
     listbox: document.getElementById('universal-suggestions')!,
     specs: JOBS_KEYWORD_SPECS, example: 'track: teaching loc: TX,VA level: assistant',
     examples: document.getElementById('jobs-examples'), onQuery: () => render(),
-    getKeywordSources: () => {
-      const items = jobsSuggestions(allJobs);
-      return {
-        school: items.schools, area: Object.entries(areaLabels).map(([value, label]) => ({ value, label, detail: 'Research area' })),
-        loc: items.states, track: searchChoices(TRACK_LABELS), level: searchChoices(LEVEL_LABELS), dept: searchChoices(DEPARTMENT_LABELS), visa: searchChoices({ ...VISA_FILTER_LABELS, possible: 'Anything but no sponsorship' }),
-        status: searchChoices({ active: 'Active postings', closed: 'Closed postings', all: 'All postings' }),
-        favorites: searchChoices({ only: 'Starred postings only' }),
-        deadline: searchChoices({ soon: 'Deadline in the next 30 days', week: 'Deadline in the next 7 days', rolling: 'Rolling review', none: 'No deadline listed' }),
-        added: searchChoices({ week: 'Added in the last 7 days', month: 'Added in the last month' }),
-        progress: searchChoices(PROGRESS_SEARCH_CHOICES)
-      };
-    },
+    getKeywordSources: () => keywordSources,
     emptyText: 'No matching school, area, or state',
-    getGroups: query => {
-      const items = jobsSuggestions(allJobs);
-      return [
-        ['Schools', rankSuggestions(items.schools, query, 8)],
-        ['Research areas', rankSuggestions(items.areas, query, 5)],
-        ['States', rankSuggestions(items.states, query, 5)],
-        ['Position types', rankSuggestions(items.tracks, query, 4)]
-      ];
-    },
+    getGroups: query => [
+      ['Schools', rankSuggestions(items.schools, query, 8)],
+      ['Research areas', rankSuggestions(items.areas, query, 5)],
+      ['States', rankSuggestions(items.states, query, 5)],
+      ['Position types', rankSuggestions(items.tracks, query, 4)]
+    ],
     onSelect: item => {
       input.value = item.value || item.label;
       render();

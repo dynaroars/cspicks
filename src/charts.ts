@@ -31,11 +31,7 @@ if (colorSchemeQuery) {
     updateChartDefaults(Chart);
     themeListeners.forEach(listener => listener());
   };
-  if (colorSchemeQuery.addEventListener) {
-    colorSchemeQuery.addEventListener('change', handleThemeChange);
-  } else if (colorSchemeQuery.addListener) {
-    colorSchemeQuery.addListener(handleThemeChange);
-  }
+  colorSchemeQuery.addEventListener?.('change', handleThemeChange);
 }
 
 /** Re-renders charts when the user switches between light and dark. */

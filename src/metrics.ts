@@ -41,9 +41,39 @@ function cosineSimilarity(first: Record<string, number>, second: Record<string, 
   return firstLength && secondLength ? dot / Math.sqrt(firstLength * secondLength) : 0;
 }
 
-export function buildPriorPeriodData(rawData: RawData, startYear: number, endYear: number, region: string, historyMap: AffiliationHistory | null, aliasMap: SchoolAliasMap | null, confSet: string) {
+const growthPercent = (current: number, prior: number) =>
+  prior > 0 ? ((current - prior) / prior) * 100 : (current > 0 ? 100 : 0);
+
+const takeTop = <T>(items: T[], compare: (a: T, b: T) => number, limit: number) =>
+  [...items].sort(compare).slice(0, limit);
+
+function intersectComparisonSides(
+  facultyA: Set<string>,
+  facultyB: Set<string>,
+  schoolsA: SchoolCredit[],
+  schoolsB: SchoolCredit[]
+) {
+  const bothFaculty = [...facultyA].filter(name => facultyB.has(name)).sort();
+  const creditBByName = new Map(schoolsB.map(row => [row.name, row.credit]));
+  const bothSchools = schoolsA
+    .filter(row => creditBByName.has(row.name))
+    .map(row => ({ name: row.name, creditA: row.credit, creditB: creditBByName.get(row.name) }))
+    .sort((x, y) => (y.creditA + y.creditB!) - (x.creditA + x.creditB!));
+  return { bothFaculty, bothSchools };
+}
+
+export function buildPriorPeriodData(
+  rawData: RawData,
+  startYear: number,
+  endYear: number,
+  region: string,
+  historyMap: AffiliationHistory | null,
+  aliasMap: SchoolAliasMap | null,
+  confSet: string,
+  corePubsMap: Map<string, Publication[]> | null = null
+) {
   const span = endYear - startYear + 1;
-  return filterByYears(rawData, startYear - span, startYear - 1, region, historyMap, aliasMap, confSet);
+  return filterByYears(rawData, startYear - span, startYear - 1, region, historyMap, aliasMap, confSet, corePubsMap);
 }
 
 function getSchoolFaculty(filteredData: FilteredData, schoolName: string): FilteredProfessor[] {
@@ -70,7 +100,7 @@ export function calculateSchoolMetrics(currentData: FilteredData, priorData: Fil
     .sort((a, b) => b - a);
   const total = school.totalAdjusted || 0;
   const priorTotal = prior?.totalAdjusted || 0;
-  const growth = priorTotal > 0 ? ((total - priorTotal) / priorTotal) * 100 : (total > 0 ? 100 : 0);
+  const growth = growthPercent(total, priorTotal);
   const rankDelta = prior?.rank && school.rank ? prior.rank - school.rank : null;
   const activeAreas = Object.entries(school.areas || {}).filter(([, area]) => area.adjusted > 0);
   const sustainedAreas = activeAreas.filter(([area]) => (prior?.areas?.[area]?.adjusted || 0) > 0).length;
@@ -336,9 +366,14 @@ export function rankStabilityVariants(endYear: number): RankStabilityVariant[] {
 export function collectVariantRanks(
   rawData: RawData,
   variant: RankStabilityVariant,
-  { region, historyMap, aliasMap }: { region: string, historyMap: AffiliationHistory | null, aliasMap: SchoolAliasMap | null }
+  { region, historyMap, aliasMap, corePubsMap = null }: {
+    region: string,
+    historyMap: AffiliationHistory | null,
+    aliasMap: SchoolAliasMap | null,
+    corePubsMap?: Map<string, Publication[]> | null
+  }
 ): RankStabilitySample {
-  const data = filterByYears(rawData, variant.startYear, variant.endYear, region, historyMap, aliasMap, variant.confSet);
+  const data = filterByYears(rawData, variant.startYear, variant.endYear, region, historyMap, aliasMap, variant.confSet, corePubsMap);
   const ranks: Record<string, number> = {};
   let ranked = 0;
   Object.values(data.schools).forEach(school => {
@@ -562,10 +597,10 @@ export function calculateCorpusDiagnostics(rawData: RawData, filteredData: Filte
   const top10Sum = scores.slice(-top10Count).reduce((a, b) => a + b, 0);
   const top10Concentration = sumScores > 0 ? (top10Sum / sumScores) * 100 : 0;
 
-  // 3. Interdisciplinary bridge ratio (authors with >= 2 subfields)
+  // 3. Interdisciplinary bridge ratio (authors with >= 2 resolved subfields)
   const bridgeProfs = activeProfs.filter(p => {
-    const uniqueAreas = new Set((p.pubs || []).map(pub => pub.area));
-    return uniqueAreas.size >= 2;
+    const areaCount = p.areas ? Object.keys(p.areas).length : new Set((p.pubs || []).map(pub => pub.area)).size;
+    return areaCount >= 2;
   });
   const bridgeRatio = activeProfs.length > 0 ? (bridgeProfs.length / activeProfs.length) * 100 : 0;
 
@@ -709,7 +744,7 @@ export function calculateDiscoveryInsights(currentData: FilteredData, priorData:
     };
   });
 
-  const take = <T>(items: T[], compare: (a: T, b: T) => number) => [...items].sort(compare).slice(0, limit);
+  const take = <T>(items: T[], compare: (a: T, b: T) => number) => takeTop(items, compare, limit);
   const established = schools.filter(item =>
     item.prior?.rank && item.prior.totalAdjusted >= 2 && item.school.totalAdjusted >= 2
   );
@@ -817,7 +852,7 @@ export function calculateSubfieldDiscoveries(currentData: FilteredData, priorDat
 
     return {
       area, currentTotal, priorTotal,
-      growth: priorTotal > 0 ? ((currentTotal - priorTotal) / priorTotal) * 100 : (currentTotal > 0 ? 100 : 0),
+      growth: growthPercent(currentTotal, priorTotal),
       schoolCount: current.length,
       priorSchoolCount: prior.length,
       schoolGain: current.length - prior.length,
@@ -827,7 +862,7 @@ export function calculateSubfieldDiscoveries(currentData: FilteredData, priorDat
     };
   });
 
-  const take = <T>(items: T[], compare: (a: T, b: T) => number) => [...items].sort(compare).slice(0, limit);
+  const take = <T>(items: T[], compare: (a: T, b: T) => number) => takeTop(items, compare, limit);
   // Both periods need at least a small amount of real output, so a subfield
   // with a couple of stray publications doesn't dominate a percentage list.
   const established = summaries.filter(s => s.priorTotal >= 2 && s.currentTotal >= 2);
@@ -889,27 +924,19 @@ export function compareAreas(currentData: FilteredData, priorData: FilteredData,
       area,
       currentTotal,
       priorTotal,
-      growth: priorTotal > 0 ? ((currentTotal - priorTotal) / priorTotal) * 100 : (currentTotal > 0 ? 100 : 0),
+      growth: growthPercent(currentTotal, priorTotal),
       schools: schoolsIn(currentData, area),
       facultyCount: currentFaculty.size,
       // In the field now but not in the preceding period at all - a fresh
       // entrant to the subfield, not just someone publishing more there.
-      newFaculty: [...currentFaculty].filter(name => !priorFaculty.has(name)).sort()
+      newFaculty: [...currentFaculty].filter(name => !priorFaculty.has(name)).sort(),
+      faculty: currentFaculty
     };
   };
 
   const a = sideOf(areaA);
   const b = sideOf(areaB);
-
-  const facultyA = facultyIn(currentData, areaA);
-  const facultyB = facultyIn(currentData, areaB);
-  const bothFaculty = [...facultyA].filter(name => facultyB.has(name)).sort();
-
-  const creditBByName = new Map(b.schools.map(row => [row.name, row.credit]));
-  const bothSchools = a.schools
-    .filter(row => creditBByName.has(row.name))
-    .map(row => ({ name: row.name, creditA: row.credit, creditB: creditBByName.get(row.name) }))
-    .sort((x, y) => (y.creditA + y.creditB!) - (x.creditA + x.creditB!));
+  const { bothFaculty, bothSchools } = intersectComparisonSides(a.faculty, b.faculty, a.schools, b.schools);
 
   return { a, b, bothFaculty, bothSchools };
 }
@@ -943,9 +970,7 @@ export function compareConferences(currentData: FilteredData, priorData: Filtere
       area: conf,
       currentTotal: now.total,
       priorTotal: before.total,
-      growth: before.total > 0
-        ? ((now.total - before.total) / before.total) * 100
-        : (now.total > 0 ? 100 : 0),
+      growth: growthPercent(now.total, before.total),
       schools: [...now.schools.entries()]
         .map(([name, credit]) => ({ name, credit }))
         .sort((x, y) => y.credit - x.credit),
@@ -957,12 +982,7 @@ export function compareConferences(currentData: FilteredData, priorData: Filtere
 
   const a = build(confA);
   const b = build(confB);
-  const bothFaculty = [...a.faculty].filter(name => b.faculty.has(name)).sort();
-  const creditBByName = new Map(b.schools.map(row => [row.name, row.credit]));
-  const bothSchools = a.schools
-    .filter(row => creditBByName.has(row.name))
-    .map(row => ({ name: row.name, creditA: row.credit, creditB: creditBByName.get(row.name) }))
-    .sort((x, y) => (y.creditA + y.creditB!) - (x.creditA + x.creditB!));
+  const { bothFaculty, bothSchools } = intersectComparisonSides(a.faculty, b.faculty, a.schools, b.schools);
 
   return { a, b, bothFaculty, bothSchools };
 }

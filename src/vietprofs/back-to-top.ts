@@ -8,6 +8,7 @@ export function setupBackToTop(button: HTMLElement | null, threshold = 300) {
   window.addEventListener('scroll', sync, { passive: true });
   sync();
   button.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   });
 }

@@ -1,6 +1,5 @@
-import { filterByYears } from './data.js';
-import { applyPerCapitaRanks, buildPriorPeriodData, calculateCorpusDiagnostics, calculateDiscoveryInsights, calculateSubfieldDiscoveries } from './metrics.js';
-import { buildFundingIndex, calculateFundingDiscoveries, formatFunding, parseNsfDataset } from './nsf.js';
+import { calculateCorpusDiagnostics, calculateDiscoveryInsights, calculateSubfieldDiscoveries } from './metrics.js';
+import { buildFundingIndex, calculateFundingDiscoveries, formatFunding, loadNsfDataset } from './nsf.js';
 import { SITE_NAME } from './seo.js';
 import { shareUrl } from './result-actions.js';
 import { areaLabels, escapeHtml, getInstitutionShortName, slugify } from './shared.js';
@@ -41,11 +40,7 @@ export function getDiscoveriesMeta(filters: FilterController) {
   };
 }
 
-export async function fetchDiscoveriesNsfData() {
-  const response = await fetch('./nsf-awards.json');
-  if (!response.ok) throw new Error(`NSF dataset returned ${response.status}`);
-  return parseNsfDataset(await response.json());
-}
+export const fetchDiscoveriesNsfData = loadNsfDataset;
 
 // One flash for whichever share button was just clicked, matching the label
 // swap createShareButton uses elsewhere, so all "Copy link" controls behave
@@ -96,23 +91,15 @@ function areaLink(area: string) {
 export function renderDiscoveries(rawData: RawData, filters: FilterController, nsfData: NsfDataset) {
   const container = document.getElementById('discovery-stats');
   if (!container || !rawData || !nsfData) return;
-  const { startYear: start, endYear: end, region, confSet, historyMap: history, aliasMap: aliases } = filters;
+  const { startYear: start, endYear: end, region } = filters;
 
   if (start > end) {
     container.innerHTML = '<p class="data-caveat">The start year must not be later than the end year.</p>';
     return;
   }
 
-  const current = filterByYears(rawData, start, end, region, history, aliases, confSet);
-  const prior = buildPriorPeriodData(rawData, start, end, region, history, aliases, confSet);
-  // Matches Search's Per capita toggle: rank-based insights (climbers,
-  // droppers, and any area-rank guard) read `school.rank`, so re-ranking it
-  // here by output-per-faculty is enough to carry the setting through
-  // unchanged — same rule, same excluded small departments, no separate path.
-  if (filters.perCapita) {
-    applyPerCapitaRanks(current);
-    applyPerCapitaRanks(prior);
-  }
+  const current = filters.apply(rawData);
+  const prior = filters.applyPrior(rawData);
   const insights = calculateDiscoveryInsights(current, prior);
   const subfields = calculateSubfieldDiscoveries(current, prior);
   const corpusDiag = calculateCorpusDiagnostics(rawData, current);
@@ -139,9 +126,6 @@ export function renderDiscoveries(rawData: RawData, filters: FilterController, n
   const funding = buildFundingIndex(nsfData, start, end);
   const priorFunding = buildFundingIndex(nsfData, priorStart, priorEnd);
   const fundingInsights = calculateFundingDiscoveries(funding, priorFunding, current.schools);
-  const fundingList = <T>(items: T[], row: (item: T) => string) => items.length
-    ? `<ol class="discovery-list">${items.map((item, index) => `<li><span class="discovery-position">${index + 1}</span>${row(item)}</li>`).join('')}</ol>`
-    : empty;
 
   container.innerHTML = `
     <h2>Notable patterns across ${escapeHtml(regionLabels[region] || region)} universities</h2>
@@ -235,19 +219,19 @@ export function renderDiscoveries(rawData: RawData, filters: FilterController, n
       <h2 class="discovery-section-heading">NSF funding patterns across US universities</h2>
       <p class="summary-note">These include only awards attached to matched current US CS faculty—not every NSF award at each university. Dollar attribution remains local even when a matched faculty member’s collaborative project spans several institutions.</p>
       <div class="discovery-grid">
-        ${card('Largest attributed NSF portfolios', 'Universities with the most intended NSF funding attributed to matched current CS faculty in the selected years.', fundingList(fundingInsights.topFunding, school => `
+        ${card('Largest attributed NSF portfolios', 'Universities with the most intended NSF funding attributed to matched current CS faculty in the selected years.', list(fundingInsights.topFunding, school => `
           <span>${fundingSchoolLink(school.name)}<small>${school.awards.length} matched awards</small></span><strong>${formatFunding(school.attributedAmount)}</strong>`), 'discovery-featured')}
-        ${card('Fastest-growing NSF funding', 'Largest percentage increases in attributed NSF funding versus the preceding equal-length period. Both periods must contain at least $100,000.', fundingList(fundingInsights.fastestGrowth, item => `
+        ${card('Fastest-growing NSF funding', 'Largest percentage increases in attributed NSF funding versus the preceding equal-length period. Both periods must contain at least $100,000.', list(fundingInsights.fastestGrowth, item => `
           <span>${fundingSchoolLink(item.school.name)}<small>${formatFunding(item.priorAmount)} → ${formatFunding(item.school.attributedAmount)}</small></span><strong>+${item.growth!.toFixed(0)}%</strong>`), 'discovery-featured')}
-        ${card('Fastest-declining NSF funding', 'Largest percentage decreases in attributed NSF funding versus the preceding equal-length period. Both periods must contain at least $100,000.', fundingList(fundingInsights.fastestDecline, item => `
+        ${card('Fastest-declining NSF funding', 'Largest percentage decreases in attributed NSF funding versus the preceding equal-length period. Both periods must contain at least $100,000.', list(fundingInsights.fastestDecline, item => `
           <span>${fundingSchoolLink(item.school.name)}<small>${formatFunding(item.priorAmount)} → ${formatFunding(item.school.attributedAmount)}</small></span><strong class="confidence-review">${item.growth!.toFixed(0)}%</strong>`), 'discovery-risk')}
-        ${card('Broadest funded participation', 'Universities with the most distinct current-roster faculty matched to NSF awards in the selected years.', fundingList(fundingInsights.broadParticipation, school => `
+        ${card('Broadest funded participation', 'Universities with the most distinct current-roster faculty matched to NSF awards in the selected years.', list(fundingInsights.broadParticipation, school => `
           <span>${fundingSchoolLink(school.name)}<small>${formatFunding(school.attributedAmount)} attributed</small></span><strong>${school.faculty.length} faculty</strong>`), 'discovery-featured')}
-        ${card('Funding rank ahead of publication rank', 'Universities whose rank by attributed NSF funding is substantially stronger than their publication rank. This is a descriptive mismatch, not a quality judgment.', fundingList(fundingInsights.fundingAhead, item => `
+        ${card('Funding rank ahead of publication rank', 'Universities whose rank by attributed NSF funding is substantially stronger than their publication rank. This is a descriptive mismatch, not a quality judgment.', list(fundingInsights.fundingAhead, item => `
           <span>${fundingSchoolLink(item.school.name)}<small>funding #${item.fundingRank} · publications #${item.publicationRank}</small></span><strong>+${item.gap} places</strong>`), 'discovery-featured')}
-        ${card('Publication rank ahead of funding rank', 'Universities whose publication rank is substantially stronger than their rank by matched attributed NSF funding. Missing matches can affect this comparison.', fundingList(fundingInsights.publicationsAhead, item => `
+        ${card('Publication rank ahead of funding rank', 'Universities whose publication rank is substantially stronger than their rank by matched attributed NSF funding. Missing matches can affect this comparison.', list(fundingInsights.publicationsAhead, item => `
           <span>${fundingSchoolLink(item.school.name)}<small>publications #${item.publicationRank} · funding #${item.fundingRank}</small></span><strong>${Math.abs(item.gap)} places</strong>`), 'discovery-risk')}
-        ${card('Largest matched collaborative projects', 'Largest full project values involving at least one matched current CS professor, reconstructed from exact-title NSF sibling awards. Other project portions can belong to collaborators outside the roster; transfer records for the same lead investigator count only once.', fundingList(fundingInsights.largestCollaborations, award => `
+        ${card('Largest matched collaborative projects', 'Largest full project values involving at least one matched current CS professor, reconstructed from exact-title NSF sibling awards. Other project portions can belong to collaborators outside the roster; transfer records for the same lead investigator count only once.', list(fundingInsights.largestCollaborations, award => `
           <span><a class="discovery-school" href="nsf.html?q=${encodeURIComponent(award.title)}" title="Explore this collaborative project">${escapeHtml(award.title.replace(/^Collaborative (?:Research|Resaerch):\s*/i, ''))}</a><small>${award.collaborativeAwardCount} institutional portions</small></span><strong>${formatFunding(award.collaborativeTotalAmount || 0)}</strong>`), 'discovery-featured discovery-wide')}
       </div>` : ''}
   `;
