@@ -914,9 +914,9 @@
     "facultyCount": 112,
     "jobsUrl": "https://www.cs.washington.edu/who-we-are/employment-opportunites/",
     "state": "WA",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Allen School page lists open-rank TT and AI teaching calls (full consideration Nov 15); ECE and iSchool records re-confirmed on Interfolio. Stats, Biomedical Informatics, HCDE not reviewed.",
+    "summary": "Allen School page lists 'No open positions at this time' for staff but the open-rank TT and AI teaching Interfolio calls (194089, 194076) are live; ECE, iSchool and Bothell records re-confirmed on Interfolio 2026-12-04. Stats, Biomedical Informatics, HCDE not reviewed.",
     "checkedUrls": [
       "https://www.cs.washington.edu/who-we-are/employment-opportunites/",
       "https://apply.interfolio.com/194089",
@@ -939,7 +939,8 @@
     ],
     "relatedCheckedAt": "2026-10-08T20:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Univ. of California - Irvine",
@@ -1987,17 +1988,17 @@
     "facultyCount": 71,
     "jobsUrl": "https://cs.njit.edu/open-faculty-positions",
     "state": "NJ",
-    "lastCheckedAt": "2026-10-12T22:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "complete",
-    "summary": "CS open-faculty page still shows only a Fall 2026 search with a Dec 31, 2025 consideration date (stale); nothing added.",
+    "summary": "CS open-faculty page still shows only the Fall 2026 search; its AJO ad (30654) is marked closed/finished. No current CS posting; ECE page not reread. Recheck.",
     "checkedUrls": [
+      "https://cs.njit.edu/open-faculty-positions",
+      "https://academicjobsonline.org/ajo/jobs/30654",
       "https://ece.njit.edu/faculty-positions",
       "https://jobs.njit.edu/",
       "https://njit.csod.com/ux/ats/careersite/1/home/requisition/5617?c=njit",
       "https://njit.wd108.myworkdayjobs.com/en-US/NJIT_Careers/job/Weston-Hall/Assistant---Associate-Professor_JR100576",
-      "https://informatics.njit.edu/",
-      "https://academicjobsonline.org/ajo/jobs/30654",
-      "https://cs.njit.edu/open-faculty-positions"
+      "https://informatics.njit.edu/"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -2731,11 +2732,12 @@
     "facultyCount": 54,
     "jobsUrl": "https://engineering.yale.edu/research-and-faculty/faculty-openings",
     "state": "CT",
-    "lastCheckedAt": "2026-10-26T22:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "complete",
-    "summary": "Yale Engineering faculty openings read 2026-10-26: CS HCI assistant search still live; added CS quantum computing theory search (Interfolio 194878, deadline 2026-12-01). Applied math and environmental engineering searches are outside computing.",
+    "summary": "Yale Engineering faculty openings page read 2026-12-04: CS HCI assistant search (Interfolio 194718, deadline Dec 15, 2026) and CS quantum computing theory search (194878, deadline Dec 4, 2026) both live; applied math, chemical/environmental, materials, and robotics searches are outside CS.",
     "checkedUrls": [
       "https://engineering.yale.edu/research-and-faculty/faculty-openings",
+      "https://apply.interfolio.com/194718",
       "https://apply.interfolio.com/194878"
     ],
     "deferredUntil": null,
@@ -3880,9 +3882,9 @@
     "facultyCount": 32,
     "jobsUrl": "https://computerscience.emory.edu/about/job-openings.html",
     "state": "GA",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "CS job-openings page is still the 2025 recruitment plan (chair, TT theory/systems, HCI, teaching) with no cycle dates; no 2026-27 posting verified.",
+    "summary": "CS job-openings page is still the 2025 recruitment plan; no 2026-27 posting verified. Emory ICIMS portal not searched this run.",
     "checkedUrls": [
       "https://computerscience.emory.edu/about/job-openings.html",
       "https://faculty-emory.icims.com/jobs/search",
@@ -3901,7 +3903,8 @@
     ],
     "relatedCheckedAt": "2026-10-11T11:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Florida Atlantic University",
@@ -4187,12 +4190,12 @@
     "facultyCount": 29,
     "jobsUrl": "https://www.albany.edu/human-resources/careers-ualbany",
     "state": "NY",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Campus careers page lists no faculty detail; CEHC unit pages not re-read this run.",
+    "summary": "Campus careers page loads but lists no faculty detail; faculty portal not found.",
     "checkedUrls": [
-      "https://www.albany.edu/computer-science",
       "https://www.albany.edu/human-resources/careers-ualbany",
+      "https://www.albany.edu/computer-science",
       "https://albany.interviewexchange.com/jobsrchresults.jsp?searchTerm=computer",
       "https://www.albany.edu/computer-science/employment",
       "https://www.albany.edu/cehc/about/open-positions-faculty-and-staff",
@@ -4201,7 +4204,8 @@
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-08T23:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "University of Nevada",
@@ -4524,23 +4528,17 @@
     "facultyCount": 26,
     "jobsUrl": "https://nshe.wd1.myworkdayjobs.com/UNLV-External",
     "state": "NV",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Workday: CS APIR R0150748 and Cybersecurity lecturer R0152399 still live; Lee Business cybersecurity R0150760 gone (closedAt set). Main board shows no new CS role.",
+    "summary": "Workday search 'computer' 2026-12-04: CS assistant professor-in-residence R0150748 and cybersecurity lecturer R0152399 still live; neuroimaging postdoc R0153454 page loads. No new CS role; related units not reread.",
     "checkedUrls": [
+      "https://nshe.wd1.myworkdayjobs.com/UNLV-External?q=computer",
       "https://www.unlv.edu/cs",
       "https://www.unlv.edu/jobs",
       "https://nshe.wd1.myworkdayjobs.com/UNLV-External?q=computer%20science",
       "https://nshe.wd1.myworkdayjobs.com/en-US/UNLV-External/job/UNLV1-Main-Campus-Las-Vegas/Assistant-Professor-in-Residence--Department-of-Computer-Science--College-of-Engineering--R0150748-_R0150748",
       "https://www.unlv.edu/",
-      "https://nshe.wd1.myworkdayjobs.com/UNLV-External",
-      "https://nshe.wd1.myworkdayjobs.com/UNLV-External?q=computer",
-      "https://nshe.wd1.myworkdayjobs.com/UNLV-External?q=engineering",
-      "https://nshe.wd1.myworkdayjobs.com/UNLV-External?q=cybersecurity",
-      "https://nshe.wd1.myworkdayjobs.com/en-US/UNLV-External/job/Lecturer-Senior-Lecturer-Assistant-Faculty-in-Residence-of-Cybersecurity--Lee-Business-School--R0150760-_R0150760",
-      "https://nshe.wd1.myworkdayjobs.com/en-US/UNLV-external/job/UNLV1-Main-Campus-Las-Vegas/Postdoctoral-Scholar--Neuroimaging--Health-Physics-and-Diagnostic-Sciences--School-of-Integrated-Health-Sciences--R0153454-_R0153454",
-      "https://nshe.wd1.myworkdayjobs.com/en-US/UNLV-External/job/Assistant-Professor-In-Residence--College-of-Engineering-and-Honors-College--R0149901-_R0149901",
-      "https://nshe.wd1.myworkdayjobs.com/en-US/UNLV-External/job/Assistant-Professor-In-Residence--College-of-Engineering--R0150463-_R0150463"
+      "https://nshe.wd1.myworkdayjobs.com/UNLV-External"
     ],
     "relatedUnits": [
       {
@@ -4558,7 +4556,8 @@
     ],
     "relatedCheckedAt": "2026-10-08T20:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Old Dominion University",
@@ -5083,10 +5082,11 @@
     "facultyCount": 21,
     "jobsUrl": "https://nsucareers.nova.edu/",
     "state": "FL",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Careers page is a JS category form; no CS-eligible faculty posting could be read.",
+    "summary": "nsucareers.nova.edu categories include 'Faculty - Natural Sciences, Computing, Engineering, Oceanography' but the category listing was not read.",
     "checkedUrls": [
+      "https://nsucareers.nova.edu/",
       "https://nsucareers.nova.edu/jobs/search/faculty-jobs",
       "https://nsucareers.nova.edu/jobs/search",
       "https://www.nova.edu/resources/employment.html"
@@ -5094,7 +5094,8 @@
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-11T19:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Virginia Commonwealth University",
@@ -5150,9 +5151,9 @@
     "facultyCount": 20,
     "jobsUrl": "https://sse.tulane.edu/cs/faculty-positions",
     "state": "LA",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "SSE open-positions page still lists Professor and Department Chair, Computer Science; Oracle postings (Professor of Practice, 3 postdocs) still live. The older /cs/faculty-positions page now returns 403.",
+    "summary": "Postings 2003 (Professor of Practice CS) and three CS postdocs rendered live. sse.tulane.edu/open-positions now lists the CS chair and the Wheeler Endowed Chair in AI under 'Previously Featured'; chair record not closed because the page does not say closed. Math ML/AI assistant professor search not read.",
     "checkedUrls": [
       "https://sse.tulane.edu/open-positions",
       "https://sse.tulane.edu/cs"
@@ -5169,7 +5170,8 @@
     ],
     "relatedCheckedAt": "2026-10-11T20:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "University of Memphis",
@@ -5360,10 +5362,11 @@
     "facultyCount": 19,
     "jobsUrl": "https://erecruit.umsystem.edu/psc/tamext/COLUM/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&SiteId=9",
     "state": "MO",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Added MizzouForward EECS Center for Geospatial Intelligence T/TT posting (job 61368, priority Nov 30, 2026). Quantum Innovation Center director (61321) not added: leadership role not read in detail.",
+    "summary": "Job 61368 (EECS Center for Geospatial Intelligence) rendered live 2026-12-04; rest of the portal and quantum director role 61321 not reviewed.",
     "checkedUrls": [
+      "https://erecruit.umsystem.edu/psc/tamext/COLUM/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=9&JobOpeningId=61368&PostingSeq=1",
       "https://erecruit.umsystem.edu/psc/tamext/COLUM/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Action=U&PAGE=HRS_APP_SCHJOB_FL&Page=HRS_APP_SCHJOB_FL&mobile-app=true&theme=dark"
     ],
     "relatedUnits": [
@@ -5374,7 +5377,8 @@
     ],
     "relatedCheckedAt": "2026-10-11T22:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Brandeis University",
@@ -5736,9 +5740,9 @@
     "facultyCount": 15,
     "jobsUrl": "https://www.uah.edu/hr/careers/faculty-careers",
     "state": "AL",
-    "lastCheckedAt": "2026-10-12T01:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "complete",
-    "summary": "Current UAH HR faculty vacancies page states there are no vacant positions at the College of Engineering, which houses Computer Science; visible current faculty openings in other colleges are outside computing. ITSC page describes general research needs rather than a posted vacancy. No current CS faculty or postdoc opening found.",
+    "summary": "UAH HR faculty vacancies page rendered 2026-12-04: only an art department opening visible; no computing or College of Engineering post. Recheck January.",
     "checkedUrls": [
       "https://www.uah.edu/hr/careers/faculty-careers",
       "https://www.uah.edu/itsc/job-opportunities",
@@ -5925,14 +5929,14 @@
     "facultyCount": 13,
     "jobsUrl": "https://ceps.unh.edu/computer-science/careers",
     "state": "NH",
-    "lastCheckedAt": "2026-10-12T01:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "complete",
-    "summary": "Official UNH CS faculty page advertises a Lecturer call for an August 18, 2025 start with full-consideration date Dec 1, 2024; this is a prior-cycle notice. Current department pages and public USNH job portal search yielded no current CS faculty posting. No new record added.",
+    "summary": "CS careers page is student career info only; no CS faculty search found 2026-12-04 (USNH Workday portal not searched this run). Recheck.",
     "checkedUrls": [
+      "https://ceps.unh.edu/computer-science/careers",
       "https://ceps.unh.edu/computer-science/lecturer-computer-science",
       "https://ceps.unh.edu/computer-science/faculty-staff-directory",
-      "https://jobs.usnh.edu/postings",
-      "https://ceps.unh.edu/computer-science/careers"
+      "https://jobs.usnh.edu/postings"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -6848,13 +6852,14 @@
     "facultyCount": 0,
     "jobsUrl": "https://www.umflint.edu/human-resources/employment/",
     "state": "MI",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "HR page blocked (HTTP 403). Both CIT tenure-track Interfolio postings (190883, 192932) still live.",
+    "summary": "HR page blocked (HTTP 403). Both CIT tenure-track Interfolio postings (190883 deadline Feb 7, 2027; 192932 deadline Feb 11, 2027) rendered live.",
     "checkedUrls": [
+      "https://apply.interfolio.com/190883",
+      "https://apply.interfolio.com/192932",
       "https://www.umflint.edu/cit/",
       "https://careers.umich.edu/job_detail/282692",
-      "https://apply.interfolio.com/192932",
       "https://www.umflint.edu/human-resources/employment/",
       "https://www.umflint.edu/cit/contact-us/computer-science/"
     ],
@@ -6866,7 +6871,8 @@
     ],
     "relatedCheckedAt": "2026-10-08T20:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Universidade de Lisboa",
@@ -18443,9 +18449,9 @@
     "region": "northamerica",
     "jobsUrl": "https://careers.hillsdale.edu/department/provost-faculty",
     "state": "MI",
-    "lastCheckedAt": "2026-10-14T05:15:45Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "complete",
-    "summary": "The official Provost/Faculty careers page reports no available faculty positions; checked the Computer Science department page. Hillsdale lists Information Technology Services as an administrative/staff unit, not an academic faculty department; no ECE/ECEC or academic IST hiring unit was identified. Recheck the careers page next season.",
+    "summary": "Provost/Faculty careers page 2026-12-04: no available positions.",
     "checkedUrls": [
       "https://careers.hillsdale.edu/department/provost-faculty",
       "https://careers.hillsdale.edu/departments",
@@ -18465,9 +18471,9 @@
     "region": "northamerica",
     "jobsUrl": "https://employment.plu.edu/",
     "state": "WA",
-    "lastCheckedAt": "2026-11-02T16:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Targeted audit of lead Issue #84 on 2026-11-02: the anticipated cybersecurity search has posted (Open Rank Professor and Director of the M.S. in Cybersecurity, posting 0603152) and was added. Only this posting was reviewed this time, not the full portal or related units.",
+    "summary": "employment.plu.edu posting 8955 (cybersecurity director) rendered live 2026-12-04 (review began immediately, open until filled); rest of the portal not reviewed.",
     "checkedUrls": [
       "https://employment.plu.edu/postings/8955"
     ],
@@ -18512,9 +18518,9 @@
     "region": "northamerica",
     "jobsUrl": "https://alleghenycollege-ibwwjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
     "state": "PA",
-    "lastCheckedAt": "2026-11-02T16:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Targeted audit of lead Issue #85 on 2026-11-02: added two tenure-track Assistant Professor of Computer and Information Science searches from the Oracle careers site (job 333, AI/security; job 332, systems). Only these postings were reviewed, not the full Oracle list.",
+    "summary": "Oracle postings 333 (AI) and 332 (systems) rendered live 2026-12-04; full Oracle list and related units still not reviewed.",
     "checkedUrls": [
       "https://alleghenycollege-ibwwjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/333",
       "https://alleghenycollege-ibwwjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/332"
@@ -18538,9 +18544,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.bard.edu/employment/employment/",
     "state": "NY",
-    "lastCheckedAt": "2026-10-14T05:15:45Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "complete",
-    "summary": "Bard’s official employment page lists current academic openings, with no CS faculty role; the faculty recruitment page states there are no tenure-track searches in 2026–27. Checked the CS program page; no separate ECE/ECEC or academic IST unit was identified, so revisit the same board next season.",
+    "summary": "Employment page read 2026-12-04: faculty roles are design history, prison initiative, math (early college); no CS faculty search.",
     "checkedUrls": [
       "https://www.bard.edu/employment/employment/",
       "https://www.bard.edu/doc/recruitment/",
@@ -18606,9 +18612,9 @@
     "region": "northamerica",
     "jobsUrl": "https://gettysburg.peopleadmin.com/postings/search",
     "state": "PA",
-    "lastCheckedAt": "2026-10-14T05:15:45Z",
-    "outcome": "complete",
-    "summary": "Reviewed the live PeopleAdmin listings and official academic department directory: no current CS or Data Science faculty opening. The visiting research/access services librarian role requires library/information science qualifications and is not a CS faculty search; recheck the same board next season.",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
+    "outcome": "incomplete",
+    "summary": "PeopleAdmin search page loaded (8 postings) with Computer Science and Data Science department filters but the posting list was not read. Recheck.",
     "checkedUrls": [
       "https://gettysburg.peopleadmin.com/postings/search",
       "https://www.gettysburg.edu/academics/departments",
@@ -19283,15 +19289,16 @@
     "region": "northamerica",
     "jobsUrl": "https://www.union.edu/human-resources/careers",
     "state": "NY",
-    "lastCheckedAt": "2026-10-23T22:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "not_found",
-    "summary": "Department URL 404; Union careers page found (https://www.union.edu/human-resources/careers), not searched. Recheck.",
+    "summary": "Union careers page lists no faculty searches (staff via Workday, internal login); CS department page not found. Recheck.",
     "checkedUrls": [
+      "https://www.union.edu/human-resources/careers",
       "https://www.union.edu/academics/computer-science"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-11-13T22:30:00Z",
+    "deferredUntil": "2026-12-25",
     "csrankings": false,
     "kind": "liberal-arts"
   },
@@ -19323,15 +19330,16 @@
     "region": "northamerica",
     "jobsUrl": null,
     "state": "MA",
-    "lastCheckedAt": "2026-10-23T22:30:00Z",
-    "outcome": "not_found",
-    "summary": "CS department page loads; no hiring link found; college HR/faculty-recruitment page not searched. Recheck.",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
+    "outcome": "blocked",
+    "summary": "wellesley.edu/cs returned a Cloudflare bot check ('verifying you are human') on 2026-12-04; marked blocked, no bypass.",
     "checkedUrls": [
+      "https://www.wellesley.edu/cs",
       "https://www.wellesley.edu/academics/department/computer-science"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-11-13T22:30:00Z",
+    "deferredUntil": "2026-12-25",
     "csrankings": false,
     "kind": "liberal-arts"
   },
@@ -19424,15 +19432,17 @@
     "region": "northamerica",
     "jobsUrl": null,
     "state": "NJ",
-    "lastCheckedAt": "2026-10-19",
-    "outcome": "blocked",
-    "summary": "Site returned HTTP 502 through the egress proxy on 2026-10-19 (homepage and department URL, repeated); nothing could be read. Unverified; recheck.",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
+    "outcome": "incomplete",
+    "summary": "Department URL academics.rowan.edu/cs/ now 404. jobs.rowan.edu lists staff vacancies only; faculty search system not found. Recheck for CS faculty portal.",
     "checkedUrls": [
-      "https://academics.rowan.edu/cs/"
+      "https://academics.rowan.edu/cs/",
+      "https://www.rowan.edu/about/careers/",
+      "https://jobs.rowan.edu/cw/en-us/listing/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-11-09",
+    "deferredUntil": null,
     "csrankings": false,
     "kind": "R2"
   },
@@ -19676,15 +19686,16 @@
     "region": "northamerica",
     "jobsUrl": null,
     "state": "TX",
-    "lastCheckedAt": "2026-10-23T22:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "not_found",
-    "summary": "CS department page loads (HTTP 200) but no hiring link found; university HR portal not searched. Recheck.",
+    "summary": "CS department page loads (HTTP 200) but has no hiring link; sfasu.edu/human-resources/employment is 404. University faculty portal not found.",
     "checkedUrls": [
-      "https://www.sfasu.edu/academics/colleges/sciences-math/computer-science"
+      "https://www.sfasu.edu/academics/colleges/sciences-math/computer-science",
+      "https://www.sfasu.edu/human-resources/employment"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-11-13T22:30:00Z",
+    "deferredUntil": "2026-12-25",
     "csrankings": false,
     "kind": "masters"
   },
@@ -19764,15 +19775,16 @@
     "region": "northamerica",
     "jobsUrl": null,
     "state": "OH",
-    "lastCheckedAt": "2026-10-23T22:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "not_found",
-    "summary": "CS&E page loads but no hiring link found; HR portal not searched. Recheck.",
+    "summary": "CS&E page and HR 'applying for a job' page load but give no faculty vacancy list; the HR job portal was not found. Recheck.",
     "checkedUrls": [
-      "https://engineering-computer-science.wright.edu/computer-science-and-engineering"
+      "https://engineering-computer-science.wright.edu/computer-science-and-engineering",
+      "https://www.wright.edu/human-resources/applying-for-a-job"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-11-13T22:30:00Z",
+    "deferredUntil": "2026-12-25",
     "csrankings": false,
     "kind": "R2"
   },
@@ -19874,17 +19886,20 @@
     "facultyCount": 0,
     "country": "US",
     "region": "northamerica",
-    "jobsUrl": null,
+    "jobsUrl": "https://rit.wd12.myworkdayjobs.com/careers",
     "state": "NY",
-    "lastCheckedAt": "2026-10-19",
-    "outcome": "blocked",
-    "summary": "Site returned HTTP 502 through the egress proxy on 2026-10-19 (homepage and department URL, repeated); nothing could be read. Unverified; recheck.",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
+    "outcome": "incomplete",
+    "summary": "Site reachable now (was 502). RIT Workday (rit.wd12.myworkdayjobs.com) searched for 'computing professor' and 'computer science': Assistant Professor-Computer Engineering JR103351 still live (lastSeenAt set); other RIT records not reread this run. College of Computing page has no hiring link; full Workday faculty list and related units not reviewed.",
     "checkedUrls": [
-      "https://www.rit.edu/computing/"
+      "https://www.rit.edu/computing/",
+      "https://www.rit.edu/careers/",
+      "https://rit.wd12.myworkdayjobs.com/careers?q=computing%20professor",
+      "https://rit.wd12.myworkdayjobs.com/careers?q=computer%20science"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-11-09",
+    "deferredUntil": null,
     "csrankings": false,
     "kind": "R2"
   },
@@ -20839,16 +20854,17 @@
     "region": "northamerica",
     "jobsUrl": "https://www.tccd.edu/community/employment/",
     "state": "TX",
-    "lastCheckedAt": "2026-10-23T22:30:00Z",
-    "outcome": "not_found",
-    "summary": "Employment page found (https://www.tccd.edu/community/employment/); listings not searched. Recheck.",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
+    "outcome": "complete",
+    "summary": "careers.tccd.edu Full Time Faculty category (7 listings) read 2026-12-04: instructors in drama, construction management, etc.; no computer science faculty seen. Recheck.",
     "checkedUrls": [
+      "https://careers.tccd.edu/jobs/search?category=Full+Time+Faculty",
       "https://www.tccd.edu/",
       "https://www.tccd.edu/community/employment/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-11-13T22:30:00Z",
+    "deferredUntil": null,
     "csrankings": false,
     "kind": "community-college"
   },
@@ -20934,15 +20950,15 @@
     "region": "northamerica",
     "jobsUrl": null,
     "state": "UT",
-    "lastCheckedAt": "2026-10-19",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "blocked",
-    "summary": "Homepage returned HTTP 403 to the rendered browser on 2026-10-19; marked blocked, no bypass attempted.",
+    "summary": "Homepage returned HTTP 403 (Azure gateway) to the rendered browser on 2026-12-04; marked blocked, no bypass attempted.",
     "checkedUrls": [
       "https://www.slcc.edu/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-11-09",
+    "deferredUntil": "2026-12-25",
     "csrankings": false,
     "kind": "community-college"
   },
@@ -21471,9 +21487,9 @@
     "region": "northamerica",
     "jobsUrl": "https://barnard.wd1.myworkdayjobs.com/en-US/Faculty",
     "state": "NY",
-    "lastCheckedAt": "2026-11-02T16:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Targeted audit of lead Issue #84 on 2026-11-02: added the tenure-track Assistant Professor of Cognitive Science and Computer Science search (Workday JR2026316). Only this posting was reviewed, not a full crawl of the Workday faculty list or related units.",
+    "summary": "Workday JR2026316 (CogSci and CS assistant professor) rendered live 2026-12-04; full Workday faculty list not reviewed.",
     "checkedUrls": [
       "https://barnard.wd1.myworkdayjobs.com/en-US/Faculty/job/Assistant-Professor-of-Cognitive-Science-and-Computer-Science_JR2026316",
       "https://barnard.edu/computerscience"
@@ -21492,10 +21508,11 @@
     "region": "northamerica",
     "jobsUrl": "https://www.hsc.edu/faculty-and-staff/dean-of-faculty/faculty-positions-available",
     "state": "VA",
-    "lastCheckedAt": "2026-11-02T16:30:00Z",
-    "outcome": "incomplete",
-    "summary": "Targeted audit of lead Issue #84 on 2026-11-02: added the tenure-track Computer Science search (Interfolio 195895). hsc.edu failed TLS verification through the crawler proxy, so the college's faculty-positions page was not read; recheck it.",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
+    "outcome": "complete",
+    "summary": "Faculty positions page read 2026-12-04: lists the tenure-track Computer Science position (Interfolio 195895, review began Nov 1, open until filled), plus politics and economics searches; no other computing post.",
     "checkedUrls": [
+      "https://www.hsc.edu/faculty-and-staff/dean-of-faculty/faculty-positions-available",
       "https://apply.interfolio.com/195895"
     ],
     "relatedUnits": [],
@@ -21512,9 +21529,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.schooljobs.com/careers/susqu",
     "state": "PA",
-    "lastCheckedAt": "2026-11-02T16:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Targeted audit of lead Issue #84 on 2026-11-02: added the tenure-track Assistant Professor of Computer Science search (NEOGOV job 0000311). susqu.edu shows a bot check; the full NEOGOV list and related units were not reviewed.",
+    "summary": "NEOGOV posting for Assistant Professor of Computer Science rendered live 2026-12-04 (closing: continuous); rest of the NEOGOV list not reviewed.",
     "checkedUrls": [
       "https://www.schooljobs.com/careers/susqu/jobs/5527323/assistant-professor-of-computer-science"
     ],
@@ -21532,12 +21549,12 @@
     "region": "northamerica",
     "jobsUrl": "https://www.lynchburg.edu/about/human-resources/",
     "state": "VA",
-    "lastCheckedAt": "2026-11-02T16:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Targeted audit of lead Issue #85 on 2026-11-02: added the Department Chair and Associate or Full Professor of Computer Science search (Paycom 310112). Only this posting was reviewed, not the full Paycom list or related units.",
+    "summary": "HR page lists no faculty openings; the Paycom link for the CS chair search (310112) now returns 'We Couldn't Find This Job' but the link could be stale, so closedAt not set. Recheck on the college's own faculty page.",
     "checkedUrls": [
-      "https://paycomonline.net/v4/ats/web.php/portal/06E60EB4A3425A1B8B2E3A5F3F1E2A6F/jobs/310112",
-      "https://www.lynchburg.edu/about/human-resources/"
+      "https://www.lynchburg.edu/about/human-resources/",
+      "https://paycomonline.net/v4/ats/web.php/portal/06E60EB4A3425A1B8B2E3A5F3F1E2A6F/jobs/310112"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -21553,12 +21570,12 @@
     "region": "northamerica",
     "jobsUrl": "https://www.kenyon.edu/offices-and-services/office-of-human-resources/job-opportunities/",
     "state": "OH",
-    "lastCheckedAt": "2026-11-02T16:30:00Z",
+    "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "Lead (Issue #85): a recruiter page (DSG, https://www.dsgco.com/search/23528-kenyon-computing-director/, dated 2026-10-20) advertises a Director of the Interdisciplinary Program in Computing search (likely tenured full professor). On 2026-11-02 Kenyon's official PageUp faculty list (via HR Job Opportunities) showed no computing search, and the Program in Computing page does not mention hiring, so no record was added; recheck for an official posting.",
+    "summary": "Kenyon job-opportunities page loads but its Faculty Searches link was not opened; the Director of Computing search lead (DSG, Oct 2026) not re-verified. Recheck.",
     "checkedUrls": [
-      "https://www.kenyon.edu/academics/departments-and-majors/computing/",
       "https://www.kenyon.edu/offices-and-services/office-of-human-resources/job-opportunities/",
+      "https://www.kenyon.edu/academics/departments-and-majors/computing/",
       "https://careers.pageuppeople.com/695/cw/en-us/filter/?search-keyword=&work-type=faculty&job-mail-subscribe-privacy=agree"
     ],
     "relatedUnits": [],
