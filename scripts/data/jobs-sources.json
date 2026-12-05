@@ -6854,7 +6854,7 @@
     "state": "MI",
     "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "HR page blocked (HTTP 403). Both CIT tenure-track Interfolio postings (190883 deadline Feb 7, 2027; 192932 deadline Feb 11, 2027) rendered live.",
+    "summary": "HR page blocked (HTTP 403). Both CIT tenure-track Interfolio postings (190883, 192932) rendered live; both texts set a Jan 31, 2027 materials deadline (Interfolio closes Feb 7 and Feb 11).",
     "checkedUrls": [
       "https://apply.interfolio.com/190883",
       "https://apply.interfolio.com/192932",
@@ -21551,10 +21551,11 @@
     "state": "VA",
     "lastCheckedAt": "2026-12-04T23:00:00Z",
     "outcome": "incomplete",
-    "summary": "HR page lists no faculty openings; the Paycom link for the CS chair search (310112) now returns 'We Couldn't Find This Job' but the link could be stale, so closedAt not set. Recheck on the college's own faculty page.",
+    "summary": "HR page lists no faculty openings; the Paycom link for the CS chair search (310112) now returns 'We Couldn't Find This Job' but the link could be stale, so closedAt not set. Recheck on the college's own faculty page. Audit 2026-12-05: the Paycom career page (11 openings) has no CS chair posting and 310112 is gone, so closedAt set.",
     "checkedUrls": [
       "https://www.lynchburg.edu/about/human-resources/",
-      "https://paycomonline.net/v4/ats/web.php/portal/06E60EB4A3425A1B8B2E3A5F3F1E2A6F/jobs/310112"
+      "https://paycomonline.net/v4/ats/web.php/portal/06E60EB4A3425A1B8B2E3A5F3F1E2A6F/jobs/310112",
+      "https://paycomonline.net/v4/ats/web.php/portal/06E60EB4A3425A1B8B2E3A5F3F1E2A6F/career-page"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
