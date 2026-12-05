@@ -287,7 +287,7 @@ async function main() {
     readJson('../csconfs/data/conferences.json'), readJson('../public/grants.json'), readJson('./data/grants-checks.json'), readJson('./data/jobs-sources.json'),
     readJson('../public/jobs.json'), fs.readFile(new URL('../public/manual_affiliations.csv', import.meta.url), 'utf8'),
   ]);
-  const errors = [...conferenceProblems(conferences), ...grantProblems(grants), ...grantCheckProblems(grantChecks, grants), ...sourceProblems(sources), ...manualAffiliationProblems(manual)];
+  const errors = [...conferenceProblems(conferences), ...grantProblems(grants), ...grantCheckProblems(grantChecks, grants.map(grant => grant.id)), ...sourceProblems(sources), ...manualAffiliationProblems(manual)];
   const warnings = dataWarnings({ conferences, grants, sources, jobs });
   for (const line of errors) console.error(`error: ${line}`);
   for (const line of warnings) console.log(`warning: ${line}`);
