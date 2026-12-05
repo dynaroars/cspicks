@@ -40,9 +40,9 @@
       ]
     },
     "CHES": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
       "outcome": "complete",
-      "summary": "CHES 2027 site confirms Cancún Sep 6-9 2027 and four tentative TCHES rounds (next: Jan 15 2027); record's existing facts match. No change.",
+      "summary": "ches.iacr.org/2027 confirms Cancún Sep 6-9, 2027 and four TCHES rounds (Jul 15 2026, Oct 15 2026, Jan 15 2027, Apr 15 2027, AoE); no single deadline by design; chairs not listed on page.",
       "checkedUrls": [
         "https://ches.iacr.org/2027/"
       ],
@@ -60,14 +60,13 @@
       "proposals": []
     },
     "EMNLP": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
       "outcome": "not_found",
-      "summary": "emnlp.org and sigdat.org only point to EMNLP 2026; no 2027 dates or deadlines. No change.",
+      "summary": "emnlp.org redirects to sigdat.org; no EMNLP 2027 details retrievable.",
       "checkedUrls": [
-        "https://emnlp.org/",
-        "https://sigdat.org"
+        "https://emnlp.org/"
       ],
-      "deferredUntil": "2026-12-03T20:10:00.000Z",
+      "deferredUntil": "2026-12-26T20:04:40.000Z",
       "proposals": []
     },
     "FOGA": {
@@ -125,14 +124,23 @@
       ]
     },
     "ICS": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
-      "outcome": "incomplete",
-      "summary": "ics-conference.org still says only Atlanta (FCRC 2027); dates and committee \"will be announced\". Existing deadlines not re-confirmed on an official page this run, record left as is.",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
+      "outcome": "complete",
+      "summary": "ICS 2027 site: June 5-8 Atlanta (Hyatt Regency), abstract Dec 1, paper Dec 7 2026 (AoE), early reject Feb 11, notification Mar 12 2027; chairs not listed.",
       "checkedUrls": [
-        "https://www.ics-conference.org/"
+        "https://www.ics-conference.org/",
+        "https://klab-ai3.github.io/ics2027/"
       ],
-      "deferredUntil": "2026-12-03T20:05:00.239Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://klab-ai3.github.io/ics2027/"
+          ]
+        }
+      ]
     },
     "IPSN": {
       "lastCheckedAt": "2026-11-26T20:05:00.239Z",
@@ -259,13 +267,13 @@
       "proposals": []
     },
     "WACV": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
-      "outcome": "not_found",
-      "summary": "WACV 2028 edition page (404) and series site give no dates or deadlines. No change.",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
+      "outcome": "incomplete",
+      "summary": "wacv.thecvf.com confirms WACV 2027 dates/place; no WACV 2028 info or dates; no 2027 data change needed.",
       "checkedUrls": [
-        "https://wacv.thecvf.com/Conferences/2028/"
+        "https://wacv.thecvf.com/"
       ],
-      "deferredUntil": "2026-12-03T20:10:00.000Z",
+      "deferredUntil": "2026-12-12T20:04:40.000Z",
       "proposals": []
     },
     "AAAI": {
@@ -370,13 +378,13 @@
       "proposals": []
     },
     "IJCAI": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
-      "outcome": "not_found",
-      "summary": "ijcai.org confirms 2027 Kyoto/Hengqin dates; no host, dates or deadlines for 2028-2030. 2027 submission deadlines not stated on series page. No change.",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
+      "outcome": "incomplete",
+      "summary": "ijcai.org confirms 2027 dates/places only; no 2027 deadlines, nothing for 2028-2030 (announced at preceding conference).",
       "checkedUrls": [
         "https://www.ijcai.org/"
       ],
-      "deferredUntil": "2026-12-03T20:10:00.000Z",
+      "deferredUntil": "2026-12-12T20:04:40.000Z",
       "proposals": []
     },
     "ISSTA": {
@@ -594,13 +602,14 @@
       "proposals": []
     },
     "CoNEXT": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
-      "outcome": "not_found",
-      "summary": "SIGCOMM series page still lists CoNEXT 2027 as tentative (Dec 6-9, Rio de Janeiro, to be confirmed); no deadlines. No change.",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
+      "outcome": "incomplete",
+      "summary": "sigcomm.org lists CoNEXT'27 Rio de Janeiro Dec 6-9 2027 (tbc) with site conferences.sigcomm.org/co-next/2027/, which did not render content; no deadlines verified.",
       "checkedUrls": [
-        "https://www.sigcomm.org/events/conext-conference"
+        "https://www.sigcomm.org/events/conext-conference",
+        "https://conferences.sigcomm.org/co-next/2027/"
       ],
-      "deferredUntil": "2026-12-03T20:10:00.000Z",
+      "deferredUntil": "2026-12-12T20:04:40.000Z",
       "proposals": []
     },
     "KDD": {
@@ -877,13 +886,13 @@
       "proposals": []
     },
     "BMVC": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
-      "outcome": "incomplete",
-      "summary": "bmvc2027.bmva.org does not resolve from this environment (egress); no official 2027 info retrievable. Retry later.",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
+      "outcome": "not_found",
+      "summary": "bmvc2026.bmva.org shows only BMVC 2026; no BMVC 2027 announcement.",
       "checkedUrls": [
-        "https://bmvc2027.bmva.org/"
+        "https://bmvc2026.bmva.org/"
       ],
-      "deferredUntil": "2026-12-03T20:05:00.239Z",
+      "deferredUntil": "2026-12-26T20:04:40.000Z",
       "proposals": []
     },
     "BPM": {
@@ -917,13 +926,13 @@
       "proposals": []
     },
     "CP": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
-      "outcome": "incomplete",
-      "summary": "cp2027.a4cp.org does not resolve from this environment (egress); no official 2027 info retrievable. Retry later.",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
+      "outcome": "not_found",
+      "summary": "a4cp.org lists next CP conference as 'To be announced'.",
       "checkedUrls": [
-        "https://cp2027.a4cp.org/"
+        "https://www.a4cp.org/events/cp-conference-series"
       ],
-      "deferredUntil": "2026-12-03T20:05:00.239Z",
+      "deferredUntil": "2026-12-26T20:04:40.000Z",
       "proposals": []
     },
     "Crypto": {
@@ -986,40 +995,24 @@
       "proposals": []
     },
     "EMSOFT": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
       "outcome": "incomplete",
-      "summary": "esweek.org/emsoft states ESWeek 2027 Oct 10-15, Long Beach, CA; EMSOFT 2027 deadlines/chairs not announced. Added estimated record with date and place only.",
+      "summary": "esweek.org confirms ESWeek 2027 Oct 10-15 Long Beach; no EMSOFT 2027 CFP/deadlines yet.",
       "checkedUrls": [
         "https://esweek.org/emsoft/"
       ],
-      "deferredUntil": "2026-12-03T20:05:00.239Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://esweek.org/emsoft/"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-12T20:04:40.000Z",
+      "proposals": []
     },
     "ER": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
-      "outcome": "incomplete",
-      "summary": "er2026.org confirms ER 2026 is 5-8 Oct 2026, St. John's; corrected date. No ER 2027 info; abstract deadline not on fetched page.",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
+      "outcome": "not_found",
+      "summary": "er2026.org mentions only ER 2026; no ER 2027 announcement.",
       "checkedUrls": [
         "https://er2026.org/"
       ],
-      "deferredUntil": "2026-12-03T20:05:00.239Z",
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2026,
-          "sources": [
-            "https://er2026.org/"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-26T20:04:40.000Z",
+      "proposals": []
     },
     "ESA": {
       "lastCheckedAt": "2026-11-26T20:05:00.239Z",
@@ -1032,13 +1025,13 @@
       "proposals": []
     },
     "ESEM": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
-      "outcome": "incomplete",
-      "summary": "conf.researchr.org/home/eseiw-2027 returns access denied (not public yet); no 2027 info.",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
+      "outcome": "not_found",
+      "summary": "esem-conferences.org lists only ESEM 2026; no 2027 edition info.",
       "checkedUrls": [
-        "https://conf.researchr.org/home/eseiw-2027"
+        "https://www.esem-conferences.org/"
       ],
-      "deferredUntil": "2026-12-03T20:05:00.239Z",
+      "deferredUntil": "2026-12-26T20:04:40.000Z",
       "proposals": []
     },
     "ESORICS": {
@@ -1490,9 +1483,9 @@
       "proposals": []
     },
     "AAMAS": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
+      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
       "outcome": "complete",
-      "summary": "AAMAS 2027 official site matches stored dates, Hanoi venue, abstract/paper deadlines, rebuttal and notification.",
+      "summary": "warwick.ac.uk AAMAS 2027 page matches record: May 3-7 Hanoi, abstract Oct 1, paper Oct 8, rebuttal Nov 20-24, notification Dec 21 2026.",
       "checkedUrls": [
         "https://warwick.ac.uk/fac/sci/dcs/aamas2027/"
       ],
