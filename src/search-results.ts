@@ -56,7 +56,6 @@ function stopInfiniteLists() {
   infiniteObserver?.disconnect();
   infiniteObserver = null;
   infiniteColumns = [];
-  queuedColumns = [];
 }
 
 function extendInfiniteLists() {
@@ -394,6 +393,8 @@ export function searchSchools(query: string) {
 export function clearSearchSections() {
   document.body.classList.remove('showing-rankings');
   stopInfiniteLists();
+  // Columns queued earlier in this tick belong to the view being cleared.
+  queuedColumns = [];
   document.querySelectorAll('#conference-results, #school-results, #area-people-results, #prof-results, #dblp-results')
     .forEach(container => { container.innerHTML = ''; });
   document.getElementById('prof-results')?.classList.remove('single-result');
@@ -408,6 +409,7 @@ export function showDefaultRankings() {
   // Ranked universities and people sit side by side in this view.
   document.body.classList.add('showing-rankings');
   stopInfiniteLists();
+  queuedColumns = [];
   // Two orderings of the same data: CSRankings' own score, or output per
   // publishing faculty member, which reorders the list substantially.
   const perCapita = Boolean(ctx.filters.perCapita);
