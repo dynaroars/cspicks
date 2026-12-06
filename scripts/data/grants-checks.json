@@ -326,6 +326,312 @@
         "https://www.twosigma.com/graduate-students/phd-fellowships/"
       ],
       "deferredUntil": null
+    },
+    "packard-fellowship": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "No 2027 call posted; 2026 class announced Oct 15, 2026.",
+      "checkedUrls": [
+        "https://www.packard.org/approach/fellowships-for-science-engineering/"
+      ],
+      "deferredUntil": null
+    },
+    "schlumberger-faculty-future": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Nov 7, 2026 closing date and Nov 14 reference-letter date confirmed.",
+      "checkedUrls": [
+        "https://www.fftf.slb.com/"
+      ],
+      "deferredUntil": null
+    },
+    "cra-undergrad-award": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Oct 14, 2026 9pm ET deadline confirmed.",
+      "checkedUrls": [
+        "https://cra.org/crae/awards/cra-outstanding-undergraduate-researchers/"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigsac-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "June 30, 2026 AoE deadline confirmed; no 2027 call yet.",
+      "checkedUrls": [
+        "https://www.sigsac.org/award/diss-awards.html"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigsoft-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Oct 19, 2026 deadline confirmed.",
+      "checkedUrls": [
+        "https://www2.sigsoft.org/awards/dissertation/"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigmod-jim-gray-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "March 20, 2026 deadline confirmed; no new call yet.",
+      "checkedUrls": [
+        "https://sigmod.org/sigmod-awards/doctoral-dissertation-award/"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigmetrics-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Aug 15, 2026 deadline confirmed.",
+      "checkedUrls": [
+        "https://www.sigmetrics.org/awards.shtml"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigmetrics-rising-star": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "2027 call posted: nominations due Feb 15, 2027 (AoE).",
+      "checkedUrls": [
+        "https://www.sigmetrics.org/awards.shtml"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigops-mark-weiser": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Sept 1, 2026 deadline confirmed.",
+      "checkedUrls": [
+        "https://sigops.org/awards/mw/"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigkdd-doctoral-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "May 19, 2026 AoE deadline confirmed.",
+      "checkedUrls": [
+        "https://kdd2026.kdd.org/call-for-nominations-2026-sigkdd-dissertation-award/"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigmobile-doctoral-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "April 17, 2026 AoE deadline confirmed.",
+      "checkedUrls": [
+        "https://www.sigmobile.org/grav/awards/phd-thesis-award"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigarch-ieee-tcca-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "March 1, 2026 deadline confirmed; no 2027 call yet.",
+      "checkedUrls": [
+        "https://www.sigarch.org/benefit/awards/acm-sigarch-ieee-cs-tcca-outstanding-dissertation-award/"
+      ],
+      "deferredUntil": null
+    },
+    "knuth-prize": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "2027 nominations not yet open; July 1, 2026 deadline confirmed for last cycle.",
+      "checkedUrls": [
+        "https://www.sigact.org/prizes/knuth.html"
+      ],
+      "deferredUntil": null
+    },
+    "godel-prize": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "2027 call posted: nominations due Feb 15, 2027.",
+      "checkedUrls": [
+        "https://sigact.sigact.hosting.acm.org/prizes/g%C3%B6del.html"
+      ],
+      "deferredUntil": null
+    },
+    "doe-early-career": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Pre-application Mar 24, 2026 and application Jun 2, 2026 confirmed; no new call yet.",
+      "checkedUrls": [
+        "https://science.osti.gov/early-career"
+      ],
+      "deferredUntil": null
+    },
+    "onr-cnr-fellows": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "July 3, 2026 nomination deadline confirmed.",
+      "checkedUrls": [
+        "https://www.onr.navy.mil/education-outreach/sponsored-research/cnr-fellows-program"
+      ],
+      "deferredUntil": null
+    },
+    "samsung-gro": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "2026 proposal window June 22-Aug 23 confirmed.",
+      "checkedUrls": [
+        "https://semiconductor.samsung.com/sait/event/global-research-outreach/"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-cybercorps-sfs": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 26-503 dates (July 21, 2026; April 3) confirmed.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/cyberai-sfs-cyberaicorps-scholarship-service/nsf26-503/solicitation"
+      ],
+      "deferredUntil": null
+    },
+    "ieee-cs-distinguished-contributor": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "2026 window May 16-July 24 confirmed.",
+      "checkedUrls": [
+        "https://www.computer.org/membership/distinguished-contributors"
+      ],
+      "deferredUntil": null
+    },
+    "afosr-yip": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Grants.gov listing (Amendment 0002, Nov 24, 2026) shows closing December 11, 2026.",
+      "checkedUrls": [
+        "https://simpler.grants.gov/opportunity/c342c01d-4f34-440f-8bb2-4bdd4d763df0"
+      ],
+      "deferredUntil": null
+    },
+    "hertz-fellowship": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 bot check for curl.",
+      "checkedUrls": [
+        "https://www.hertzfoundation.org/hertz-fellowship/apply/"
+      ],
+      "deferredUntil": "2027-02-03T20:00:00.000Z"
+    },
+    "gem-fellowship": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 bot check for curl.",
+      "checkedUrls": [
+        "https://www.gemfellowship.org/"
+      ],
+      "deferredUntil": "2027-02-03T20:00:00.000Z"
+    },
+    "aaai-senior-member": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 bot check for curl.",
+      "checkedUrls": [
+        "https://aaai.org/about-aaai/aaai-awards/aaai-senior-member-status/"
+      ],
+      "deferredUntil": "2027-02-03T20:00:00.000Z"
+    },
+    "aaai-fellow": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 bot check for curl.",
+      "checkedUrls": [
+        "https://aaai.org/about-aaai/aaai-awards/the-aaai-fellows-program/aaai-fellows-nomination-letter/"
+      ],
+      "deferredUntil": "2027-02-03T20:00:00.000Z"
+    },
+    "aaai-acm-sigai-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 bot check for curl.",
+      "checkedUrls": [
+        "https://aaai.org/about-aaai/aaai-awards/aaai-acm-sigai-doctoral-dissertation-award/aaai-acm-sigai-doctoral-dissertation-award-call/"
+      ],
+      "deferredUntil": "2027-02-03T20:00:00.000Z"
+    },
+    "acm-w-rising-star": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "blocked",
+      "summary": "Bot-check interstitial (\"One moment, please\"); Chromium unavailable in this run.",
+      "checkedUrls": [
+        "https://women.acm.org/awards/rising-star-award/"
+      ],
+      "deferredUntil": "2027-02-03T20:00:00.000Z"
+    },
+    "acm-sigsac-early-career": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "blocked",
+      "summary": "Bot-check interstitial (\"One moment, please\"); Chromium unavailable in this run.",
+      "checkedUrls": [
+        "https://sigsac.hosting.acm.org/award/early-career-award.html"
+      ],
+      "deferredUntil": "2027-02-03T20:00:00.000Z"
+    },
+    "aaas-stpf": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "not_found",
+      "summary": "Official URL returned HTTP 404.",
+      "checkedUrls": [
+        "https://www.aaas.org/programs/science-technology-policy-fellowships"
+      ],
+      "deferredUntil": "2027-01-04T20:00:00.000Z"
+    },
+    "guggenheim-fellowship-cs": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page loaded but no 2027 deadline text found.",
+      "checkedUrls": [
+        "https://www.gf.org"
+      ],
+      "deferredUntil": "2027-01-04T20:00:00.000Z"
+    },
+    "acm-sigchi-doctoral-dissertation": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page loaded but no deadline date found to confirm.",
+      "checkedUrls": [
+        "https://sigchi.org/people/sigchi-awards/dissertation-award/"
+      ],
+      "deferredUntil": "2027-01-04T20:00:00.000Z"
+    },
+    "nsf-grfp": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page loaded but FY2027 deadline dates not in page text.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program"
+      ],
+      "deferredUntil": "2027-01-04T20:00:00.000Z"
+    },
+    "dod-smart-scholarship": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page text had no confirmable deadline.",
+      "checkedUrls": [
+        "https://www.smartscholarship.org/smart"
+      ],
+      "deferredUntil": "2027-01-04T20:00:00.000Z"
+    },
+    "nasa-nstgro": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "not_found",
+      "summary": "No NSTGRO27 call text on page.",
+      "checkedUrls": [
+        "https://www.nasa.gov/nasa-space-technology-graduate-research-opportunities-nstgro/"
+      ],
+      "deferredUntil": "2027-01-04T20:00:00.000Z"
+    },
+    "nasa-esi-ecf": {
+      "lastCheckedAt": "2026-12-05T20:00:00.000Z",
+      "outcome": "not_found",
+      "summary": "No ECF26/27 call text on page.",
+      "checkedUrls": [
+        "https://www.nasa.gov/early-career-faculty-ecf/"
+      ],
+      "deferredUntil": "2027-01-04T20:00:00.000Z"
     }
   }
 }
