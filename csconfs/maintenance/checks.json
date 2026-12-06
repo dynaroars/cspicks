@@ -90,14 +90,14 @@
       "proposals": []
     },
     "ICCV": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
       "outcome": "not_found",
-      "summary": "ICCV 2027 dates page confirms Oct 3-7 2027 Hong Kong; no paper deadlines yet. Home page venue text says Oct 2-8 (inconsistent). No change.",
+      "summary": "ICCV 2027 dates page confirms Oct 3-7, 2027 (Hong Kong); paper deadlines not posted and organizing committee page 404. ICCV 2031 edition site not validated.",
       "checkedUrls": [
-        "https://iccv.thecvf.com/Conferences/2027",
-        "https://iccv.thecvf.com/Conferences/2027/Dates"
+        "https://iccv.thecvf.com/Conferences/2027/Dates",
+        "https://iccv.thecvf.com/Conferences/2027"
       ],
-      "deferredUntil": "2026-12-05T21:00:00.000Z",
+      "deferredUntil": "2026-12-27T20:05:41.000Z",
       "proposals": []
     },
     "ICME": {
@@ -419,13 +419,14 @@
       "proposals": []
     },
     "SOSP": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
       "outcome": "not_found",
-      "summary": "Official series page has no SOSP 2027/2028 info. No change.",
+      "summary": "sosp.org confirms SOSP 2027 Nov 30-Dec 3, Vancouver; sigops.org edition page blocked by bot check, so no CFP deadlines verified. 2028 not announced.",
       "checkedUrls": [
+        "https://sosp.org/",
         "https://sigops.org/s/conferences/sosp/2027/"
       ],
-      "deferredUntil": "2026-12-05T21:00:00.000Z",
+      "deferredUntil": "2026-12-27T20:05:41.000Z",
       "proposals": []
     },
     "ICDE": {
@@ -460,14 +461,23 @@
       "proposals": []
     },
     "USENIX Security": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
-      "outcome": "not_found",
-      "summary": "usenixsecurity28 page has no dates or deadlines yet. No change.",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
+      "outcome": "incomplete",
+      "summary": "USENIX Security '27 CFP states all cycle 1/2 deadlines are AoE; added missing deadlineTime to cycle 1. '28 page is a stub with no dates or place, so 2028 stays estimated.",
       "checkedUrls": [
+        "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
         "https://www.usenix.org/conference/usenixsecurity28"
       ],
-      "deferredUntil": "2026-12-05T21:00:00.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-13T20:05:41.000Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
+          ]
+        }
+      ]
     },
     "ASE": {
       "lastCheckedAt": "2026-11-22T20:05:09.000Z",
@@ -613,15 +623,25 @@
       "proposals": []
     },
     "KDD": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
-      "outcome": "not_found",
-      "summary": "kdd2027 site confirms Aug 1-5 2027 San Jose; CFP deadlines not on the home page (CFP subpage 404). No change.",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
+      "outcome": "incomplete",
+      "summary": "KDD 2027 research/ADS CFP confirm cycle 1 dates (AoE); org page lists research PCs Caverlee, Zhang, He, Riondato (Gleich removed). Cycle 2 dates still 'to be confirmed' on FAQ.",
       "checkedUrls": [
-        "https://kdd2027.kdd.org/",
-        "https://kdd2027.kdd.org/call-for-research-papers/"
+        "https://kdd2027.kdd.org/research-track-call-for-papers/",
+        "https://kdd2027.kdd.org/acm-kdd-2027-organizing-committee/",
+        "https://kdd2027.kdd.org/frequently-asked-questions/"
       ],
-      "deferredUntil": "2026-12-05T21:00:00.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-13T20:05:41.000Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://kdd2027.kdd.org/research-track-call-for-papers/",
+            "https://kdd2027.kdd.org/acm-kdd-2027-organizing-committee/"
+          ]
+        }
+      ]
     },
     "IROS": {
       "lastCheckedAt": "2026-11-17T20:05:07.864Z",
@@ -1146,23 +1166,15 @@
       "proposals": []
     },
     "IJCAR": {
-      "lastCheckedAt": "2026-11-28T20:05:57.505Z",
-      "outcome": "incomplete",
-      "summary": "ijcar.org lists next IJCAR 2028 in Montpellier, France, July 2028 (dates TBA), conference chairs David Delahaye and Simon Robillard; program chairs, site and deadlines TBA. Added unverified 2028 record.",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
+      "outcome": "not_found",
+      "summary": "ijcar.org lists IJCAR 2028 in Montpellier, July 2028, dates/PC chairs TBA; conference chairs Delahaye and Robillard match. No CFP yet.",
       "checkedUrls": [
         "https://ijcar.org/",
         "https://ijcar.org/conferences"
       ],
-      "deferredUntil": "2026-12-05T20:05:57.505Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2028,
-          "sources": [
-            "https://ijcar.org/conferences"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-27T20:05:41.000Z",
+      "proposals": []
     },
     "IMC": {
       "lastCheckedAt": "2026-12-03T20:10:00.000Z",
@@ -1493,92 +1505,89 @@
       "proposals": []
     },
     "AISTATS": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
       "outcome": "complete",
-      "summary": "AISTATS 2027 official site matches stored dates, location, deadlines, chairs.",
+      "summary": "AISTATS 2027 dates page confirms abstract Sep 29 and paper Oct 6, 2026 (AoE), reviews Nov 16, notification Jan 20, 2027; added deadlineTime AoE.",
       "checkedUrls": [
         "https://virtual.aistats.org/Conferences/2027"
       ],
       "deferredUntil": null,
-      "proposals": []
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://virtual.aistats.org/Conferences/2027"
+          ]
+        }
+      ]
     },
     "ALENEX": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
       "outcome": "incomplete",
-      "summary": "siam.org blocked automated access (403/Cloudflare); could not verify.",
+      "summary": "siam.org blocked by Cloudflare; existing record could not be re-verified.",
       "checkedUrls": [
         "https://www.siam.org/conferences-events/siam-conferences/alenex27/"
       ],
-      "deferredUntil": "2026-11-10T20:05:47.751Z",
+      "deferredUntil": "2026-12-13T20:05:41.000Z",
       "proposals": []
     },
     "CADE": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
       "outcome": "complete",
-      "summary": "CADE-31 official page confirms dates, deadlines and notification; added author response date 2027-04-30.",
+      "summary": "fscd-cade site confirms CADE 2027 abstract Feb 15, paper Feb 22, rebuttal Apr 30, notification May 17, 2027; no change.",
       "checkedUrls": [
         "https://fscd-cade.science.ru.nl/"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add-rebuttalDate",
-          "year": 2027,
-          "sources": [
-            "https://fscd-cade.science.ru.nl/"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "CGO": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
       "outcome": "complete",
-      "summary": "CGO 2027 dates page: round 2 rebuttal Oct 27-29 and notification Nov 9, 2026 (stored values were wrong); submission Sep 10 and venue confirmed.",
+      "summary": "CGO 2027 researchr dates page confirms R2 submission Sep 10, response Oct 29, notification Nov 9, 2026; no change.",
       "checkedUrls": [
-        "https://2027.cgo.org/dates",
-        "https://conf.researchr.org/track/cgo-2027/cgo-2027-papers",
-        "https://conf.researchr.org/home/cgo-2027"
+        "https://conf.researchr.org/dates/cgo-2027"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "fix-dates",
-          "year": 2027,
-          "sources": [
-            "https://2027.cgo.org/dates"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "CIDR": {
-      "lastCheckedAt": "2026-11-03T20:05:47.751Z",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
       "outcome": "complete",
-      "summary": "CIDR 2027 site confirms Amsterdam Jan 24-27 2027, submission Aug 4 2026, notification Oct 6 2026; matches record.",
+      "summary": "CIDR 2027 CFP confirms Aug 4, 2026 deadline (11:59pm Pacific) and Oct 6 notification; added deadlineTime 23:59-07:00.",
       "checkedUrls": [
-        "https://www.cidrdb.org/cidr2027/",
         "https://www.cidrdb.org/cidr2027/cfp.html"
       ],
       "deferredUntil": null,
-      "proposals": []
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://www.cidrdb.org/cidr2027/cfp.html"
+          ]
+        }
+      ]
     },
     "CPP": {
-      "lastCheckedAt": "2026-11-05T20:00:00.000Z",
-      "outcome": "not_found",
-      "summary": "CPP series page lists editions only through 2027 (Jan 11-12, Mexico City); no 2028 info. 2027 record unchanged.",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
+      "outcome": "incomplete",
+      "summary": "popl27 CPP page loads but dates not extractable without rendering; existing record unchanged.",
       "checkedUrls": [
-        "https://conf.researchr.org/series/CPP"
+        "https://popl27.sigplan.org/home/CPP-2027"
       ],
-      "deferredUntil": "2026-11-26T20:00:00.000Z",
+      "deferredUntil": "2026-12-13T20:05:41.000Z",
       "proposals": []
     },
     "CSF": {
-      "lastCheckedAt": "2026-11-05T20:00:00.000Z",
-      "outcome": "complete",
-      "summary": "CSF 2027 (Tokyo, Sep 13-17 2027) and three cycle deadlines confirmed; record matches. Chair roles not stated on page; unchanged.",
+      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
+      "outcome": "incomplete",
+      "summary": "csf2027 CFP confirms three rolling cycles and Tokyo, Sep 13-17, 2027; per-cycle dates and cutoff times not extracted, record unchanged.",
       "checkedUrls": [
-        "https://csf2027.ieee-security.org/"
+        "https://csf2027.ieee-security.org/cfp.html"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2026-12-13T20:05:41.000Z",
       "proposals": []
     },
     "DAC": {
