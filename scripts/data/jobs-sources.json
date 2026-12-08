@@ -11676,12 +11676,11 @@
     "region": "asia",
     "jobsUrl": "https://www.iitk.ac.in/dofa/special-recruitment-drive-2026-001",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official Dean of Faculty Affairs recruitment page. Special Recruitment Drive 2026-001 invites Assistant Professor applications in Computer Science and Engineering and multiple other units through 2026-10-31. Eligibility is restricted to Indian nationals from SC/ST/OBC/PwD/EWS reserved categories; retain that limitation in any lead record. Official details and online application link are on the recruitment page.",
+    "summary": "Render of the DOFA special recruitment drive page returned HTTP 500; no postings read.",
     "checkedUrls": [
-      "https://www.iitk.ac.in/dofa/special-recruitment-drive-2026-001",
-      "https://dofaonline.iitk.ac.in/"
+      "https://www.iitk.ac.in/dofa/special-recruitment-drive-2026-001"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -11713,14 +11712,11 @@
     "region": "europe",
     "jobsUrl": "https://www.ini.rub.de/the_institute/jobs/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "The Institute for Neuroinformatics (a joint CS/Medicine unit) lists an EU-funded PhD on intracortical visual prostheses and a full-time Postdoctoral Position in Computational Neuroscience starting 2026-11-01, funded through 2029-06-30. A separate security-group open-positions result could not be confirmed because its official URL returned 404. Other CS units not reviewed; revisit.",
+    "summary": "INI jobs page lists only a student assistant role (no faculty); Faculty of Computer Science and other units not reviewed.",
     "checkedUrls": [
-      "https://www.ini.rub.de/the_institute/jobs/",
-      "https://www.ini.rub.de/the_institute/jobs/i-see_-_eu-funded_phd_positioncombining_theory_and_neurophysiology_for_developing_intracortical_visual_prostheses/",
-      "https://www.ini.rub.de/the_institute/jobs/postdoctoral_position_in_computational_neuroscience_sfb_1280/",
-      "https://informatik.rub.de/impsec/openpositions/"
+      "https://www.ini.rub.de/the_institute/jobs/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11753,13 +11749,11 @@
     "region": "europe",
     "jobsUrl": "https://uit.no/om/jobbeveduit",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Official UiT jobs page has a current Researcher in artificial intelligence for future healthcare solutions posting (Jobbnorge 307965), deadline 2026-10-21. Jobbnorge detail page requires JavaScript; other CS units were not reviewed. Recheck the jobs page on a later sweep.",
+    "summary": "Rendered page is the general working-at-UiT page; the vacancy list (Ledige stillinger) was not read. Recheck.",
     "checkedUrls": [
-      "https://uit.no/om/jobbeveduit",
-      "https://uit.no/enhet/ifi",
-      "https://www.jobbnorge.no/ledige-stillinger/stilling/307965/researcher-in-artificial-intelligence-for-future-healthcare-solutions"
+      "https://uit.no/om/jobbeveduit"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11811,14 +11805,11 @@
     "region": "europe",
     "jobsUrl": "https://ae.ifi.uni-heidelberg.de/openpos.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "CS group pages list current openings: a PhD in Scalable Data Reduction (Algorithm Engineering), a PhD in Biomedical Image Analysis (BioQuant), and broad PhD/Postdoc openings at the Computer Vision and Learning Lab. The latter is a general group call without a named project or stated deadline. Additional departments and the central jobs portal were not checked; revisit.",
+    "summary": "Algorithm Engineering group page lists one PhD position only; faculty-wide vacancies and other units not reviewed.",
     "checkedUrls": [
-      "https://ae.ifi.uni-heidelberg.de/openpos.html",
-      "https://www-proxy.bioquant.uni-heidelberg.de/index.php/groups/rohr/join-us",
-      "https://hci.iwr.uni-heidelberg.de/vislearn/job-offers/",
-      "https://www.uni-heidelberg.de/en/job-market"
+      "https://ae.ifi.uni-heidelberg.de/openpos.html"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11851,13 +11842,11 @@
     "region": "northamerica",
     "jobsUrl": "https://rh.uqam.ca/emplois/personnel-enseignant/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Official HR listings show two current Computer Science professor searches: Software Engineering (application deadline 2026-10-15) and Electronic Systems (2027-01-17). Both official PDFs reviewed; functional French is required before appointment. Check the official page again on the next sweep because listings can change.",
+    "summary": "HR page renders category links only; professor listings not reached. Recheck.",
     "checkedUrls": [
-      "https://rh.uqam.ca/emplois/personnel-enseignant/",
-      "https://www.rhu.uqam.ca/AffichageProfs/21008176.pdf",
-      "https://www.rhu.uqam.ca/AffichageProfs/21008249.pdf"
+      "https://rh.uqam.ca/emplois/personnel-enseignant/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11871,14 +11860,11 @@
     "region": "europe",
     "jobsUrl": "https://www.uib.no/en/positions",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Official UiB vacancies list shows active PhD positions in Logic and Artificial Intelligence (deadline 2026-10-15) and Games and Interactive Digital Narratives (2026-10-15), plus a Postdoctoral Research Fellow in Information Science and Media Studies (2026-10-29). Jobbnorge detail pages require JavaScript; broader departments were not fully reviewed. Recheck the live vacancy list later.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "blocked",
+    "summary": "Official positions page returned HTTP 403 (\"not available outside UiB network\"); not bypassed. Recheck later.",
     "checkedUrls": [
-      "https://www.uib.no/en/positions",
-      "https://www.jobbnorge.no/ledige-stillinger/stilling/307728/phd-position-logic-and-artificial-intelligence-lai",
-      "https://www.jobbnorge.no/ledige-stillinger/stilling/307441/phd-research-fellowship-in-games-and-interactive-digital-narratives-center-for-digital-narrative",
-      "https://www.jobbnorge.no/ledige-stillinger/stilling/309725/postdoctoral-research-fellow-position-at-the-department-of-information-science-and-media-studies"
+      "https://www.uib.no/en/positions"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11892,14 +11878,12 @@
     "region": "europe",
     "jobsUrl": "https://www.uni-hamburg.de/en/stellenangebote.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Checked the official university jobs portal and Informatics/Language Technology pages. A Research Associate (Postdoc) in NLP was listed by the Language Technology group, but its official posting closed 2026-08-07. Other CS units were not reviewed; revisit on the next sweep.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "complete",
+    "summary": "Official portal checked 2026-12-08: one informatics post, W3 professorship (deadline 2026-12-10), added. Other listed posts are non-CS.",
     "checkedUrls": [
       "https://www.uni-hamburg.de/en/stellenangebote.html",
-      "https://www.inf.uni-hamburg.de/en.html",
-      "https://www.ltik.uni-hamburg.de/en.html",
-      "https://stellen.uni-hamburg.de/jobposting/e2a10779a83fc67de3337bb4eda6535751515bac"
+      "https://www.uni-hamburg.de/en/stellenangebote/ausschreibung.html?jobID=5fff060483f543364aa930e481f5ae219f1de410"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11913,12 +11897,11 @@
     "region": "europe",
     "jobsUrl": "https://jobs.helsinki.fi/go/Teaching-and-research-positions/8703802/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official teaching and research vacancies and verified a live Department of Computer Science Postdoctoral Researcher in Quantum Computing Middleware and Applications (ID 5224), two-year fixed term, applications due October 21, 2026.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "complete",
+    "summary": "Teaching and research positions list (16 results) checked 2026-12-08: no computer science faculty post; a University Lecturer in Bioinformatics was listed but its unit was not opened.",
     "checkedUrls": [
-      "https://jobs.helsinki.fi/go/Teaching-and-research-positions/8703802/",
-      "https://jobs.helsinki.fi/job/Helsinki-POSTDOCTORAL-RESEARCHER-in-Quantum-Computing-Middleware-and-Applications/1372679057/"
+      "https://jobs.helsinki.fi/go/Teaching-and-research-positions/8703802/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11952,9 +11935,9 @@
     "region": "europe",
     "jobsUrl": "https://vm.cs.tu-dortmund.de/en/newsdetail/we-are-searching-for-a-new-team-member-65418/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed one official Department of Computer Science PhD vacancy announcement in the Virtual Machining group. Its deadline was July 24, 2026, so it is closed; other computing groups and the central HR portal remain unchecked.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "not_found",
+    "summary": "Recorded hiring URL returns HTTP 404 on 2026-12-08; find the current vacancies page.",
     "checkedUrls": [
       "https://vm.cs.tu-dortmund.de/en/newsdetail/we-are-searching-for-a-new-team-member-65418/"
     ],
@@ -11970,14 +11953,11 @@
     "region": "asia",
     "jobsUrl": "https://jobs.xmu.edu.cn/info/1018/23169.htm",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official Xiamen 2026 faculty plan and School of Informatics recruitment pages. The university says its full-time faculty recruitment is open year-round; the CS department page lists open-rank appointments in security/networks/systems, cloud/data and graphics/visualization, plus computer vision. Verify unit-level vacancies and eligibility with the named department contact.",
+    "summary": "Page is the general 2026 faculty recruitment plan with no CS-specific posting; school/department pages not reviewed.",
     "checkedUrls": [
-      "https://jobs.xmu.edu.cn/info/1018/23169.htm",
-      "https://jobs.xmu.edu.cn/zrjs/zpqs.htm",
-      "https://cs.xmu.edu.cn/info/1046/1077.htm",
-      "https://informatics.xmu.edu.cn/en/join-us.jsp?urltype=tree.TreeTempUrl&wbtreeid=1005"
+      "https://jobs.xmu.edu.cn/info/1018/23169.htm"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -11991,13 +11971,12 @@
     "region": "europe",
     "jobsUrl": "https://durham.taleo.net/careersection/du_ext/default.ftl",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed official external vacancies portal. Found an active full-time permanent Technical Analyst (EUC) in Computing and Information Services, closing 2026-10-21; computing-operations role with clear technical fit, though not an academic appointment. Other computing-filtered openings inspected were expired or student-restricted.",
+    "summary": "Taleo list page 1 read (25 of 28): Computer Science Career Development Fellowships added (closes 2026-12-15); a Computer Science postdoc entry was seen in the list but its detail page was not identified. Recheck.",
     "checkedUrls": [
       "https://durham.taleo.net/careersection/du_ext/default.ftl",
-      "https://durham.taleo.net/careersection/du_ext/jobdetail.ftl?job=26001306&lang=en&src=JB-10140",
-      "https://durham.taleo.net/careersection/du_cas_cs/jobdetail.ftl?job=26001309"
+      "https://durham.taleo.net/careersection/du_ext/jobdetail.ftl?job=26001539"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12141,13 +12120,11 @@
     "region": "europe",
     "jobsUrl": "https://www.csd.uoc.gr/index.jsp?content=announcements&lang=en&tag=Job+Offerings",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official CS Department job-offerings index and identified September 11, 2026 and July 22, 2026 calls for delegated lecturers/new PhDs for the 2026-27 academic teaching experience program. The linked full notices could not be opened through the browser, so deadlines, eligibility and current status remain unverified.",
+    "summary": "CSD announcements (tag Job Offerings) show a 2026-11-26 call for contract teaching staff for the spring semester 2026-27 (Greek); detail not opened, not added.",
     "checkedUrls": [
-      "https://www.csd.uoc.gr/index.jsp?content=announcements&lang=en&tag=Job+Offerings",
-      "https://www.csd.uoc.gr/CSD/index.jsp?ann=749&content=announcements&lang=en&tag=Job+Offerings",
-      "https://www.csd.uoc.gr/CSD/index.jsp?ann=742&content=announcements&lang=en&tag=Job+Offerings"
+      "https://www.csd.uoc.gr/index.jsp?content=announcements&lang=en&tag=Job+Offerings"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12218,17 +12195,11 @@
     "region": "europe",
     "jobsUrl": "https://www.eurecom.fr/fr/eurecom/eurecom-recrute/offres-d-emploi",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official jobs listing and several linked CS/security/data-science PhD and postdoctoral notices from March through July 2026. No close dates were shown, but some start dates are already past and the current status cannot be confirmed; do not include these as active leads until the employer confirms.",
+    "summary": "Offers list shows PhD, postdoc, and technician posts; no professor post noticed, but entries were only skimmed.",
     "checkedUrls": [
-      "https://www.eurecom.fr/fr/eurecom/eurecom-recrute/offres-d-emploi",
-      "https://www.eurecom.fr/fr/job/detection-explicable-et-generalisable-de-deepfakes-audio-pour-des-applications-forensiques",
-      "https://www.eurecom.fr/fr/job/vision-evenementielle-pour-la-navigation-de-systemes-autonomes",
-      "https://www.eurecom.fr/fr/job/ia-de-nouvelle-generation-pour-limagerie-neurovasculaire-projet-erc-consolidator-caravel",
-      "https://www.eurecom.fr/fr/job/calcul-distribue-compromis-communication-calcul-apprentissage-sur-reseaux",
-      "https://www.eurecom.fr/fr/job/calcul-et-apprentissage-non-lineaires-sur-les-reseaux-de-communication",
-      "https://www.eurecom.fr/fr/job/information-quantique-statistiques-quantiques-communication-quantique-apprentissage-quantique"
+      "https://www.eurecom.fr/fr/eurecom/eurecom-recrute/offres-d-emploi"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12241,12 +12212,11 @@
     "country": "IN",
     "region": "asia",
     "jobsUrl": "https://iiitd.ac.in/careers/pc",
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official project-careers index, which listed current CS-relevant project roles: Research Assistant at SBILab (deadline 2026-10-25 or until filled), Project Associate in Generative AI / Quantum Computing / Hybrid LiFi-WiFi, and Project Research Scientist I/II in Computational Oncology (listed deadline 2026-10-16). The index page returned an error when opened directly; postings need direct-detail verification before inclusion in a batch.",
+    "summary": "Recorded careers URL returned HTTP 502 from the render step; retry.",
     "checkedUrls": [
-      "https://iiitd.ac.in/careers/pc",
-      "https://iiitd.ac.in/sites/default/files/docs/positions/2026/IIITD_ICMR_PRS1_year2_ad%20%282%29.pdf"
+      "https://iiitd.ac.in/careers/pc"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12260,9 +12230,9 @@
     "region": "europe",
     "jobsUrl": "https://vacancies.lboro.ac.uk/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official external staff recruitment portal and the University’s jobs listing for Computer Science. Search-indexed Embedded Systems and Intelligent Computing Lecturer posting closed 2026-09-30; no current matching role verified from the interactive portal in this pass.",
+    "summary": "Vacancy portal rendered only the search form; no results read.",
     "checkedUrls": [
       "https://vacancies.lboro.ac.uk/"
     ],
@@ -12335,11 +12305,10 @@
     "region": "europe",
     "jobsUrl": "https://jobs.aau.at/en/job/university-assistant-predoctoral-all-genders-welcome-2/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official job portal and verified ref. 505/26, a full-time, four-year University Assistant Predoctoral in Networked and Embedded Systems. Research includes machine learning, computer vision, communications and data processing; deadline October 14, 2026.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "not_found",
+    "summary": "Recorded job URL returns HTTP 404 on 2026-12-08; find the current jobs page.",
     "checkedUrls": [
-      "https://jobs.aau.at/en/",
       "https://jobs.aau.at/en/job/university-assistant-predoctoral-all-genders-welcome-2/"
     ],
     "relatedUnits": [],
@@ -12354,11 +12323,10 @@
     "region": "asia",
     "jobsUrl": "https://www.sce.hkbu.edu.hk/tc/job-vacancy/prscep0007-26-27/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed official HKBU computing and School of Continuing Education hiring pages. Verified part-time Lecturer applications for second semester 2026-27, ref. PRSCEP0012/26-27, covering Computer Animation. Applications are reviewed until filled; role is in the self-funded College of International Education and requires relevant teaching/work experience.",
+    "summary": "Recorded page is a part-time lecturer ad for the School of Continuing Education, not a CS post; department and e-recruitment pages not reviewed.",
     "checkedUrls": [
-      "https://www.comp.hkbu.edu.hk/",
       "https://www.sce.hkbu.edu.hk/tc/job-vacancy/prscep0007-26-27/"
     ],
     "relatedUnits": [],
@@ -12373,13 +12341,11 @@
     "region": "asia",
     "jobsUrl": "https://www.iiitb.ac.in/faculty-openings",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed official IIIT-Bangalore faculty recruitment and CSE opportunities pages. The institute accepts rolling faculty applications across CS, communications/networking, data science, IT, VLSI and embedded systems, with listed priority areas including AI, software engineering, networks, cloud, databases and systems.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "complete",
+    "summary": "Standing faculty call (rolling, all year) read 2026-12-08 and added.",
     "checkedUrls": [
-      "https://www.iiitb.ac.in/faculty-openings",
-      "https://cse.iiitb.ac.in/opportunities/",
-      "https://www.iiitb.ac.in/staff-openings"
+      "https://www.iiitb.ac.in/faculty-openings"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12498,15 +12464,11 @@
     "region": "europe",
     "jobsUrl": "https://hpi.de/plattner/apply.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the EPIC group openings page and linked job PDFs. A postdoc PDF on in-memory/cloud enterprise data management has no deadline/date, and linked PhD PDFs could not be fetched; current status could not be confirmed. HPI Research Schools state they award new scholarships annually, but no active application window was confirmed. Recheck the institute openings index.",
+    "summary": "EPIC group page takes speculative student/PhD applications only; no faculty or institute-wide posts reviewed.",
     "checkedUrls": [
-      "https://hpi.de/plattner/apply.html",
-      "https://hpi.de/oldsite/fileadmin/user_upload/fachgebiete/plattner/jobs/210205_EPIC_PostDoc_InMemoryDataManagement.pdf",
-      "https://hpi.de/oldsite/fileadmin/user_upload/fachgebiete/plattner/jobs/200710_EPIC_PhDStudent_Hyrise.pdf",
-      "https://hpi.de/oldsite/fileadmin/user_upload/fachgebiete/plattner/jobs/210206_EPIC_PhDStudent.pdf",
-      "https://hpi.de/en/research/research-schools/"
+      "https://hpi.de/plattner/apply.html"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12657,14 +12619,11 @@
     "region": "australasia",
     "jobsUrl": "https://elhs.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/?mode=location",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official careers page, which links to the Oracle vacancy portal, and CS/Software Engineering pages. Portal rendered no readable vacancy results in this pass. The PhD opportunity page lists CS topics but the result inspected was explicitly unfunded and excluded. Recheck the portal later.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "complete",
+    "summary": "Oracle careers site showed 4 jobs on 2026-12-08, none computing or academic CS; recheck.",
     "checkedUrls": [
-      "https://www.waikato.ac.nz/about/careers/",
-      "https://elhs.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/?mode=location",
-      "https://www.waikato.ac.nz/about/faculties-schools/cms/computer-science/",
-      "https://www.waikato.ac.nz/int/research/find-a-phd-opportunity/enterprise-systems-data-analytics-and-integration/"
+      "https://elhs.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/?mode=location"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12914,14 +12873,11 @@
     "region": "asia",
     "jobsUrl": "https://www.daiict.ac.in/faculty-positions-computer-science-and-artificial-intelligence",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed DAU’s official faculty positions and hiring pages. Current open call invites Assistant and Associate Professor applications in Computer Science and AI across systems/networking, software/data management, HCI, AI/ML, NLP and information retrieval; apply by email, no closing date stated. Separate teaching-fellow and project calls found had already closed and are excluded.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "complete",
+    "summary": "Faculty call for Computer Science and AI read 2026-12-08 and added (no deadline stated).",
     "checkedUrls": [
-      "https://www.daiict.ac.in/faculty-positions-computer-science-and-artificial-intelligence",
-      "https://daiict.ac.in/faculty-positions",
-      "https://www.daiict.ac.in/teaching-fellow-positions-open-dau",
-      "https://www.daiict.ac.in/index.php/node/7155"
+      "https://www.daiict.ac.in/faculty-positions-computer-science-and-artificial-intelligence"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12934,12 +12890,11 @@
     "country": "IN",
     "region": "asia",
     "jobsUrl": "https://www.iitg.ac.in/iitg_post_category?cate=YU5UNU9zb2d1RUN1VURmNTQ2NUI1Zz09",
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official R&D openings category. The CSE Research Associate role in ML4EDA had an application deadline of 2026-10-13 17:00 IST and is expired as of this review. A separate CSE/CCIPS project listing was visible, but its official details page could not be accessed; no current lead confirmed. Other hiring pages not reviewed.",
+    "summary": "Recruitment page renders a year table; the 2026 notices were not read. Recheck.",
     "checkedUrls": [
-      "https://www.iitg.ac.in/iitg_post_category?cate=YU5UNU9zb2d1RUN1VURmNTQ2NUI1Zz09",
-      "https://www.iitg.ac.in/pdf/a5f747a4c2b2b2e7cf1dc46f6b81119e.pdf"
+      "https://www.iitg.ac.in/iitg_post_category?cate=YU5UNU9zb2d1RUN1VURmNTQ2NUI1Zz09"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -12953,12 +12908,11 @@
     "region": "asia",
     "jobsUrl": "https://careers.iith.ac.in/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official HR recruitment portal and Computer Science and Engineering department page. The indexed official careers portal lists an active regular Assistant Professor - Computer Science opening, but the JavaScript portal did not expose the posting detail or deadline in this review; revisit the portal and capture its direct vacancy URL before counting it.",
+    "summary": "Careers site points to a faculty recruitment advertisement PDF and an apply portal; the PDF was not read.",
     "checkedUrls": [
-      "https://careers.iith.ac.in/",
-      "https://cse.iith.ac.in/"
+      "https://careers.iith.ac.in/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -13161,13 +13115,11 @@
     "region": "asia",
     "jobsUrl": "https://www.keio.ac.jp/ja/st/recruit/20260828_1/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official Faculty of Science and Technology recruitment index and a current special appointment in the Department of Computer Science. One fixed-term Specially Appointed Associate Professor, Lecturer, Assistant Professor or Researcher is sought for Physical AI, multimodal AI, intelligent robotics and computer vision; deadline 2026-10-30. The official department recruitment page is recorded for future rechecks.",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
+    "outcome": "not_found",
+    "summary": "Recorded recruitment URL returns HTTP 404 on 2026-12-08; find the current page.",
     "checkedUrls": [
-      "https://www.keio.ac.jp/ja/st/recruit/",
-      "https://www.keio.ac.jp/ja/st/recruit/20260828_1/",
-      "https://www.ics.keio.ac.jp/cf_faculty2027/"
+      "https://www.keio.ac.jp/ja/st/recruit/20260828_1/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -13583,13 +13535,11 @@
     "region": "europe",
     "jobsUrl": "https://www.informatik.uni-bonn.de/en",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-08T00:00:00Z",
     "outcome": "incomplete",
-    "summary": "Official CS group pages list continuing openings: Autonomous Intelligent Systems invites Postdoc and fully funded PhD applications in robotics/AI with no deadline; Visual Computing lists a PhD in image reconstruction/rendering. The AIS group page returned 502 and Visual Computing requires JavaScript. Other CS units were not checked; revisit.",
+    "summary": "Institute of Computer Science homepage only; no vacancies page located.",
     "checkedUrls": [
-      "https://www.informatik.uni-bonn.de/en",
-      "https://www.is.uni-bonn.de/jobs.html",
-      "https://cg.cs.uni-bonn.de/openings"
+      "https://www.informatik.uni-bonn.de/en"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
