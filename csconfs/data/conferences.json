@@ -39905,11 +39905,11 @@
     "seriesLink": "https://www.eurai.org/",
     "date": "October 2-7, 2027",
     "place": "Athens, Greece",
-    "abstractDeadline": null,
-    "deadline": "2027-04-14",
-    "rebuttalDate": null,
-    "notificationDate": "2027-07-15",
-    "note": null,
+    "abstractDeadline": "2027-04-26",
+    "deadline": "2027-04-30",
+    "rebuttalDate": "2027-06-26–2027-06-30",
+    "notificationDate": "2027-07-16",
+    "note": "Main Track: Phase 1 notification June 11, 2027; Phase 2 notification July 16, 2027.",
     "generalChair": "Ulises Cortés",
     "programChair": null,
     "acceptanceRate": null,
@@ -52699,16 +52699,17 @@
     "seriesLink": "https://recsys.acm.org/",
     "date": "August 23-27, 2027",
     "place": "Honolulu, HI, USA",
-    "abstractDeadline": null,
-    "deadline": null,
-    "rebuttalDate": null,
-    "notificationDate": null,
+    "abstractDeadline": "2027-04-01",
+    "deadline": "2027-04-08",
+    "rebuttalDate": "2027-05-13–2027-05-20",
+    "notificationDate": "2027-06-24",
     "programChair": null,
     "acceptanceRate": null,
     "submissions": null,
-    "estimated": true,
-    "verified": false,
-    "generalChair": "Christine Bauer, Joeran Beel, Bamshad Mobasher"
+    "estimated": false,
+    "verified": true,
+    "generalChair": "Christine Bauer, Joeran Beel, Bamshad Mobasher",
+    "deadlineTime": "AoE"
   },
   {
     "name": "RecSys",
@@ -58873,7 +58874,8 @@
     "venueKeys": [
       "ec"
     ],
-    "year": 2027
+    "year": 2027,
+    "deadlineTime": "AoE"
   },
   {
     "description": "International Conference on Embedded Software",
