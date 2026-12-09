@@ -143,7 +143,7 @@
     "featured": true,
     "addedAt": "2026-08-26",
     "citizenship": "us-citizen-or-pr",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "nsf-grfp",
@@ -234,7 +234,7 @@
       }
     ],
     "citizenship": "other",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "darpa-open-baa",
@@ -415,7 +415,7 @@
     "featured": false,
     "addedAt": "2026-09-14",
     "citizenship": "us-citizen-or-pr",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "onr-yip",
@@ -1111,7 +1111,7 @@
     "url": "https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "sloan-research-fellowship",
@@ -1345,7 +1345,7 @@
     "url": "https://research.ibm.com/labs/yorktown-heights/ibm-academic-awards-program",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "sony-research-award",
@@ -1409,7 +1409,7 @@
     "url": "https://research.adobe.com/india-ai-research-fellowship/",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "adobe-data-science-awards",
@@ -1681,7 +1681,7 @@
     "featured": false,
     "addedAt": "2026-08-26",
     "citizenship": "us-citizen",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "snap-research-fellowship",
@@ -2870,7 +2870,7 @@
       "Cybersecurity"
     ],
     "url": "https://www.darpa.mil/research/programs/si-forge",
-    "lastVerifiedAt": "2026-11-02",
+    "lastVerifiedAt": "2026-12-09",
     "addedAt": "2026-11-02"
   },
   {
@@ -4626,7 +4626,7 @@
     "url": "https://sigir.org/awards/sigir-ecr-awards/",
     "featured": false,
     "addedAt": "2026-08-31",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "acm-sigmobile-rockstar-award",
@@ -4657,7 +4657,7 @@
     "url": "https://www.sigmobile.org/grav/awards/rockstar-award",
     "featured": false,
     "addedAt": "2026-08-31",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "cci-tech-transfer-support-fund",
@@ -4763,7 +4763,7 @@
         "date": "2026-03-02"
       }
     ],
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "cci-experiential-learning",
@@ -4794,7 +4794,7 @@
     "url": "https://cyberinitiative.org/proposals/2026-calls/2026-experiential-learning-program.html",
     "featured": false,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "cci-nova-critical-infrastructure",
@@ -4837,7 +4837,7 @@
         "date": "2026-06-05"
       }
     ],
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "vipc-higher-education-proof-of-concept",
@@ -5099,7 +5099,7 @@
     "url": "https://www.nsf.gov/funding/opportunities/egfp-nsf-epscor-graduate-fellowship-program",
     "featured": true,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "nsf-epscor-research-fellows",
@@ -5237,7 +5237,7 @@
         "date": "2027-01-26"
       }
     ],
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "nsf-epscor-e-rise",
@@ -5911,7 +5911,7 @@
     "url": "https://simpler.grants.gov/opportunity/84c7f111-baf9-4729-8daf-eb09376a6d45",
     "featured": true,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "dod-hbcu-tcu-equipment-2027",
@@ -5946,7 +5946,7 @@
     "url": "https://simpler.grants.gov/opportunity/21fbbec4-85d7-43b9-b481-86bbf46b845b",
     "featured": true,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "google-faculty-research-awards",
@@ -6390,7 +6390,7 @@
     "url": "https://research.google/programs-and-events/google-academic-research-awards/",
     "featured": true,
     "addedAt": "2026-09-14",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "microsoft-accelerating-foundation-models",
@@ -6916,7 +6916,7 @@
     "url": "https://www.microsoft.com/en-us/research/academic-program/2026-microsoft-research-fellowship/",
     "featured": false,
     "addedAt": "2026-10-10",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-09"
   },
   {
     "id": "adobe-global-research-fellowship-historical",
@@ -7124,7 +7124,7 @@
     ],
     "url": "https://science.osti.gov/wdts/scgsr",
     "featured": false,
-    "lastVerifiedAt": "2026-11-02",
+    "lastVerifiedAt": "2026-12-09",
     "addedAt": "2026-11-02",
     "citizenship": "us-citizen-or-pr"
   },
