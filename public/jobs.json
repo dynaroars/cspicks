@@ -15041,7 +15041,7 @@
     "deadline": null,
     "rolling": true,
     "postedDate": "2026-10-01",
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://apply.careers.microsoft.com/careers/job/1970393557022480",
     "visaSponsorship": "not-stated",
     "summary": "12-week research internship on secure and trustworthy systems (confidential computing, formal verification, zero-knowledge proofs, agentic security). Requires current enrollment in a doctoral program in CS/STEM plus two reference letters.",
@@ -15065,7 +15065,7 @@
     "deadline": null,
     "rolling": false,
     "postedDate": "2026-09-25",
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://apply.careers.microsoft.com/careers/job/1970393557008574",
     "visaSponsorship": "not-stated",
     "summary": "12-week research internship on cloud data platforms, query processing/optimization, data lakes, and AI-agent interaction with data systems. Requires being accepted to or enrolled in a CS/STEM PhD program; two reference letters.",
@@ -15285,7 +15285,7 @@
     "country": "FR",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://www.metacareers.com/profile/job_details/1705253033983509",
     "visaSponsorship": "not-stated",
     "summary": "FAIR postdoc on fundamental generative-model research (data efficiency, continual learning) for large language models. Requires holding or pursuing a PhD in CS/math or similar and hands-on foundation-model training experience.",
@@ -15315,7 +15315,8 @@
     "summary": "Research scientist on video generation and post-training of large multimodal models within FAIR. Requires a PhD (or equivalent) in CS/EE and a publication record; Menlo Park, Seattle, or New York.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "meta-ai-ai-research-scientist-msl-fair-foundations-2026",
@@ -15333,7 +15334,7 @@
     "city": "Menlo Park",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://www.metacareers.com/profile/job_details/2709819839377555",
     "visaSponsorship": "not-stated",
     "summary": "Designs and builds evaluations and benchmarks for frontier AI models in Meta Superintelligence Labs. Requires a PhD in CS/ML or related and 3+ years of ML engineering or research.",
@@ -15358,7 +15359,7 @@
     "city": "Menlo Park",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://www.metacareers.com/profile/job_details/1062032900196411",
     "visaSponsorship": "not-stated",
     "summary": "12-24 week research internship on software/hardware co-design and optimization of datacenter-scale AI training and inference. Requires a PhD (in progress or completed) in CS or related STEM field; must return to degree program afterwards.",
@@ -15964,7 +15965,7 @@
     "city": "Cambridge",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://jobs.lever.co/tri/7766f9bc-b7fe-4a38-86b0-bd823f7ef6db",
     "visaSponsorship": "not-stated",
     "summary": "Year-long postdoc/fellowship on ML for human-robot interaction and collaboration with robot foundation models, aimed at publications (ICRA, CVPR, NeurIPS, HRI); suits those heading to faculty roles or faculty on sabbatical. PhD in ML/AI, robotics, human-centric AI, or CV by the end date.",
@@ -16014,7 +16015,7 @@
     "city": "Los Altos",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://jobs.lever.co/tri/6433edb6-76be-409f-9a73-9b9d9c207f9f",
     "visaSponsorship": "not-stated",
     "summary": "Paid 12-week Winter 2027 hybrid PhD research internship studying and improving causal reasoning in LLMs, targeting venues like NeurIPS/ICML/ICLR/ACL. Must be a PhD student in AI/ML, CS, data science, statistics or related field with causal-inference research experience.",
@@ -16039,7 +16040,7 @@
     "city": "Los Altos",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://jobs.lever.co/tri/68c7cb5b-c6ce-4cc0-b43b-b262253b0915",
     "visaSponsorship": "not-stated",
     "summary": "Senior researcher building end-to-end, pixels-to-action automated-driving models using diffusion policy and large behavior models, with a TRI/Woven by Toyota collaboration. PhD or equivalent experience in a robotics/embodied-AI field.",
@@ -16408,7 +16409,8 @@
     "summary": "Lead development of AI/ML algorithms for signals exploitation, tracking, and resource management, and lead project teams. Requires a PhD with 5+ years of experience or an MS with 8+ years; must be able to obtain a security clearance (U.S. citizenship needed); onsite in Woburn MA.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "str-senior-research-scientist-machine-leaning-2026",
@@ -16432,7 +16434,8 @@
     "summary": "Develop deep-learning algorithms for signals exploitation, time-series, and geospatial data, and participate on project teams. Requires a PhD, an MS with 3 years, or a BS with 5 years of experience in a scientific field; must be able to obtain a security clearance (U.S. citizenship needed); onsite in Woburn MA.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "str-principal-network-systems-researcher-2026",
@@ -16472,7 +16475,7 @@
     "city": "Woburn",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://job-boards.greenhouse.io/systemstechnologyresearch/jobs/4710964006",
     "visaSponsorship": "no",
     "summary": "General Summer 2027 internship intake across the Sensors, Intelligence, Cyber, Analytics & C2, and Systems teams, open to BS, MS, and Ph.D. students with an interest in research. Sites are Woburn MA, Arlington VA, Melbourne FL, San Diego CA, and Dayton OH; interns must be able to obtain a security clearance (U.S. citizenship).",
@@ -16576,7 +16579,8 @@
     "summary": "Leads R&D on provenance capture, workflow orchestration, and agentic workflow systems spanning OLCF supercomputers and experimental facilities. Requires a PhD in CS/CE or related field plus 3+ years of distributed-systems/workflow experience.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "ornl-senior-research-scientist-hpc-and-ai-2026",
@@ -16600,7 +16604,8 @@
     "summary": "Senior researcher advancing AI for science at scale (agentic AI, scientific reasoning, RL, foundation models, federated learning) on Frontier. Requires a PhD in CS/CE or related field and 6+ years of post-PhD research experience.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "ornl-postdoctoral-research-associate-hpc-confidential-c-2026",
@@ -16618,7 +16623,7 @@
     "city": "Oak Ridge",
     "deadline": null,
     "rolling": true,
-    "lastSeenAt": "2026-10-15",
+    "lastSeenAt": "2026-12-09",
     "url": "https://jobs.ornl.gov/job/Oak-Ridge-Postdoctoral-Research-Associate-HPC-Confidential-Computing-and-Secure-Multi-tenancy-TN-37830/1408333800/",
     "visaSponsorship": "not-stated",
     "summary": "Postdoc researching system software for secure enclaves and multi-tenancy on HPC systems (TEEs, memory encryption, SmartNIC isolation, attestation). Requires a PhD in CS/CE or related area within the past five years; up to 24-month appointment.",
@@ -16641,7 +16646,7 @@
     "city": "Oak Ridge",
     "deadline": null,
     "rolling": true,
-    "lastSeenAt": "2026-10-15",
+    "lastSeenAt": "2026-12-09",
     "url": "https://jobs.ornl.gov/job/Oak-Ridge-Postdoctoral-Research-Associate-Sparse-Algorithms-TN-37830/1436145100/",
     "visaSponsorship": "not-stated",
     "summary": "Two-year postdoc designing scalable sparse matrix, tensor, and graph algorithms (mixed-precision, GPU-optimized) for scientific and AI workloads on leadership supercomputers. Requires a PhD in CS, applied math, or computational science within five years and HPC algorithm experience.",
@@ -16720,7 +16725,8 @@
     "summary": "Summer 2027 graduate research internships in computational science, cyber defense, computer science, numerical methods, and math with LLNL staff. Must be enrolled in a graduate program (CS, math, data science, ML, cybersecurity, or related) by Fall 2027.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "llnl-data-science-institute-graduate-student-intern-sum-2026",
@@ -16738,7 +16744,7 @@
     "city": "Livermore",
     "deadline": "2027-01-15",
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://www.llnl.gov/join-our-team/careers/find-your-job/all/all/3743990015737586",
     "visaSponsorship": "not-stated",
     "summary": "Summer 2027 Data Science Summer Institute internship providing research support to LLNL data science/ML projects. Must be enrolled in a graduate program in CS, math, data science, ML, cybersecurity, or related STEM field by Fall 2027.",
@@ -16787,7 +16793,7 @@
     "city": "Los Alamos",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://lanl.jobs/search/jobdetails/postdoctoral-researchers-in-neural-symbolic-methods-for-scientific-computing/a22542fb-6e3d-44bd-9a1f-25a2fcd07915",
     "visaSponsorship": "not-stated",
     "summary": "Postdocs developing neural-symbolic methods (generative program synthesis plus verification) that construct and adapt numerical PDE solvers. Requires a PhD in applied/computational math, CS, computational physics, or related field within the last 5 years.",
@@ -16817,7 +16823,8 @@
     "summary": "Postdoc developing AI and computer vision methods for microscopy, overhead imagery, video, and multimodal data fusion for national security applications. Requires a PhD within the last 5 years; Q clearance required.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "lanl-computing-artificial-intelligence-cai-division-gra-2026",
@@ -16832,7 +16839,7 @@
     "city": "Los Alamos",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://lanl.jobs/search/jobdetails/computing--artificial-intelligence-cai-division-graduate-intern/29f14c06-4803-49ea-93b4-4097cfd00b11",
     "visaSponsorship": "not-stated",
     "summary": "Mentored graduate internship on a computing/AI research project in the CAI Division. Must be enrolled in an accredited graduate program in CS, math, or related discipline.",
@@ -16861,7 +16868,8 @@
     "summary": "Prestigious named postdoc in computational science for self-directed research in applied/computational math, HPC, graph algorithms, data science, and related areas. Requires a PhD in applied/computational math, CS, engineering, or statistics conferred Jan 2023-Aug 2027; US persons only. Based in Albuquerque, NM or Livermore, CA.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "sandia-s-scott-collis-fellowship-in-data-science-2027-2026",
@@ -16884,7 +16892,8 @@
     "summary": "Named two-year data science postdoctoral fellowship emphasizing foundational data science methods research tied to national security. Requires a PhD in a data-science-related area within the last three years and ability to obtain a DOE clearance (US citizenship). Based in Albuquerque, NM or Livermore, CA.",
     "source": "crawl",
     "verified": true,
-    "addedAt": "2026-10-15"
+    "addedAt": "2026-10-15",
+    "closedAt": "2026-12-09"
   },
   {
     "id": "sandia-postdoctoral-appointee-credible-scientific-machine-2026",
@@ -16927,7 +16936,7 @@
     "city": "Albuquerque",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://cg.sandia.gov/psc/applicant/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant&Page=HRS_APP_JBPST&Action=U&FOCUS=Applicant&SiteID=1&JobOpeningId=698939&PostingSeq=1",
     "visaSponsorship": "no",
     "summary": "Summer graduate research internships at CSRI spanning CS, applied/discrete math, AI, HPC, computer architectures, and systems software. Requires enrollment in a science/engineering/math graduate program and a 3.0 GPA; US citizens, permanent residents, asylees, or refugees only.",
@@ -17176,7 +17185,7 @@
     "city": "Lexington",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://careers.ll.mit.edu/job/Lexington-Summer-Research-Program-Intern-2027%2C-AI-&-Machine-Learning-Researcher-%28Group-05-52%29-MA-02420/1438250000/",
     "visaSponsorship": "no",
     "summary": "Summer 2027 research internship on state-of-the-art AI/ML algorithms (signal processing, NLP, computer vision, adversarial ML); open to BS/MS/Ph.D. students in CS, ECE, statistics or math. Secret clearance eligibility and U.S. citizenship required.",
@@ -17202,7 +17211,7 @@
     "city": "Lexington",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://careers.ll.mit.edu/job/Lexington-Summer-Research-Program-Intern-2027%2C-Secure-Resilient-Systems-and-Technology-%28Group-05-53%29-MA-02420/1437449200/",
     "visaSponsorship": "no",
     "summary": "Summer 2027 cybersecurity R&D internship applying software analysis, formal methods, applied cryptography and AI techniques to mission-critical systems. Open to current BS, MS, or PhD students in CS/CE/cybersecurity; U.S. citizenship required.",
@@ -19849,7 +19858,7 @@
     "city": "Los Altos",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://jobs.lever.co/tri/70d2acf0-f013-447d-bdaa-26ae1118bc98",
     "visaSponsorship": "not-stated",
     "summary": "One-year postdoctoral fellowship (extendable by a year) defining an original research direction in model post-training, using materials discovery as a testbed. Requires a PhD in machine learning, CS, statistics, or a related field obtained within the past three years.",
@@ -19873,7 +19882,7 @@
     "city": "Livermore",
     "deadline": null,
     "rolling": false,
-    "lastSeenAt": "2026-11-11",
+    "lastSeenAt": "2026-12-09",
     "url": "https://www.llnl.gov/join-our-team/careers/find-your-job/all/all/3743990016793416",
     "visaSponsorship": "no",
     "summary": "Postdoc developing physics-informed machine-learning, surrogate, and reduced-order models for computational mechanics and scientific simulation. Requires an anticipated DOE Q clearance (U.S. citizenship).",
@@ -23128,5 +23137,77 @@
     "verified": true,
     "lastSeenAt": "2026-12-08",
     "addedAt": "2026-12-08"
+  },
+  {
+    "id": "ornl-postdoctoral-research-associate-ai-for-quantum-comp-2026",
+    "school": "Oak Ridge National Laboratory",
+    "lab": "ornl",
+    "state": "TN",
+    "city": "Oak Ridge",
+    "level": null,
+    "deadline": null,
+    "rolling": true,
+    "lastSeenAt": "2026-12-09",
+    "visaSponsorship": "not-stated",
+    "source": "crawl",
+    "verified": true,
+    "addedAt": "2026-12-09",
+    "track": "postdoc",
+    "department": "Learning Systems Group, Computer Science and Mathematics Division (CSMD)",
+    "title": "Postdoctoral Research Associate - AI for Quantum Computing",
+    "areas": [
+      "ai",
+      "mlmining"
+    ],
+    "url": "https://jobs.ornl.gov/job/Oak-Ridge-Postdoctoral-Research-Associate-AI-for-Quantum-Computing-TN-37830/1446358300/",
+    "summary": "Postdoc on AI for quantum computing: neural decoders for quantum error correction, AI-driven error mitigation, and multi-agent AI workflows on quantum hardware and HPC. PhD received within the past five years; up to 24-month appointment."
+  },
+  {
+    "id": "ornl-postdoctoral-research-associate-ai-for-lab-operati-2026",
+    "school": "Oak Ridge National Laboratory",
+    "lab": "ornl",
+    "state": "TN",
+    "city": "Oak Ridge",
+    "level": null,
+    "deadline": null,
+    "rolling": true,
+    "lastSeenAt": "2026-12-09",
+    "visaSponsorship": "not-stated",
+    "source": "crawl",
+    "verified": true,
+    "addedAt": "2026-12-09",
+    "track": "postdoc",
+    "department": "Learning Systems Group, Computer Science and Mathematics Division (CSMD)",
+    "title": "Postdoctoral Research Associate - AI for Lab Operations",
+    "areas": [
+      "ai",
+      "nlp"
+    ],
+    "url": "https://jobs.ornl.gov/job/Oak-Ridge-Postdoctoral-Research-Associate-AI-for-Lab-Operations-TN-37830/1446358200/",
+    "summary": "Postdoc on generative AI, LLMs, and human-in-the-loop multi-agent systems for DOE operational safety and hazard identification. Requires a PhD in CS, AI/ML, ECE, applied math or related field within the past five years; up to 24-month appointment."
+  },
+  {
+    "id": "sandia-postdoctoral-appointee-machine-learning-artifici-2026",
+    "school": "Sandia National Laboratories",
+    "lab": "sandia",
+    "department": "Sandia National Laboratories (Machine Learning & Artificial Intelligence)",
+    "title": "Postdoctoral Appointee: Machine Learning & Artificial Intelligence",
+    "track": "postdoc",
+    "level": null,
+    "areas": [
+      "ai",
+      "mlmining"
+    ],
+    "state": "NM",
+    "city": "Albuquerque",
+    "deadline": null,
+    "rolling": true,
+    "lastSeenAt": "2026-12-09",
+    "url": "https://cg.sandia.gov/psc/applicant/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?FOCUS=Applicant&Page=HRS_APP_JBPST&Action=U&FOCUS=Applicant&SiteID=1&JobOpeningId=699186&PostingSeq=1",
+    "visaSponsorship": "no",
+    "summary": "Multiple postdoc openings in AI-for-science research: generative, multi-agent, and physics-informed ML, uncertainty quantification, and autonomous experimentation. Requires a PhD earned within the past 5 years (or anticipated within 6 months) and the ability to obtain a DOE Q clearance.",
+    "source": "crawl",
+    "verified": true,
+    "addedAt": "2026-12-09"
   }
 ]
