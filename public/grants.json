@@ -4567,7 +4567,7 @@
       "Postdocs"
     ],
     "whoFor": "Early post-PhD researchers making exceptional contributions to software engineering",
-    "deadline": "2026 award cycle (presented at ICSE 2026): registration October 6, 2025; nomination October 20, 2025 (the official page still lists these 2025 dates; next call not yet posted)",
+    "deadline": "2027 award cycle (presented at ICSE 2027): registration October 5, 2026; nomination October 19, 2026 (closed; next call not yet posted)",
     "deadlineMonth": 10,
     "amount": "Plaque and presentation at the IEEE/ACM International Conference on Software Engineering",
     "summary": "Recognizes unusually strong contributions to software engineering or software development early in a post-PhD career.",
@@ -4582,18 +4582,18 @@
       "Early Career",
       "Research Impact"
     ],
-    "url": "https://tc.computer.org/tcse/2026-tcse-awards-call-for-nominations/",
+    "url": "https://tc.computer.org/tcse/2027-awards/",
     "featured": false,
-    "lastVerifiedAt": "2026-10-31",
+    "lastVerifiedAt": "2026-12-10",
     "addedAt": "2026-08-31",
     "deadlines": [
       {
         "stage": "Registration",
-        "date": "2025-10-06"
+        "date": "2026-10-05"
       },
       {
         "stage": "Nomination",
-        "date": "2025-10-20"
+        "date": "2026-10-19"
       }
     ]
   },

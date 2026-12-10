@@ -850,13 +850,14 @@
       "deferredUntil": "2027-02-07T23:10:00.000Z"
     },
     "ieee-tcse-rising-star-award": {
-      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
-      "outcome": "not_found",
-      "summary": "Official call URL returns 404; needs a new URL.",
+      "lastCheckedAt": "2026-12-10T16:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Old 2026 call URL is 404; 2027 call (registration Oct 5, nomination Oct 19, 2026) found via TCSE Awards page.",
       "checkedUrls": [
-        "https://tc.computer.org/tcse/2026-tcse-awards-call-for-nominations/"
+        "https://tc.computer.org/tcse/tcse-awards/",
+        "https://tc.computer.org/tcse/2027-awards/"
       ],
-      "deferredUntil": "2027-01-08T23:10:00.000Z"
+      "deferredUntil": null
     },
     "sigcse-early-career": {
       "lastCheckedAt": "2026-12-09T23:10:00.000Z",
