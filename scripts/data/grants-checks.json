@@ -632,6 +632,303 @@
         "https://www.nasa.gov/early-career-faculty-ecf/"
       ],
       "deferredUntil": "2027-01-04T20:00:00.000Z"
+    },
+    "microsoft-research-fellowship": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "2026 call closed Dec 16, 2025; amounts unchanged; no next cycle announced.",
+      "checkedUrls": [
+        "https://www.microsoft.com/en-us/research/academic-program/2026-microsoft-research-fellowship/"
+      ],
+      "deferredUntil": null
+    },
+    "google-academic-research-awards": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "2026 call June 26-Aug 7, notifications Oct 30; no 2027 call listed.",
+      "checkedUrls": [
+        "https://research.google/programs-and-events/google-academic-research-awards/"
+      ],
+      "deferredUntil": null
+    },
+    "draper-scholar-program": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Feb 1, 2027 deadline and Nov 15, 2026 opening confirmed.",
+      "checkedUrls": [
+        "https://www.draper.com/education-programs/draper-scholars-program"
+      ],
+      "deferredUntil": null
+    },
+    "doe-visiting-faculty-program": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Summer 2027 deadline Jan 6, 2027 5 PM ET confirmed; stipend not on page.",
+      "checkedUrls": [
+        "https://science.osti.gov/wdts/vfp"
+      ],
+      "deferredUntil": null
+    },
+    "doe-scgsr": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Key Dates: Nov 4, 2026 solicitation, May 2027 next (tentative).",
+      "checkedUrls": [
+        "https://science.osti.gov/wdts/scgsr"
+      ],
+      "deferredUntil": null
+    },
+    "darpa-nsf-ai-forge": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "No proposal call; RFI DARPA-SN-26-80 and Cycle 1/2 reports listed.",
+      "checkedUrls": [
+        "https://www.darpa.mil/research/programs/si-forge"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-epscor-graduate-fellowship": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "June 1, 2027 institutional deadline, NSF 24-588, $37k + $16k confirmed.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/egfp-nsf-epscor-graduate-fellowship-program"
+      ],
+      "deferredUntil": null
+    },
+    "dod-durip-2027": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Closed Nov 6, 2026 5 PM ET; $50k-$7M ceiling, $28M total on Grants.gov.",
+      "checkedUrls": [
+        "https://simpler.grants.gov/opportunity/84c7f111-baf9-4729-8daf-eb09376a6d45"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigir-early-career-researcher": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "May 1, 2026 AoE; $1,000 + up to $2,000 travel confirmed.",
+      "checkedUrls": [
+        "https://sigir.org/awards/sigir-ecr-awards/"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigmobile-rockstar-award": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "June 5, 2026 deadline confirmed for the 2026 award.",
+      "checkedUrls": [
+        "https://www.sigmobile.org/grav/awards/rockstar-award"
+      ],
+      "deferredUntil": null
+    },
+    "cci-catapult-ascend": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Closed March 2, 2026; up to $75k/project, $600k total confirmed.",
+      "checkedUrls": [
+        "https://cyberinitiative.org/proposals/2026-calls/2026-cci-a-funds.html"
+      ],
+      "deferredUntil": null
+    },
+    "dod-hbcu-tcu-equipment-2027": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Closed Oct 9, 2026; $200k-$1.5M confirmed.",
+      "checkedUrls": [
+        "https://simpler.grants.gov/opportunity/21fbbec4-85d7-43b9-b481-86bbf46b845b"
+      ],
+      "deferredUntil": null
+    },
+    "cci-nova-critical-infrastructure": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "EOI May 20 / proposal June 5, 2026; $600k total, $100k max confirmed.",
+      "checkedUrls": [
+        "https://cyberinitiative.org/about/regional-structure/northern-virginia-node/nova-node-research/call-for-proposals--cybersecurity-and-critical-infrastructure--w.html"
+      ],
+      "deferredUntil": null
+    },
+    "darpa-yfa": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Exec summary Nov 5, 2026; full proposal Jan 13, 2027; questions close Jan 5, 2027 confirmed; amounts on SAM.gov RA not read.",
+      "checkedUrls": [
+        "https://www.darpa.mil/work-with-us/communities/academia/young-faculty-award"
+      ],
+      "deferredUntil": null
+    },
+    "cci-experiential-learning": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Closed April 24, 2026; up to $100k confirmed.",
+      "checkedUrls": [
+        "https://cyberinitiative.org/proposals/2026-calls/2026-experiential-learning-program.html"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-epscor-focused-collaborations": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "LOI Dec 15, 2026; proposal Jan 26, 2027; NSF 24-573 confirmed; amounts not on page.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/epscor-research-infrastructure-improvement-program-focused"
+      ],
+      "deferredUntil": null
+    },
+    "nvidia-hardware-grant": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Page says not accepting new applications; no reopening date.",
+      "checkedUrls": [
+        "https://www.nvidia.com/en-us/industries/higher-education-research/academic-grant-program/"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-csgrad4us": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "May 31 11:59 PM ET, NSF 24-033, $37k + $16k confirmed.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/dcl-computer-information-science-engineering-graduate"
+      ],
+      "deferredUntil": null
+    },
+    "ibm-phd-fellowship": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Paused for 2026-2027; new program expected Q1 2027; $40k US confirmed.",
+      "checkedUrls": [
+        "https://research.ibm.com/labs/yorktown-heights/ibm-academic-awards-program"
+      ],
+      "deferredUntil": null
+    },
+    "adobe-research-fellowship": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "verified",
+      "summary": "Applications closed; Rs 12,00,000 confirmed; no next cycle.",
+      "checkedUrls": [
+        "https://research.adobe.com/india-ai-research-fellowship/"
+      ],
+      "deferredUntil": null
+    },
+    "bssw-fellowship": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page says 2027 application \"Open!\" with no deadline stated; $25,000 confirmed; dated Oct 30 deadline left as is.",
+      "checkedUrls": [
+        "https://bssw.io/pages/bssw-fellowship-program"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "shaw-prize-computer-science": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Nomination page gives no 2027 dates and does not mention Computer Science.",
+      "checkedUrls": [
+        "https://www.shawprize.org/en/nomination"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "llnl-lawrence-fellowship": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page lists Oct 1 / Oct 7 with no year and no salary.",
+      "checkedUrls": [
+        "https://st.llnl.gov/opportunities/postdocs/postdoc-program/lawrence-fellowship/learn-more-and-apply"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "ieee-cs-mccluskey-technical-achievement": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 for WebFetch.",
+      "checkedUrls": [
+        "https://www.computer.org/volunteering/awards/technical-achievement/"
+      ],
+      "deferredUntil": "2027-02-07T23:10:00.000Z"
+    },
+    "ieee-tcse-rising-star-award": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Official call URL returns 404; needs a new URL.",
+      "checkedUrls": [
+        "https://tc.computer.org/tcse/2026-tcse-awards-call-for-nominations/"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "sigcse-early-career": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "blocked",
+      "summary": "Bot check page (\"verifying your request\").",
+      "checkedUrls": [
+        "https://sigcse.org/programs/awards/early-career.html"
+      ],
+      "deferredUntil": "2027-02-07T23:10:00.000Z"
+    },
+    "vipc-higher-education-proof-of-concept": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "blocked",
+      "summary": "Page returned empty content to WebFetch.",
+      "checkedUrls": [
+        "https://www.virginiaipc.org/funding/he-poc/"
+      ],
+      "deferredUntil": "2027-02-07T23:10:00.000Z"
+    },
+    "doe-epscor-state-lab-partnerships": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "How-to-Apply page lists no FOA dates; amount ($1M) confirmed.",
+      "checkedUrls": [
+        "https://science.osti.gov/bes/epscor/How-to-Apply"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "doe-csgf": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page says 2027 application open but gives no deadline; $45k stipend confirmed.",
+      "checkedUrls": [
+        "https://www.krellinst.org/csgf/"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "doe-nnsa-ssgf": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page says 2027 application open but gives no deadline or allowance amount.",
+      "checkedUrls": [
+        "https://www.krellinst.org/ssgf/"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "doe-nnsa-lrgf": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page says 2027 application open but gives no deadline or allowance amount.",
+      "checkedUrls": [
+        "https://www.krellinst.org/lrgf/"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "qualcomm-innovation-fellowship": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page defers deadlines and amount to Timeline tab/rules PDF, not rendered.",
+      "checkedUrls": [
+        "https://www.qualcomm.com/research/university-relations/innovation-fellowship/2027-north-america"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "sigbed-early-career": {
+      "lastCheckedAt": "2026-12-09T23:10:00.000Z",
+      "outcome": "not_found",
+      "summary": "Awards page lists no deadline or honorarium.",
+      "checkedUrls": [
+        "https://sigbed.org/awards/"
+      ],
+      "deferredUntil": "2027-01-08T23:10:00.000Z"
     }
   }
 }
