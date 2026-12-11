@@ -166,19 +166,11 @@
     "facultyCount": 170,
     "jobsUrl": "https://siebelschool.illinois.edu/about/positions/faculty-positions",
     "state": "IL",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
-    "outcome": "complete",
-    "summary": "Siebel faculty page lists only the Cohen CS/cancer chair (still open); postdoc page unchanged. ECE and iSchool not re-read this run.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "Siebel faculty page lists only the Cohen Chair (Full, April 30, 2026 consideration; requisition still live). Postdoc page and campus portal not reviewed. 2021 robotics postdoc record is an old announcement left unchanged.",
     "checkedUrls": [
-      "https://siebelschool.illinois.edu/about/positions/faculty-positions",
-      "https://siebelschool.illinois.edu/about/positions/postdoctoral",
-      "https://ece.illinois.edu/about/jobs",
-      "https://ischool.illinois.edu/about/job-openings",
-      "https://illinois.csod.com/ux/ats/careersite/1/home/requisition/16214?c=illinois",
-      "https://siebelschool.illinois.edu/about/positions/postdoctoral/future-faculty-fellows",
-      "https://cobotfactory.web.illinois.edu/",
-      "https://www.ncsa.illinois.edu/about/careers/",
-      "https://www.ncsa.illinois.edu/resources-and-services/faculty-student-opportunities/"
+      "https://siebelschool.illinois.edu/about/positions/faculty-positions"
     ],
     "relatedUnits": [
       {
@@ -196,7 +188,8 @@
     ],
     "relatedCheckedAt": "2026-10-08T18:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Massachusetts Inst. of Technology",
@@ -613,12 +606,12 @@
     "facultyCount": 130,
     "jobsUrl": "https://www.cs.wisc.edu/people/faculty-staff-recruitment/",
     "state": "WI",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Added CS tenure-track search (JR10016108, full consideration Dec 15, 2026). ICU causal-ML postdoc no longer on HR postdoc listing (closedAt). CAI iSchool/Statistics/ECE related units not rechecked.",
+    "summary": "CS tenure-track page still lists the Aug 2027 search (this page no longer states a date; Dec 15 full consideration kept from the earlier crawl). Added CS Teaching Faculty (JR10016950, no deadline stated). iSchool, Statistics, ECE and portal not rechecked.",
     "checkedUrls": [
       "https://www.cs.wisc.edu/people/faculty-staff-recruitment/",
-      "https://hr.wisc.edu/postdoc-and-research-intern-vacancies/"
+      "https://jobs.wisc.edu/jobs/teaching-faculty-computer-sciences-madison-wisconsin-united-states"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -1240,9 +1233,9 @@
     "facultyCount": 95,
     "jobsUrl": "https://www.cs.usc.edu/about/open-faculty-positions/",
     "state": "CA",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CS open-faculty page rendered with no listings (last updated June 2025); ECE and Viterbi related pages not checked.",
+    "summary": "CS dept page lists tenured Associate/Full AI search (full consideration Jan 15, 2027); added. USC Careers portal and related units (ECE, ISI) not searched.",
     "checkedUrls": [
       "https://www.cs.usc.edu/about/open-faculty-positions/"
     ],
@@ -1348,12 +1341,13 @@
     "facultyCount": 93,
     "jobsUrl": "https://www.cics.umass.edu/about/employment/faculty-positions",
     "state": "MA",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Teaching-faculty Robotics/AI posting live; CICS faculty-positions page returned 502 via proxy, not verified.",
+    "summary": "CICS page lists 3 searches: teaching Robotics/AI (seen live), NLP (closes Jan 22, 2027) and CS & Biohybrid Systems (closes Feb 26, 2027); both added. ECE and university portal not searched.",
     "checkedUrls": [
-      "https://careers.umass.edu/jobs/teaching-faculty-lecturer-sr-lecturer-robotics-ai-amherst-massachusetts-united-states",
-      "https://www.cics.umass.edu/about/employment/faculty-positions"
+      "https://www.cics.umass.edu/about/employment/faculty-positions",
+      "https://careers.umass.edu/jobs/assistant-associate-professor-natural-language-processing-amherst-massachusetts-united-states",
+      "https://careers.umass.edu/jobs/assistant-associate-professor-computer-science-biohybrid-systems-amherst-massachusetts-united-states"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -1372,12 +1366,11 @@
     "facultyCount": 92,
     "jobsUrl": "https://jobs.utdallas.edu/postings/search?query_organizational_tier_3_id%5B%5D=222",
     "state": "TX",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Added CS open-rank search (posting 33021, closes Feb 26, 2027); part-time lecturer live. ECE careers page not rechecked.",
+    "summary": "UTD jobs portal (CS org filter) lists the open-rank CS search (closes 2027-02-26) and the part-time lecturer pool; both seen live. ECE, information systems and other units not searched.",
     "checkedUrls": [
-      "https://jobs.utdallas.edu/postings/search?query_organizational_tier_3_id%5B%5D=222",
-      "https://jobs.utdallas.edu/postings/33021"
+      "https://jobs.utdallas.edu/postings/search?query_organizational_tier_3_id%5B%5D=222"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -1400,14 +1393,13 @@
     "facultyCount": 89,
     "jobsUrl": "https://www.cs.utexas.edu/faculty/recruiting",
     "state": "TX",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CS search deadline now May 31, 2027 (review Dec 1); iSchool, ECE, SDS, neuroscience postings live. CS recruiting page 502 and Interfolio 19446 redirected to login: not verified.",
+    "summary": "Recruiting page lists CS tenure-track, joint Neuroscience/CS and instructional searches. CS and instructional live (deadline May 31, 2027; fixed the instructional record URL to /194461). Neuroscience/CS and SDS Interfolio pages say the deadline has passed (closedAt). iSchool and ECE live.",
     "checkedUrls": [
+      "https://www.cs.utexas.edu/faculty/recruiting",
       "https://apply.interfolio.com/194129",
-      "https://faculty.utexas.edu/career/191973",
-      "https://apply.interfolio.com/194456",
-      "https://apply.interfolio.com/193420"
+      "https://apply.interfolio.com/194461"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -1470,11 +1462,11 @@
     "facultyCount": 86,
     "jobsUrl": "https://www.engr.psu.edu/academic-positions/index.aspx",
     "state": "PA",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "IST open-positions page and 4 recorded Workday postings live; two Quantum Frontiers postdocs gone (closedAt). New IST AI tenure-line (REQ_0000083172), foundational/health AI co-hires and teaching postings listed but not yet added.",
+    "summary": "College of Engineering list shows a CSE tenure-track position not yet matched to a record, and no Huck/CS open-rank listing (Workday page gone; closedAt). Four IST Workday postings still live. CSE posting needs a follow-up.",
     "checkedUrls": [
-      "https://ist.psu.edu/about/open-positions"
+      "https://www.engr.psu.edu/academic-positions/index.aspx"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -1501,13 +1493,13 @@
     "facultyCount": 85,
     "jobsUrl": null,
     "state": "VA",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
-    "outcome": "incomplete",
-    "summary": "GMU listings page showed only a C5I research scientist; cs.gmu.edu returned 502 via proxy.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "not_found",
+    "summary": "CS homepage shows no hiring link and none was found this run; Mason jobs portal not searched. Retry.",
     "checkedUrls": [
-      "https://listings.jobs.gmu.edu/jobs/search"
+      "https://cs.gmu.edu/"
     ],
-    "deferredUntil": null,
+    "deferredUntil": "2027-01-01",
     "relatedUnits": [
       {
         "name": "Mason Jobs board (College of Engineering and Computing, College of Science)",
@@ -1636,11 +1628,11 @@
     "facultyCount": 84,
     "jobsUrl": "https://recruit.ucdavis.edu/",
     "state": "CA",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Genome Center postdoc JPF07830 closed (410). Department recruitment not searched this run.",
+    "summary": "Recruit (UC Davis APOL) landing page needs login/search not run; no postings read.",
     "checkedUrls": [
-      "https://recruit.ucdavis.edu/JPF07830"
+      "https://recruit.ucdavis.edu/"
     ],
     "deferredUntil": null,
     "relatedUnits": [],
@@ -1654,9 +1646,9 @@
     "facultyCount": 81,
     "jobsUrl": "https://jobs.oregonstate.edu/postings/177641",
     "state": "OR",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "EECS Ecampus instructor pool still shown; no other CS search checked.",
+    "summary": "EECS e-campus instructor pool posting still live; no tenure-track CS posting looked for beyond that page. Portal search not run.",
     "checkedUrls": [
       "https://jobs.oregonstate.edu/postings/177641"
     ],
@@ -2022,12 +2014,11 @@
     "facultyCount": 70,
     "jobsUrl": "https://computerscience.uchicago.edu/about/job-openings/",
     "state": "IL",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CS page lists Assistant Professor (live) plus MPCS adjunct/lecturer roles not added; DSI postings live; MS-CAPP posting closed. TTIC not rechecked.",
+    "summary": "CS job openings page lists asst prof CS, MS-CAPP senior instructional, data science asst/assoc/professor and instructional roles; 5 live Interfolio records refreshed. DSI full professor posting not added.",
     "checkedUrls": [
-      "https://computerscience.uchicago.edu/about/job-openings/",
-      "https://apply.interfolio.com/193574"
+      "https://computerscience.uchicago.edu/about/job-openings/"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -2078,9 +2069,9 @@
     "facultyCount": 68,
     "jobsUrl": "https://explore.jobs.ufl.edu/en-us/search/?search-keyword=CISE",
     "state": "FL",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Recorded postings checked (lecturer 541095 gone, closedAt); ISOM posting page shows no end date, deadline cleared. CISE keyword search not fully reviewed.",
+    "summary": "UF portal category counts only (13 Computer Science, 14 AI); keyword result lists not read. 3 existing records live; ISOM fintech asst prof returns 404 (closedAt).",
     "checkedUrls": [
       "https://explore.jobs.ufl.edu/en-us/search/?search-keyword=CISE"
     ],
@@ -2136,11 +2127,12 @@
     "facultyCount": 66,
     "jobsUrl": "https://engineering.buffalo.edu/computer-science-engineering/news-and-events/employment-opportunities.html",
     "state": "NY",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CSE employment page lists Empire Innovation Professor roles (AI, quantum); posting 59623 gone (closedAt). EIP AI postings not added.",
+    "summary": "Engineering page returns 403 (blocked); ubjobs.buffalo.edu postings render and two records are live. CSE/EE not rechecked.",
     "checkedUrls": [
-      "https://engineering.buffalo.edu/computer-science-engineering/news-and-events/employment-opportunities.html"
+      "https://www.ubjobs.buffalo.edu/postings/64720",
+      "https://www.ubjobs.buffalo.edu/postings/62915"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -2960,14 +2952,13 @@
     "facultyCount": 45,
     "jobsUrl": null,
     "state": "TX",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
-    "outcome": "incomplete",
-    "summary": "CS site moved to caicc.utsa.edu; Computer Engineering faculty-opportunities page lists assistant professor openings (architecture, VLSI/quantum) not yet added. CS page not read.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "not_found",
+    "summary": "Old CS site says pages moved to https://caicc.utsa.edu/computer-science/; hiring page not yet read. Retry from the new URL.",
     "checkedUrls": [
-      "https://caicc.utsa.edu/computer-engineering/academic-positions.html",
-      "https://www.cs.utsa.edu"
+      "https://www.cs.utsa.edu/"
     ],
-    "deferredUntil": null,
+    "deferredUntil": "2027-01-01",
     "relatedUnits": [
       {
         "name": "CAICC Computer Engineering faculty positions",
@@ -3520,17 +3511,11 @@
     "facultyCount": 36,
     "jobsUrl": "https://jobs.wm.edu/postings/search",
     "state": "VA",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
-    "outcome": "complete",
-    "summary": "Workday listing (103 jobs) has no CS faculty posting; CS postdoc JR101939 still shown Open. Recheck in 2 weeks. Related units (ECE/IST) not re-swept this run.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "Workday keyword computer: new Associate Professor of CS (JR102256, initial review Jan 11, 2027) added; postdoc JR101939 still live. A Professor of Data Science posting also appeared (not added; unit not read).",
     "checkedUrls": [
-      "https://williammary.wd12.myworkdayjobs.com/WM",
-      "https://cdsp.wm.edu/computerscience/",
-      "https://www.wm.edu/as/datascience",
-      "https://www.wm.edu/as/computerscience/",
-      "https://williammary.wd12.myworkdayjobs.com/WM/job/Posting-Location---William--Mary/Postdoctoral-Fellow-of-Computer-Science--Robust-and-Adaptive-Intelligence-_JR101939",
-      "https://williammary.wd12.myworkdayjobs.com/en-US/WM/job/Postdoctoral-Fellow-of-Computer-Science--Robust-and-Adaptive-Intelligence-_JR101939",
-      "https://williammary.wd12.myworkdayjobs.com/en-US/WM"
+      "https://williammary.wd12.myworkdayjobs.com/en-US/WM?q=computer"
     ],
     "relatedUnits": [
       {
@@ -3540,7 +3525,8 @@
     ],
     "relatedCheckedAt": "2026-10-11T10:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Auburn University",
@@ -3915,15 +3901,11 @@
     "facultyCount": 31,
     "jobsUrl": "https://cs.uiowa.edu/jobs",
     "state": "IA",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
-    "outcome": "complete",
-    "summary": "CS jobs page: theory postdoc req 4675 live (ad ends Nov 6, 2026) and adjunct pool; Tippie business analytics faculty req 76016 live. No CS tenure-track posting. Related units (ECE/IST) not re-swept this run.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "CS jobs page lists a theory postdoc (live). Business analytics search live. Other units not searched.",
     "checkedUrls": [
-      "https://cs.uiowa.edu/jobs",
-      "https://jobs.uiowa.edu/jobSearch/faculty/",
-      "https://jobs.uiowa.edu/faculty/view/76016",
-      "https://engineering.uiowa.edu/about/careers",
-      "https://cs.uiowa.edu/news/2026/10"
+      "https://cs.uiowa.edu/jobs"
     ],
     "relatedUnits": [
       {
@@ -3937,7 +3919,8 @@
     ],
     "relatedCheckedAt": "2026-10-08T20:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "University of Texas - El Paso",
@@ -4045,24 +4028,11 @@
     "facultyCount": 30,
     "jobsUrl": "https://uscjobs.sc.edu/postings/search",
     "state": "SC",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
-    "outcome": "complete",
-    "summary": "USC Jobs: CSE Department Chair FAC00001PO26 still open; no other CS faculty posting seen. Related units (ECE/IST) not re-swept this run.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "Portal keyword search page rendered without matching results; Department Chair CSE search (Parker Executive Search) live. Retry with a keyword search.",
     "checkedUrls": [
-      "https://www.cse.sc.edu/jobs",
-      "https://uscjobs.sc.edu/postings/search",
-      "https://uscjobs.sc.edu/postings/199394",
-      "https://www.sc.edu/study/colleges_schools/engineering_and_computing/",
-      "https://www.sc.edu/study/colleges_schools/engineering_and_computing/departments/electrical_engineering/",
-      "https://uscjobs.sc.edu/postings/search?query=engineering",
-      "https://uscjobs.sc.edu/postings/search?query=professor",
-      "https://uscjobs.sc.edu/postings/search?query=computer",
-      "https://uscjobs.sc.edu/postings/search?query=assistant+professor",
-      "https://uscjobs.sc.edu/postings/search?query=professor&page=2",
-      "https://uscjobs.sc.edu/postings/search?query=professor&page=3",
-      "https://uscjobs.sc.edu/postings/search?query=electrical",
-      "https://uscjobs.sc.edu/postings/200847",
-      "https://uscjobs.sc.edu/postings/161446"
+      "https://uscjobs.sc.edu/postings/search?query=computer"
     ],
     "relatedUnits": [
       {
@@ -4072,7 +4042,8 @@
     ],
     "relatedCheckedAt": "2026-10-08T20:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Georgetown University",
@@ -4199,17 +4170,11 @@
     "facultyCount": 28,
     "jobsUrl": "https://waynetalent.csod.com/ux/ats/careersite/2/home?c=waynetalent",
     "state": "MI",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
-    "outcome": "complete",
-    "summary": "Wayne Talent: CS AI-in-Health req 3655 live (full consideration Dec 15). New ECE reqs 3710/3711 are circuits/EM, not CS; not added.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "AI in Health and Medicine open-rank tenure-track search live; portal list has 41 academic posts not individually read.",
     "checkedUrls": [
-      "https://hr.wayne.edu/jobs",
-      "https://waynetalent.csod.com/ux/ats/careersite/2/home?c=waynetalent",
-      "https://waynetalent.csod.com/ux/ats/careersite/2/home/requisition/3655?c=waynetalent",
-      "https://engineering.wayne.edu/careers",
-      "https://engineering.wayne.edu/electrical-computer",
-      "https://sis.wayne.edu/",
-      "https://engineering.wayne.edu/computer-science"
+      "https://waynetalent.csod.com/ux/ats/careersite/2/home?c=waynetalent"
     ],
     "relatedUnits": [
       {
@@ -4219,7 +4184,8 @@
     ],
     "relatedCheckedAt": "2026-10-08T20:00:00Z",
     "country": "US",
-    "region": "northamerica"
+    "region": "northamerica",
+    "deferredUntil": null
   },
   {
     "school": "Boise State University",
@@ -4772,12 +4738,11 @@
     "facultyCount": 22,
     "jobsUrl": "https://jobs.oakland.edu/postings/search",
     "state": "MI",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
-    "outcome": "complete",
-    "summary": "Added new shared CSE/ECE TT Assistant Professor (posting 39371, req 0000844); CSE posting 38939 still reachable and open until filled.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "Keyword search shows the tenure-track SE for Intelligent Systems post (live); an older posting (38939) is no longer available (closedAt). Other units not searched.",
     "checkedUrls": [
-      "https://jobs.oakland.edu/postings/search?commit=Search&query_position_type_id=1",
-      "https://jobs.oakland.edu/postings/38939"
+      "https://jobs.oakland.edu/postings/search?query=computer"
     ],
     "relatedUnits": [
       {
@@ -4788,7 +4753,8 @@
     "relatedCheckedAt": "2026-10-11T18:00:00Z",
     "country": "US",
     "region": "northamerica",
-    "kind": "R2"
+    "kind": "R2",
+    "deferredUntil": null
   },
   {
     "school": "UCCS",
@@ -6555,11 +6521,11 @@
     "facultyCount": 0,
     "jobsUrl": "https://franklincollege.edu/about/key-offices/office-of-human-resources/employment-opportunities/",
     "state": "IN",
-    "lastCheckedAt": "2026-11-06T22:30:00Z",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Recorded posting is a PDF only (Oct 15 deadline passed); HR employment page not re-rendered, so lastSeenAt not refreshed.",
+    "summary": "Employment page collapses faculty listings; the existing posting PDF could not be rendered (download). No new CS posting confirmed.",
     "checkedUrls": [
-      "https://franklincollege.edu/wp-content/uploads/2026/09/Assistant-Professor-of-Computing-Tenure-Track-2026-FINAL-1.pdf"
+      "https://franklincollege.edu/about/key-offices/office-of-human-resources/employment-opportunities/"
     ],
     "relatedUnits": [
       {
@@ -18863,9 +18829,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.middlebury.edu/college/academics/computer-science/open-faculty-positions",
     "state": "VT",
-    "lastCheckedAt": "2026-10-19",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "complete",
-    "summary": "No current CS search on 2026-10-19: the department open-faculty-positions page lists only a Fall 2023 Assistant in Instruction ad (stale). Recheck November.",
+    "summary": "CS open-faculty page lists only an old (2023) assistant in instruction note; no open CS search on 2026-12-11; recheck Aug 2027.",
     "checkedUrls": [
       "https://www.middlebury.edu/college/academics/computer-science/open-faculty-positions"
     ],
@@ -18903,12 +18869,11 @@
     "region": "northamerica",
     "jobsUrl": "https://jobs.oberlin.edu/",
     "state": "OH",
-    "lastCheckedAt": "2026-10-19",
-    "outcome": "complete",
-    "summary": "No open CS search on 2026-10-19 (PeopleAdmin \"professor\" search shows Politics, Physics, Music, Chemistry, Biology, Business; \"computer\" search shows only IT staff); recheck November.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "Jobs landing page only; faculty listing not opened. Retry.",
     "checkedUrls": [
-      "https://jobs.oberlin.edu/postings/search?query=professor",
-      "https://jobs.oberlin.edu/postings/search?query=computer"
+      "https://jobs.oberlin.edu/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -18944,9 +18909,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.macalester.edu/provost/positions/",
     "state": "MN",
-    "lastCheckedAt": "2026-10-19",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "complete",
-    "summary": "No open CS search on 2026-10-19 (provost position-openings page lists Behavioral Economics TT, visiting Art and Chemistry); recheck November.",
+    "summary": "Provost position openings list one tenure-track search (behavioral economics) and visiting roles; no computer science opening on 2026-12-11; recheck Aug 2027.",
     "checkedUrls": [
       "https://www.macalester.edu/provost/positions/"
     ],
@@ -19008,9 +18973,9 @@
     "region": "northamerica",
     "jobsUrl": "http://www.scrippscollege.edu/hr/faculty",
     "state": "CA",
-    "lastCheckedAt": "2026-10-19",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "complete",
-    "summary": "No open CS search on 2026-10-19 (faculty openings page lists only a computational organic chemistry TT in Natural Sciences, not computing); recheck November.",
+    "summary": "HR faculty page lists a computational organic chemistry search only; no CS posting on 2026-12-11; recheck Aug 2027.",
     "checkedUrls": [
       "http://www.scrippscollege.edu/hr/faculty"
     ],
@@ -19047,9 +19012,9 @@
     "region": "northamerica",
     "jobsUrl": "https://rhodes.wd5.myworkdayjobs.com/Rhodes_Careers",
     "state": "TN",
-    "lastCheckedAt": "2026-10-19",
-    "outcome": "complete",
-    "summary": "No open CS search on 2026-10-19 (Workday lists Psychology, Chemistry, Music faculty posts); recheck November.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "Workday page rendered with no computer science match seen; full listing not read. Retry.",
     "checkedUrls": [
       "https://rhodes.wd5.myworkdayjobs.com/Rhodes_Careers"
     ],
@@ -19239,9 +19204,9 @@
     "region": "northamerica",
     "jobsUrl": "https://mtholyoke.wd504.myworkdayjobs.com/External",
     "state": "MA",
-    "lastCheckedAt": "2026-10-19",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "complete",
-    "summary": "No open CS search on 2026-10-19 (Workday external lists 21 jobs; faculty posts are Philosophy, Italian, Politics, Psychology & Education); recheck November.",
+    "summary": "Workday lists 14 jobs, none computer science (visiting Classics, philosophy, Italian faculty). No CS search on 2026-12-11; recheck Aug 2027.",
     "checkedUrls": [
       "https://mtholyoke.wd504.myworkdayjobs.com/External"
     ],
@@ -19364,12 +19329,12 @@
     "region": "northamerica",
     "jobsUrl": "https://careers.mtsu.edu/jobs/search",
     "state": "TN",
-    "lastCheckedAt": "2026-10-19",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "complete",
-    "summary": "No open CS search on 2026-10-19 (careers.mtsu.edu \"computer\" and \"professor\" searches show Chemistry postdoc, Psychology, Library); recheck November.",
+    "summary": "Careers portal keyword search for computer returns no CS faculty posting on 2026-12-11 (engineering technology and computational chemistry postdoc only). Recheck in season.",
     "checkedUrls": [
-      "https://careers.mtsu.edu/jobs/search?query=computer",
-      "https://careers.mtsu.edu/jobs/search?query=professor"
+      "https://careers.mtsu.edu/jobs/search",
+      "https://careers.mtsu.edu/jobs/search?query=computer"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -19434,12 +19399,11 @@
     "region": "northamerica",
     "jobsUrl": "https://jobs.radford.edu/",
     "state": "VA",
-    "lastCheckedAt": "2026-10-19",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
     "outcome": "complete",
-    "summary": "No open CS/computing faculty search on 2026-10-19 (\"computer\" and \"professor\" searches show Nursing, Design, Finance faculty and IT support staff); recheck November.",
+    "summary": "Faculty list shows math & statistics, psychology, chemistry and music searches; no computing posting on 2026-12-11; recheck Aug 2027.",
     "checkedUrls": [
-      "https://jobs.radford.edu/jobs/search?query=computer",
-      "https://jobs.radford.edu/jobs/search?query=professor"
+      "https://jobs.radford.edu/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -19538,11 +19502,11 @@
     "region": "northamerica",
     "jobsUrl": "https://shsu.peopleadmin.com/",
     "state": "TX",
-    "lastCheckedAt": "2026-10-19",
-    "outcome": "complete",
-    "summary": "No open CS faculty search on 2026-10-19 (PeopleAdmin \"computer\" search shows only student-worker posts); recheck November.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "PeopleAdmin landing page only; faculty listing not opened. Retry.",
     "checkedUrls": [
-      "https://shsu.peopleadmin.com/postings/search?query=computer"
+      "https://shsu.peopleadmin.com/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -19844,12 +19808,11 @@
     "region": "northamerica",
     "jobsUrl": "https://morgan.peopleadmin.com/",
     "state": "MD",
-    "lastCheckedAt": "2026-10-19",
-    "outcome": "complete",
-    "summary": "No open CS-department faculty post on 2026-10-19; the only computing-adjacent listings are business-school Information Systems/Data Analytics posts (Assistant Professor posted 2025, Lecturer in Supply Chain), not added. Recheck November.",
+    "lastCheckedAt": "2026-12-11T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "PeopleAdmin landing page read, faculty listing not opened. Retry.",
     "checkedUrls": [
-      "https://morgan.peopleadmin.com/postings/search?query=computer",
-      "https://morgan.peopleadmin.com/postings/8285"
+      "https://morgan.peopleadmin.com/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
