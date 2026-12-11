@@ -12,14 +12,22 @@
       "proposals": []
     },
     "ACL": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "not_found",
-      "summary": "ACL 2027 site confirms Kyoto, Aug 17-22 2027 and ARR deadline Jan 4 2027 (AoE); commitment and notification TBA. No change.",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
+      "outcome": "complete",
+      "summary": "ACL 2027 page: ARR Jan 4 2027, commitment Mar 15 2027, notification May 7 2027 (AoE).",
       "checkedUrls": [
         "https://2027.aclweb.org/"
       ],
-      "deferredUntil": "2026-11-29T20:04:52.954Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://2027.aclweb.org/"
+          ]
+        }
+      ]
     },
     "CCC": {
       "lastCheckedAt": "2026-12-01T20:04:58.806Z",
@@ -70,13 +78,13 @@
       "proposals": []
     },
     "FOGA": {
-      "lastCheckedAt": "2026-11-17T20:05:07.864Z",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
       "outcome": "not_found",
-      "summary": "FOGA 2027 site only shows Coimbra, Portugal; no dates or deadlines. No change.",
+      "summary": "Site shows only Coimbra, Portugal; dates and deadlines not posted.",
       "checkedUrls": [
         "https://foga2027.dei.uc.pt/"
       ],
-      "deferredUntil": "2026-12-08T20:05:07.865Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "HotOS": {
@@ -226,13 +234,13 @@
       ]
     },
     "SIGGRAPH Asia": {
-      "lastCheckedAt": "2026-11-17T20:05:07.864Z",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
       "outcome": "not_found",
-      "summary": "SIGGRAPH Asia 2027 page: Nov 30-Dec 3 Tokyo, chair Takahito Tejima; technical papers deadlines not announced. No change.",
+      "summary": "2027 site confirms Nov 30-Dec 3 Tokyo; no papers deadlines yet.",
       "checkedUrls": [
         "https://asia.siggraph.org/2027/"
       ],
-      "deferredUntil": "2026-12-08T20:05:07.865Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "SIGIR": {
@@ -350,22 +358,14 @@
       "proposals": []
     },
     "FAST": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
       "outcome": "incomplete",
-      "summary": "FAST '28 page: Feb 28-Mar 1 2028 Grand Hyatt Seattle, spring deadline Mar 16 2027, co-chairs Ali R. Butt and Danny Harnik; fall cycle and PC TBA.",
+      "summary": "FAST '28 page confirms dates, venue, chairs and spring deadline 2027-03-16; no time, fall cycle or notifications.",
       "checkedUrls": [
         "https://www.usenix.org/conference/fast28"
       ],
-      "deferredUntil": "2026-12-08T20:04:58.806Z",
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2028,
-          "sources": [
-            "https://www.usenix.org/conference/fast28"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-17T20:04:18.000Z",
+      "proposals": []
     },
     "ICML": {
       "lastCheckedAt": "2026-12-01T20:04:58.806Z",
@@ -500,13 +500,13 @@
       ]
     },
     "ICWSM": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
-      "outcome": "incomplete",
-      "summary": "icwsm.org/2027 home lists Edinburgh only; dates, deadlines, chairs not on the fetched page.",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
+      "outcome": "not_found",
+      "summary": "ICWSM 2027 page shows Edinburgh; no conference dates posted on the page.",
       "checkedUrls": [
         "https://www.icwsm.org/2027/"
       ],
-      "deferredUntil": "2026-12-08T20:04:58.806Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "MICRO": {
@@ -590,25 +590,23 @@
       "proposals": []
     },
     "PODC": {
-      "lastCheckedAt": "2026-11-17T20:05:07.864Z",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
       "outcome": "not_found",
-      "summary": "PODC 2027 site confirms June 21-25 Reykjavik; CFP says watch this space, no deadlines. No change.",
+      "summary": "PODC 2027 page has no deadlines yet ('watch this page').",
       "checkedUrls": [
-        "https://www.podc.org/podc2027/",
-        "https://www.podc.org/podc2027/call-for-papers/"
+        "https://www.podc.org/podc2027/"
       ],
-      "deferredUntil": "2026-12-08T20:05:07.865Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "ACM MM": {
-      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
-      "outcome": "complete",
-      "summary": "2027.acmmm.org confirms Nov 8-12 2027 at AsiaWorld-Expo, Hong Kong; deadlines not yet posted. Updated date/place/link.",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
+      "outcome": "not_found",
+      "summary": "2027 site confirms Nov 8-12 Hong Kong; submission schedule still not posted.",
       "checkedUrls": [
-        "https://2027.acmmm.org/",
-        "https://acmmm.hosting2.acm.org/"
+        "https://2027.acmmm.org/"
       ],
-      "deferredUntil": "2026-12-09T20:04:57.000Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "CoNEXT": {
@@ -644,13 +642,13 @@
       ]
     },
     "IROS": {
-      "lastCheckedAt": "2026-11-17T20:05:07.864Z",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
       "outcome": "not_found",
-      "summary": "IROS 2027 site confirms Sep 27-Oct 1 Florence; no paper deadline or chairs on page. Record deadline remains an estimate. No change.",
+      "summary": "IROS 2027 site confirms Florence, Sep 27-Oct 1 2027; no deadlines. 2028 (Sydney) not researched beyond stored record.",
       "checkedUrls": [
         "https://2027.ieee-iros.org/"
       ],
-      "deferredUntil": "2026-12-08T20:05:07.865Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "ESOP": {
@@ -664,13 +662,13 @@
       "proposals": []
     },
     "TACAS": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
-      "outcome": "incomplete",
-      "summary": "etaps.org/2028 confirms ETAPS Karlsruhe Apr 2-7 2028; no TACAS-specific dates, deadlines or chairs.",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
+      "outcome": "not_found",
+      "summary": "ETAPS 2028 page is a placeholder (Karlsruhe, Apr 2-7); no TACAS deadline.",
       "checkedUrls": [
         "https://etaps.org/2028/"
       ],
-      "deferredUntil": "2026-12-08T20:04:58.806Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "WWW": {
@@ -966,13 +964,13 @@
       "proposals": []
     },
     "CSCW": {
-      "lastCheckedAt": "2026-11-17T20:05:07.864Z",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
       "outcome": "not_found",
-      "summary": "CSCW 2027 site confirms Oct 16-20 Philadelphia; no fixed deadlines or chair names on page. No change.",
+      "summary": "2027 site lists no fixed deadlines (rolling PACM HCI); nothing new.",
       "checkedUrls": [
         "https://cscw.acm.org/2027/"
       ],
-      "deferredUntil": "2026-12-08T20:05:07.865Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "DIS": {
@@ -1055,13 +1053,13 @@
       "proposals": []
     },
     "ESORICS": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
-      "outcome": "incomplete",
-      "summary": "esorics2027.org confirms Vienna, Sep 13-17 2027; no deadlines, notifications, or chairs published yet.",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
+      "outcome": "not_found",
+      "summary": "Site confirms Vienna, Sep 13-17 2027 (main Sep 13-15); no deadlines posted.",
       "checkedUrls": [
         "https://www.esorics2027.org"
       ],
-      "deferredUntil": "2026-12-08T20:04:58.806Z",
+      "deferredUntil": "2026-12-31T20:04:18.000Z",
       "proposals": []
     },
     "FOCS": {
@@ -1656,9 +1654,9 @@
       ]
     },
     "ECIR": {
-      "lastCheckedAt": "2026-11-07T20:00:00.000Z",
+      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
       "outcome": "complete",
-      "summary": "ECIR 2027 dates, venue, full-paper deadline 5 Oct 2026 (abstract 21 Sep) and notification 7 Dec 2026 match the record; general chair role not labeled on page, unchanged.",
+      "summary": "ECIR 2027 page matches stored record (abstract 2026-09-21, paper 2026-10-05, notification 2026-12-07; March 21-25 Southampton).",
       "checkedUrls": [
         "https://www.ecir2027.co.uk/"
       ],
