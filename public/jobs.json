@@ -23328,15 +23328,16 @@
     ],
     "state": "WI",
     "city": "Madison",
-    "deadline": null,
+    "deadline": "2027-01-31",
     "startDate": "2027-08",
     "url": "https://jobs.wisc.edu/jobs/teaching-faculty-computer-sciences-madison-wisconsin-united-states",
     "visaSponsorship": "not-stated",
-    "summary": "Non-tenure-track teaching faculty teaching introductory and advanced undergraduate CS courses, with interest in databases, HCI, ethics, and AI. All areas welcome; the page states no deadline.",
+    "summary": "Non-tenure-track teaching faculty teaching introductory and advanced undergraduate CS courses, with interest in databases, HCI, ethics, and AI. All areas welcome. Full consideration for materials received by 11:59 pm on January 31, 2027; applications accepted until filled, with the posting open through June 30, 2027.",
     "country": "US",
     "source": "crawl",
     "verified": true,
     "addedAt": "2026-12-11",
-    "lastSeenAt": "2026-12-11"
+    "lastSeenAt": "2026-12-11",
+    "rolling": true
   }
 ]
