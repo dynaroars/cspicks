@@ -285,45 +285,43 @@
       "proposals": []
     },
     "AAAI": {
-      "lastCheckedAt": "2026-11-19T20:05:00.000Z",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
       "outcome": "not_found",
-      "summary": "Official series page lists only AAAI-27 (Montreal, Feb 16-23, 2027); AAAI-28 not announced. 2028 placeholder unchanged.",
+      "summary": "AAAI series page lists only AAAI-27; no AAAI-28 announcement.",
       "checkedUrls": [
         "https://aaai.org/conference/aaai/"
       ],
-      "deferredUntil": "2026-12-10T20:05:00.000Z",
+      "deferredUntil": "2027-01-02T20:04:39.000Z",
       "proposals": []
     },
     "ASPLOS": {
-      "lastCheckedAt": "2026-11-19T20:05:00.000Z",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
       "outcome": "not_found",
-      "summary": "ASPLOS 2027 CFP confirms existing cycle deadlines/author response/notification; ASPLOS 2028 not announced. No change.",
+      "summary": "ASPLOS site lists only 2027; no 2028 announcement.",
       "checkedUrls": [
-        "https://www.asplos-conference.org/",
-        "https://www.asplos-conference.org/asplos2027/",
-        "https://www.asplos-conference.org/asplos2027/cfp/"
+        "https://www.asplos-conference.org/"
       ],
-      "deferredUntil": "2026-12-10T20:05:00.000Z",
+      "deferredUntil": "2027-01-02T20:04:39.000Z",
       "proposals": []
     },
     "CAV": {
-      "lastCheckedAt": "2026-11-19T20:05:00.000Z",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
       "outcome": "not_found",
-      "summary": "CAV 2027 page confirms July 19-23, Amsterdam, deadline 2027-01-20, response Apr 5-8, notification Apr 23; CAV 2028 not announced. No change. i-cav.org redirected to an unverified cloudfront host, not followed.",
+      "summary": "conferences.i-cav.org/2028/ returns 404; no 2028 edition page.",
       "checkedUrls": [
-        "https://conferences.i-cav.org/2027/"
+        "https://conferences.i-cav.org/2028/"
       ],
-      "deferredUntil": "2026-12-10T20:05:00.000Z",
+      "deferredUntil": "2027-01-02T20:04:39.000Z",
       "proposals": []
     },
     "CCS": {
-      "lastCheckedAt": "2026-11-19T20:05:00.000Z",
-      "outcome": "not_found",
-      "summary": "CCS 2027 page (Atlanta, Oct 11-15, 2027) says Coming Soon; no deadlines published. CFP URL guess returned 404. CCS 2028 not announced. No change.",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
+      "outcome": "incomplete",
+      "summary": "CCS 2027 page confirms Oct 11-15, 2027, Atlanta, \"Coming Soon\"; no deadlines. 2028 not announced.",
       "checkedUrls": [
         "https://www.sigsac.org/ccs/CCS2027/"
       ],
-      "deferredUntil": "2026-12-10T20:05:00.000Z",
+      "deferredUntil": "2026-12-19T20:04:39.000Z",
       "proposals": []
     },
     "CHI": {
@@ -337,15 +335,24 @@
       "proposals": []
     },
     "CVPR": {
-      "lastCheckedAt": "2026-11-19T20:05:00.000Z",
-      "outcome": "not_found",
-      "summary": "CVPR 2027 dates page confirms registration Nov 10, paper Nov 16, rebuttal Feb 1, decisions Feb 25, 2027; Seattle Jun 20-25. CVPR 2028/2029 edition sites not announced. No change.",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
+      "outcome": "complete",
+      "summary": "CFP page confirms 2027 deadlines (AoE); added deadlineTime AoE. Home page says June 20-24 but record says June 20-25: unresolved. No 2028 page.",
       "checkedUrls": [
-        "https://cvpr.thecvf.com/Conferences/2027",
-        "https://cvpr.thecvf.com/Conferences/2027/Dates"
+        "https://cvpr.thecvf.com/",
+        "https://cvpr.thecvf.com/Conferences/2027/CallForPapers",
+        "https://cvpr.thecvf.com/Conferences/2028"
       ],
-      "deferredUntil": "2026-12-10T20:05:00.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://cvpr.thecvf.com/Conferences/2027/CallForPapers"
+          ]
+        }
+      ]
     },
     "EuroSys": {
       "lastCheckedAt": "2026-11-22T20:05:09.000Z",
@@ -1409,13 +1416,14 @@
       "proposals": []
     },
     "SDM": {
-      "lastCheckedAt": "2026-11-19T20:05:00.000Z",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
       "outcome": "not_found",
-      "summary": "SIAM SDM page blocked (HTTP 403); site search shows only SDM26 (Nov 19-20, 2026, Salt Lake City). No SDM27 page found; no change.",
+      "summary": "SIAM site returned 403 to fetch; SDM27 not verifiable this run.",
       "checkedUrls": [
-        "https://www.siam.org/conferences-events/siam-conferences/sdm26/"
+        "https://www.siam.org/conferences-events/siam-conferences/",
+        "https://www.siam.org/conferences-events/siam-conferences/sdm27/"
       ],
-      "deferredUntil": "2026-12-10T20:05:00.000Z",
+      "deferredUntil": "2027-01-02T20:04:39.000Z",
       "proposals": []
     },
     "SEAMS": {
@@ -1461,19 +1469,22 @@
       "proposals": []
     },
     "SAT": {
-      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
-      "outcome": "incomplete",
-      "summary": "SAT 2027 site: Jul 5-9 Barcelona; abstract Feb 15, paper Feb 22 2027 (AoE). Notification and chairs not stated; record left verified=false.",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
+      "outcome": "complete",
+      "summary": "SAT 2027 dates page: AoE deadlines match; added author response Apr 12-13, notification Apr 20, program chairs; conference chairs noted (no general chair role). verified=true.",
       "checkedUrls": [
-        "https://satisfiability.org/SAT27/"
+        "https://satisfiability.org/SAT27/",
+        "https://satisfiability.org/SAT27/pages/dates.html",
+        "https://satisfiability.org/SAT27/pages/committees.html"
       ],
-      "deferredUntil": "2026-12-10T20:10:00.000Z",
+      "deferredUntil": null,
       "proposals": [
         {
           "action": "update",
           "year": 2027,
           "sources": [
-            "https://satisfiability.org/SAT27/"
+            "https://satisfiability.org/SAT27/pages/dates.html",
+            "https://satisfiability.org/SAT27/pages/committees.html"
           ]
         }
       ]
@@ -1664,9 +1675,9 @@
       "proposals": []
     },
     "ECOOP": {
-      "lastCheckedAt": "2026-11-07T20:00:00.000Z",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
       "outcome": "complete",
-      "summary": "ECOOP 2027 Turin, Jun 28-Jul 2; round 1 (Nov 19 2026, response Jan 11-15, notification Jan 28) and round 2 (Feb 11, response Mar 22-26, notification Apr 8) match the record.",
+      "summary": "ECOOP 2027 home page matches dates, round 1 response/notification, round 2 deadline and response; round 2 notification not listed on home page.",
       "checkedUrls": [
         "https://2027.ecoop.org/"
       ],
@@ -1674,24 +1685,23 @@
       "proposals": []
     },
     "Eurocrypt": {
-      "lastCheckedAt": "2026-11-07T20:00:00.000Z",
-      "outcome": "complete",
-      "summary": "Eurocrypt 2027 Eindhoven, Apr 11-15; deadline Sep 17 2026, rebuttal Nov 30-Dec 5, notification Jan 18 2027 match the record.",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
+      "outcome": "incomplete",
+      "summary": "eurocrypt.iacr.org/2027 returned 403; existing data unverified this run.",
       "checkedUrls": [
         "https://eurocrypt.iacr.org/2027/"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2026-12-19T20:04:39.000Z",
       "proposals": []
     },
     "Eurographics": {
-      "lastCheckedAt": "2026-11-07T20:00:00.000Z",
-      "outcome": "not_found",
-      "summary": "Official site eg.github.io returned 404 and eg2027.github.io returned 404; record left unchanged and unverified this run.",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
+      "outcome": "incomplete",
+      "summary": "eg.github.io returned 404 this run; existing 2027 data unverified.",
       "checkedUrls": [
-        "https://eg.github.io/",
-        "https://eg2027.github.io/"
+        "https://eg.github.io/"
       ],
-      "deferredUntil": "2026-11-28T20:00:00.000Z",
+      "deferredUntil": "2026-12-19T20:04:39.000Z",
       "proposals": []
     },
     "FC": {
@@ -1714,13 +1724,13 @@
       ]
     },
     "FormaliSE": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "incomplete",
-      "summary": "FormaliSE 2027: dates, Dublin, research paper deadline 2026-11-06 and notification 2027-01-11 confirmed. Abstract deadline 2026-10-30 not stated on the page; chair names not shown (emails only). No change.",
+      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
+      "outcome": "complete",
+      "summary": "FormaliSE 2027 home page matches dates, place and notification Jan 11 2027; chairs present but obfuscated, left as is.",
       "checkedUrls": [
         "https://2027.formalise.org/"
       ],
-      "deferredUntil": "2026-11-15T20:04:52.954Z",
+      "deferredUntil": null,
       "proposals": []
     },
     "FPGA": {

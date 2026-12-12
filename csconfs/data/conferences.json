@@ -4001,7 +4001,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": "Deva Ramanan, Arun Ross"
+    "generalChair": "Deva Ramanan, Arun Ross",
+    "deadlineTime": "AoE"
   },
   {
     "name": "CVPR",
@@ -53000,15 +53001,16 @@
     "place": "Barcelona, Spain",
     "abstractDeadline": "2027-02-15",
     "deadline": "2027-02-22",
-    "rebuttalDate": null,
-    "notificationDate": null,
-    "programChair": null,
+    "rebuttalDate": "2027-04-12–2027-04-13",
+    "notificationDate": "2027-04-20",
+    "programChair": "Carlos Ansótegui, Shaowei Cai",
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": false,
+    "verified": true,
     "generalChair": null,
-    "deadlineTime": "AoE"
+    "deadlineTime": "AoE",
+    "note": "Conference Chairs: Chu-Min Li, Felip Manyà (no general chair role listed)."
   },
   {
     "name": "SAT",
