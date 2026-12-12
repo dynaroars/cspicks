@@ -50,3 +50,5 @@ playwright-report/
 
 # Crawl/audit evidence belongs in the PR or commit message, not in the repo
 docs/data-sweep*
+
+.playwright-mcp/
