@@ -7566,5 +7566,38 @@
     "featured": false,
     "lastVerifiedAt": "2026-11-22",
     "addedAt": "2026-11-22"
+  },
+  {
+    "id": "nsf-expeditions",
+    "name": "NSF Expeditions in Computing",
+    "shortName": "NSF Expeditions",
+    "sponsor": "National Science Foundation (NSF - CISE)",
+    "sponsorCategory": "Government",
+    "targetAudience": [
+      "Faculty",
+      "Postdocs",
+      "PhD Students"
+    ],
+    "whoFor": "Large, multidisciplinary research teams pursuing ambitious, long-term foundational computing research",
+    "deadline": "July 27, 2027 (Full proposal; fourth Tuesday in July annually thereafter; NSF 26-525)",
+    "deadlineMonth": 7,
+    "amount": "Up to $15,000,000 over 7 years (up to $60,000,000 total per competition)",
+    "summary": "NSF CISE's flagship center-scale program supporting large, multidisciplinary teams pursuing transformative, long-term foundational research agendas in computing, information science, and engineering.",
+    "eligibility": [
+      "Consult NSF 26-525 and the NSF PAPPG for institutional and PI eligibility requirements",
+      "An individual may participate in at most one preliminary and, if invited, one full NSF Expeditions proposal per competition"
+    ],
+    "topics": [
+      "AI/ML",
+      "Systems",
+      "Theory",
+      "Robotics",
+      "Networking",
+      "Architecture"
+    ],
+    "url": "https://www.nsf.gov/funding/opportunities/expeditions-expeditions-computing",
+    "featured": true,
+    "addedAt": "2026-12-12",
+    "lastVerifiedAt": "2026-12-12"
   }
 ]
