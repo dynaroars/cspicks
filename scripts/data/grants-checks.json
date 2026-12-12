@@ -238,9 +238,9 @@
       "deferredUntil": "2026-12-07T12:00:00.000Z"
     },
     "lbnl-alvarez-hopper-fellowship": {
-      "lastCheckedAt": "2026-11-07T12:00:00.000Z",
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
       "outcome": "verified",
-      "summary": "Page (edited 2026-09-03) matches entry: no deadline stated, competitive salary, 2-year term, PhD within 3 years.",
+      "summary": "Page states no deadline; eligibility and package unchanged.",
       "checkedUrls": [
         "https://cs.lbl.gov/work/fellowships/alvarez-fellowship/"
       ],
@@ -930,6 +930,259 @@
         "https://sigbed.org/awards/"
       ],
       "deferredUntil": "2027-01-08T23:10:00.000Z"
+    },
+    "anthropic-fellows-program": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page still says apply by Oct 30 for January cohort; weekly stipend now 4,615 USD (updated).",
+      "checkedUrls": [
+        "https://job-boards.greenhouse.io/anthropic/jobs/5183044008"
+      ],
+      "deferredUntil": null
+    },
+    "sigbed-paul-caspi-dissertation": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "2026 call unchanged (July 5, 2026; $2,000); no 2027 call yet.",
+      "checkedUrls": [
+        "https://sigbed.org/2026/05/22/paul-caspi-dissertation-award-2026/"
+      ],
+      "deferredUntil": null
+    },
+    "royal-society-milner-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Nominations open Nov 30, 2026; close Feb 19, 2027 (updated).",
+      "checkedUrls": [
+        "https://royalsociety.org/medals-and-prizes/milner-award/"
+      ],
+      "deferredUntil": null
+    },
+    "nasa-epscor-research-r3": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "R3 latest listed Feb 26, 2025; RID FY2026 TBD; no new solicitation.",
+      "checkedUrls": [
+        "https://www.nasa.gov/learning-resources/established-program-to-stimulate-competitive-research/epscor-award-announcements/"
+      ],
+      "deferredUntil": null
+    },
+    "institute-for-research-software-fellowship": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Key dates match (closed Oct 5; shortlist Nov 3; selection Nov 12; announcement Dec 9, 2026).",
+      "checkedUrls": [
+        "https://www.software.ac.uk/apply-fellowship-programme"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-satc": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 25-515 current; last-Monday Jan/Sep target dates and award caps match.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/nsf-satc-us-national-science-foundation-security-privacy-trust/nsf25-515/solicitation"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-future-core": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 25-543 target dates Feb 4 and Sep 9, 2027; caps match.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-shf": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed via the Future CoRe landing page (NSF 25-543 dates and caps).",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-algorithmic-foundations": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Future CoRe 2027 target dates and caps confirmed.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-pose": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 26-506 current; Mar 2 and Sep 7, 2027 per first-Tuesday rule; track caps match.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/pesose-pathways-enable-secure-open-source-ecosystems/nsf26-506/solicitation"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigai-autonomous-agents-research-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Nominations due Dec 5, 2026; winner announced Feb 1, 2027; prize amount still not stated.",
+      "checkedUrls": [
+        "https://sigai.acm.org/main/autonomous-agents-research-award/"
+      ],
+      "deferredUntil": null
+    },
+    "bwf-casi-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "LOI Aug 14, 2026; full proposal Jan 11, 2027 (invited); $560,000 over 5 years; not open to new applicants.",
+      "checkedUrls": [
+        "https://www.bwfund.org/grants/interfaces-in-science/career-awards-at-the-scientific-interface/"
+      ],
+      "deferredUntil": null
+    },
+    "doe-genesis-mission-graduate-fellowship-pilot": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "LOI Nov 9, 2026 and application Jan 12, 2027 confirmed; award amounts not on this page.",
+      "checkedUrls": [
+        "https://science.osti.gov/ascr/Funding-Opportunities"
+      ],
+      "deferredUntil": null
+    },
+    "doe-ascr-open-foa": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "DE-FOA-0003665 open until Sep 30, 2027 confirmed; panel dates not re-read.",
+      "checkedUrls": [
+        "https://science.osti.gov/ascr/Funding-Opportunities"
+      ],
+      "deferredUntil": null
+    },
+    "ieee-tcde-rising-star-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page lists Feb 6, 2027 deadline (one stale Feb 7, 2026 line elsewhere on the page); plaque only.",
+      "checkedUrls": [
+        "https://tc.computer.org/tcde/awards/"
+      ],
+      "deferredUntil": null
+    },
+    "darpa-disruptioneering": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Liquid Surge DARPA-PA-25-07-05 still the only open one: abstract Nov 3, proposal Dec 14, 2026.",
+      "checkedUrls": [
+        "https://www.darpa.mil/research/opportunities/disruptioneering"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-reu-sites": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 23-601, next deadline Aug 18, 2027, ~175 new Sites/yr confirmed.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/reu-research-experiences-undergraduates"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-epscor-e-rise": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 25-522; Aug 10, 2027; up to $8M over 4 years confirmed.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/e-rise-epscor-research-infrastructure-improvement-program-epscor"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-career": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 22-586 deadline July 28, 2027 confirmed; $400,000 minimum not restated on the landing page.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program"
+      ],
+      "deferredUntil": null
+    },
+    "ieee-cs-mcdowell-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "computer.org returns 403 (CloudFront) to WebFetch and headless Chromium.",
+      "checkedUrls": [
+        "https://www.computer.org/volunteering/awards/mcdowell"
+      ],
+      "deferredUntil": "2027-02-10T23:30:00.000Z"
+    },
+    "ieee-cs-harry-goode-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "computer.org returns 403 (CloudFront) to WebFetch.",
+      "checkedUrls": [
+        "https://www.computer.org/volunteering/awards/goode"
+      ],
+      "deferredUntil": "2027-02-10T23:30:00.000Z"
+    },
+    "ieee-cs-mary-keller-education-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "computer.org returns 403 (CloudFront) to WebFetch.",
+      "checkedUrls": [
+        "https://www.computer.org/volunteering/awards/cse-undergrad-teaching"
+      ],
+      "deferredUntil": "2027-02-10T23:30:00.000Z"
+    },
+    "ieee-tchpc-early-career-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "computer.org returns 403 to WebFetch.",
+      "checkedUrls": [
+        "https://www.computer.org/ieee-cs-tchpc-early-career-researchers-award-for-excellence-in-high-performance-computing-2026"
+      ],
+      "deferredUntil": "2027-02-10T23:30:00.000Z"
+    },
+    "acm-ieee-eckert-mauchly-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "awards.acm.org 403 (Cloudflare) to WebFetch and headless Chromium.",
+      "checkedUrls": [
+        "https://awards.acm.org/eckert-mauchly"
+      ],
+      "deferredUntil": "2027-02-10T23:30:00.000Z"
+    },
+    "nasa-early-stage-innovations": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "NSPIRES returned 503 to WebFetch and 502 to headless Chromium.",
+      "checkedUrls": [
+        "https://nspires.nasaprs.com/external/solicitations/summary.do?solNum=NNH26ZTR001N-26ESI_B2"
+      ],
+      "deferredUntil": "2027-02-10T23:30:00.000Z"
+    },
+    "sigaccess-sigchi-hanson-early-career-award": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "The cited Submittable URL now serves a generic SIGCHI page; sigaccess.org/awards shows no 2027 call details.",
+      "checkedUrls": [
+        "https://sigchi.submittable.com/submit/366181/call-for-nominations-for-2027-sigaccess-sigchi-vicki-l-hanson-award",
+        "https://www.sigaccess.org/awards/"
+      ],
+      "deferredUntil": "2027-01-11T23:30:00.000Z"
+    },
+    "dod-depscor-capacity-building-2026": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "Grants.gov listing shows only the Apr 5, 2027 close; white-paper date and stages not on the page.",
+      "checkedUrls": [
+        "https://simpler.grants.gov/opportunity/86ea6263-7d76-4576-961b-68f7388bf810"
+      ],
+      "deferredUntil": "2027-01-11T23:30:00.000Z"
+    },
+    "nih-idea-cobre": {
+      "lastCheckedAt": "2026-12-12T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "NIGMS COBRE page names PAR-27-054/055 but lists no due dates or amounts.",
+      "checkedUrls": [
+        "https://nigms.nih.gov/Research/DRCB/IDeA/Pages/COBRE"
+      ],
+      "deferredUntil": "2027-01-11T23:30:00.000Z"
     }
   }
 }
