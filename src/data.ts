@@ -46,20 +46,44 @@ export function loadData(): Promise<RawData> {
   return dataPromise;
 }
 
+const CSRANKINGS_MIRROR_BASE = '/csrankings';
+const CSRANKINGS_UPSTREAM_BASE = 'https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages';
+
+async function fetchCsrankingsCsv<T>(
+  filename: string,
+  options: { dropMalformedRows?: boolean, requiredColumns?: string[] } = {}
+): Promise<T[]> {
+  // Prefer the same-origin mirror shipped with the site (reuses HTTP/2 connection, avoids
+  // raw.githubusercontent.com drops/blocks on mobile); fall back seamlessly to upstream in dev/e2e.
+  if (typeof window !== 'undefined') {
+    try {
+      const mirrorUrl = `${CSRANKINGS_MIRROR_BASE}/${filename}`;
+      const response = await fetch(mirrorUrl);
+      const contentType = response.headers.get('content-type') || '';
+      if (response.ok && !contentType.includes('text/html')) {
+        return await parseCsvText<T>(await response.text(), mirrorUrl, options);
+      }
+    } catch {
+      // Fall through to upstream.
+    }
+  }
+  return fetchCsv<T>(`${CSRANKINGS_UPSTREAM_BASE}/${filename}`, options);
+}
+
 async function loadDataFromSources(): Promise<RawData> {
-  const optionalCsv = <T>(url: string): Promise<T[]> => fetchCsv<T>(url, { dropMalformedRows: true }).catch(error => {
-    console.warn(`Optional CSRankings metadata unavailable: ${url}`, error);
+  const optionalCsv = <T>(filename: string): Promise<T[]> => fetchCsrankingsCsv<T>(filename, { dropMalformedRows: true }).catch(error => {
+    console.warn(`Optional CSRankings metadata unavailable: ${filename}`, error);
     return [] as T[];
   });
   const [csrankings, authorInfo, institutions, turingWinners, acmFellows, countries, dblpAliases, nameChanges] = await Promise.all([
-    fetchCsv<CsrankingsFacultyRow>('https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/csrankings.csv', { requiredColumns: ['name', 'affiliation'] }),
-    fetchCsv<PublicationRow>('https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/generated-author-info.csv', { requiredColumns: ['name', 'area', 'year', 'count', 'adjustedcount'] }),
-    fetchCsv<InstitutionRow>('https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/institutions.csv', { requiredColumns: ['institution', 'region', 'countryabbrv'] }),
-    optionalCsv<HonorRow>('https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/turing.csv'),
-    optionalCsv<HonorRow>('https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/acm-fellows.csv'),
-    optionalCsv<CountryRow>('https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/countries.csv'),
-    optionalCsv<DblpAliasRow>('https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/dblp-aliases.csv'),
-    optionalCsv<NameChangeRow>('https://raw.githubusercontent.com/emeryberger/CSrankings/gh-pages/name-changes.csv')
+    fetchCsrankingsCsv<CsrankingsFacultyRow>('csrankings.csv', { requiredColumns: ['name', 'affiliation'] }),
+    fetchCsrankingsCsv<PublicationRow>('generated-author-info.csv', { requiredColumns: ['name', 'area', 'year', 'count', 'adjustedcount'] }),
+    fetchCsrankingsCsv<InstitutionRow>('institutions.csv', { requiredColumns: ['institution', 'region', 'countryabbrv'] }),
+    optionalCsv<HonorRow>('turing.csv'),
+    optionalCsv<HonorRow>('acm-fellows.csv'),
+    optionalCsv<CountryRow>('countries.csv'),
+    optionalCsv<DblpAliasRow>('dblp-aliases.csv'),
+    optionalCsv<NameChangeRow>('name-changes.csv')
   ]);
 
   const professors: Record<string, Professor> = {};
@@ -582,42 +606,119 @@ export function filterByYears(
 // Required inputs reject on any parse error. Optional upstream metadata passes
 // dropMalformedRows so one stray quote (e.g. a quoted nickname in
 // dblp-aliases.csv) costs that row, not the whole file.
-export async function fetchCsv<T = Record<string, string>>(
-  url: string,
-  { dropMalformedRows = false, requiredColumns = [] }: { dropMalformedRows?: boolean, requiredColumns?: string[] } = {}
-): Promise<T[]> {
-  const response = await fetchWithRetry(url);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch CSV (${response.status}) from ${url}`);
+interface CsvWorkerResponse {
+  id: number;
+  data?: unknown[];
+  errors?: Papa.ParseError[];
+  fields?: string[];
+  error?: string;
+}
+
+let csvWorker: Worker | null = null;
+let csvWorkerUnavailable = false;
+let csvWorkerNextId = 1;
+const csvWorkerPending = new Map<number, { resolve: (res: CsvWorkerResponse) => void; reject: (err: Error) => void }>();
+
+function getCsvWorker(): Worker | null {
+  if (csvWorkerUnavailable || typeof Worker === 'undefined') return null;
+  if (!csvWorker) {
+    try {
+      csvWorker = new Worker(new URL('./csv-worker.ts', import.meta.url), { type: 'module' });
+      csvWorker.onmessage = (event: MessageEvent<CsvWorkerResponse>) => {
+        const pending = csvWorkerPending.get(event.data.id);
+        if (!pending) return;
+        csvWorkerPending.delete(event.data.id);
+        if (event.data.error) pending.reject(new Error(event.data.error));
+        else pending.resolve(event.data);
+      };
+      csvWorker.onerror = () => {
+        csvWorkerUnavailable = true;
+        csvWorker?.terminate();
+        csvWorker = null;
+        for (const pending of csvWorkerPending.values()) {
+          pending.reject(new Error('CSV worker failed'));
+        }
+        csvWorkerPending.clear();
+      };
+    } catch {
+      csvWorkerUnavailable = true;
+      return null;
+    }
   }
-  const text = await response.text();
+  return csvWorker;
+}
+
+function finalizeCsvResults<T>(
+  url: string,
+  data: T[],
+  errors: Papa.ParseError[] | undefined,
+  fields: string[] | undefined,
+  { dropMalformedRows = false, requiredColumns = [] }: { dropMalformedRows?: boolean, requiredColumns?: string[] }
+): T[] {
+  // A renamed upstream column would otherwise drop every row silently and leave the page empty.
+  const missing = requiredColumns.filter(column => !fields?.includes(column));
+  if (missing.length) {
+    throw new Error(`CSV from ${url} is missing column(s): ${missing.join(', ')}`);
+  }
+  if (errors?.length) {
+    if (!dropMalformedRows) {
+      throw new Error(`Failed to parse CSV from ${url}: ${errors[0]!.message}`);
+    }
+    const badRows = new Set(errors.map(error => error.row));
+    console.warn(`Dropped ${badRows.size} malformed row(s) from ${url}: ${errors[0]!.message}`);
+    return data.filter((_, index) => !badRows.has(index));
+  }
+  return data;
+}
+
+async function parseCsvText<T = Record<string, string>>(
+  text: string,
+  url: string,
+  options: { dropMalformedRows?: boolean, requiredColumns?: string[] } = {}
+): Promise<T[]> {
+  const worker = getCsvWorker();
+  if (worker) {
+    try {
+      const id = csvWorkerNextId++;
+      const res = await new Promise<CsvWorkerResponse>((resolve, reject) => {
+        csvWorkerPending.set(id, { resolve, reject });
+        worker.postMessage({ id, text });
+      });
+      return finalizeCsvResults<T>(url, (res.data || []) as T[], res.errors, res.fields, options);
+    } catch (error) {
+      if (error instanceof Error && (error.message.startsWith('CSV from ') || error.message.startsWith('Failed to parse CSV'))) {
+        throw error;
+      }
+      // Worker failed to run; fall back to main-thread parse.
+    }
+  }
   return new Promise((resolve, reject) => {
     Papa.parse<T>(text, {
       header: true,
       skipEmptyLines: true,
       comments: "#",
       complete: (results) => {
-        // A renamed upstream column would otherwise drop every row silently and leave the page empty.
-        const missing = requiredColumns.filter(column => !results.meta.fields?.includes(column));
-        if (missing.length) {
-          reject(new Error(`CSV from ${url} is missing column(s): ${missing.join(', ')}`));
-          return;
+        try {
+          resolve(finalizeCsvResults<T>(url, results.data, results.errors, results.meta.fields, options));
+        } catch (err) {
+          reject(err);
         }
-        if (results.errors?.length) {
-          if (!dropMalformedRows) {
-            reject(new Error(`Failed to parse CSV from ${url}: ${results.errors[0]!.message}`));
-            return;
-          }
-          const badRows = new Set(results.errors.map(error => error.row));
-          console.warn(`Dropped ${badRows.size} malformed row(s) from ${url}: ${results.errors[0]!.message}`);
-          resolve(results.data.filter((_, index) => !badRows.has(index)));
-          return;
-        }
-        resolve(results.data);
       },
       error: reject
     });
   });
+}
+
+export async function fetchCsv<T = Record<string, string>>(
+  url: string,
+  options: { dropMalformedRows?: boolean, requiredColumns?: string[] } = {}
+): Promise<T[]> {
+  const response = await fetchWithRetry(url);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch CSV (${response.status}) from ${url}`);
+  }
+  const text = await response.text();
+  return parseCsvText<T>(text, url, options);
 }
 
 // Discards 1-year affiliations if the professor has a longer (2+ year)

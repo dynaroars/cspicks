@@ -29,6 +29,8 @@ const MAIN_KEYWORD_SPECS: KeywordSpec[] = [
 let rawData: RawData | null = null;
 let appData: FilteredData = { professors: {}, schools: {} };
 let priorAppData: FilteredData = { professors: {}, schools: {} };
+let priorAppDataDirty = true;
+let analysisInitialized = false;
 let filters: FilterController = null!;
 let selectedAnalysisTarget: AnalysisTarget | null = null;
 let nsfData: NsfDataset | null = null;
@@ -110,7 +112,7 @@ async function init() {
 
   initComparison({
     get appData() { return appData; },
-    get priorAppData() { return priorAppData; },
+    get priorAppData() { return getPriorAppData(); },
     resolveTarget: resolveAnalysisTarget
   });
   let cachedSearchKey = '';
@@ -159,16 +161,31 @@ async function init() {
     await filters.ready();
 
     appData = filters.apply(rawData);
-    updatePriorData();
-    renderSearchExamples();
-    await initAnalysis(rawData, filters);
+    priorAppDataDirty = true;
 
     const searchInput = document.querySelector<HTMLInputElement>('#main-search')!;
     searchInput.placeholder = "Search professors, universities, areas (e.g., graphics), or conferences (e.g., PLDI)";
     searchInput.disabled = false;
 
-    applyQueryFromLocation();
-    if (!new URLSearchParams(location.search).has('q') && isDiscoveries) discoveriesApi?.scrollToHashDiscovery();
+    if (isDiscoveries) {
+      ensureAnalysisInit();
+      renderSearchExamples();
+      applyQueryFromLocation();
+      if (!new URLSearchParams(location.search).has('q')) discoveriesApi?.scrollToHashDiscovery();
+    } else {
+      // Unlock search and render the initial view before running the second full-dataset
+      // pass (priorAppData / discovery examples) and analysis setup on mobile.
+      applyQueryFromLocation();
+      const deferWork = () => {
+        ensureAnalysisInit();
+        renderSearchExamples();
+      };
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(deferWork, { timeout: 300 });
+      } else {
+        setTimeout(deferWork, 0);
+      }
+    }
 
     focusSearchOnLoad(searchInput);
   } catch (err) {
@@ -338,7 +355,7 @@ function refreshData() {
   const expandedCards = saveExpandedCards();
 
   appData = filters.apply(rawData);
-  updatePriorData();
+  priorAppDataDirty = true;
   renderSearchExamples();
 
   // Re-run current search
@@ -349,7 +366,7 @@ function refreshData() {
     showLandingState();
   }
 
-  refreshAnalysis();
+  if (analysisInitialized) refreshAnalysis();
 
   // Restore expanded state immediately
   requestAnimationFrame(() => {
@@ -357,9 +374,18 @@ function refreshData() {
   });
 }
 
-function updatePriorData() {
-  if (!rawData) return;
-  priorAppData = filters.applyPrior(rawData);
+function getPriorAppData(): FilteredData {
+  if (priorAppDataDirty && rawData) {
+    priorAppData = filters.applyPrior(rawData);
+    priorAppDataDirty = false;
+  }
+  return priorAppData;
+}
+
+function ensureAnalysisInit() {
+  if (analysisInitialized || !rawData) return;
+  analysisInitialized = true;
+  initAnalysis(rawData, filters);
 }
 
 function setupSearch() {
@@ -451,8 +477,9 @@ function setupSearch() {
 
 function discoveryExampleItems() {
   const examples: SearchExample[] = [];
-  const insights = calculateDiscoveryInsights(appData, priorAppData);
-  const subfields = calculateSubfieldDiscoveries(appData, priorAppData);
+  const prior = getPriorAppData();
+  const insights = calculateDiscoveryInsights(appData, prior);
+  const subfields = calculateSubfieldDiscoveries(appData, prior);
   const short = (name: string) => getInstitutionShortName(name);
   const discoveryHref = (cardId: string) => {
     const params = filters.toParams();
@@ -590,9 +617,10 @@ function resolveAnalysisTarget(query: string): AnalysisTarget | null {
 }
 
 function displayIntegratedAnalysis(target: AnalysisTarget | null) {
+  if (target) ensureAnalysisInit();
   selectedAnalysisTarget = target ? { type: target.type, name: target.name } : null;
   document.body.classList.toggle('has-analysis-target', Boolean(target));
-  setAnalysisTarget(selectedAnalysisTarget);
+  if (analysisInitialized) setAnalysisTarget(selectedAnalysisTarget);
 }
 
 function updateIntegratedAnalysis(query: string) {

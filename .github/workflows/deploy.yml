@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Daily rebuild so the same-origin /csrankings/ CSV mirror stays fresh.
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -35,6 +38,8 @@ jobs:
       # e2e serves fixtures for the data files routines edit (test/fixtures/), so data PRs can't break it.
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: npm run sync:csrankings-mirror
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
