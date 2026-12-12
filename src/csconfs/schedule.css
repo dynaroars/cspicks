@@ -3,7 +3,8 @@
 .csconfs-results-container { width: 100%; margin: 0 auto 4rem; }
 .csconfs-status { min-height: 1.5rem; margin: 1.25rem 0 .8rem; color: var(--text-secondary); font-size: .92rem; }
 .csconfs-results { display: grid; gap: 1rem; }
-.schedule-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 38%); gap: 1.5rem; padding: 1.3rem 1.4rem; }
+.schedule-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 38%); gap: 1.5rem; padding: 1.3rem 1.4rem; content-visibility: auto; contain-intrinsic-size: auto 150px; }
+.schedule-card:has(.result-actions[open]) { z-index: 31; content-visibility: visible; }
 .schedule-card-main { min-width: 0; }
 .schedule-card-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
 .schedule-card-title-row h2 { margin: 0; font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; line-height: 1.25; }

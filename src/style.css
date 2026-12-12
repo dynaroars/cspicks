@@ -1240,10 +1240,11 @@ button.card-header {
   position: relative; padding: 1.1rem 1rem; border-radius: var(--radius-md);
   box-shadow: 0 0 0 0.5px var(--border-color);
   background: transparent; transition: background-color .2s ease;
+  content-visibility: auto; contain-intrinsic-size: auto 150px;
 }
 .opportunity-card:hover { background: color-mix(in srgb, var(--hover-bg) 42%, transparent); }
 .opportunity-card.is-highlighted { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--hover-bg); }
-.opportunity-card:has(.result-actions[open]) { z-index: 31; }
+.opportunity-card:has(.result-actions[open]) { z-index: 31; content-visibility: visible; }
 .opportunity-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
 .opportunity-title { flex: 1; min-width: 0; margin: 0; font-family: var(--font-heading); font-size: 1.18rem; font-weight: 700; line-height: 1.3; }
 .opportunity-title a { color: var(--text-primary); text-decoration: none; }
