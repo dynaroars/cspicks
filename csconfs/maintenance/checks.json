@@ -88,9 +88,9 @@
       "proposals": []
     },
     "HotOS": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
       "outcome": "complete",
-      "summary": "HotOS 2027 page confirms May 24-26 2027, Burghausen, deadline 2027-02-01 and notification 2027-04-09. No change; chairs not named on page.",
+      "summary": "HotOS XXI page matches the record (May 24-26, 2027, Burghausen; deadline 2027-02-01; notification 2027-04-09).",
       "checkedUrls": [
         "https://sigops.org/s/conferences/hotos/2027/"
       ],
@@ -275,13 +275,14 @@
       "proposals": []
     },
     "WACV": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "incomplete",
-      "summary": "wacv.thecvf.com confirms WACV 2027 dates/place; no WACV 2028 info or dates; no 2027 data change needed.",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
+      "outcome": "not_found",
+      "summary": "WACV 2027 pages match the record (Jan 4-8, 2027); the site lists no 2028 edition or call yet.",
       "checkedUrls": [
-        "https://wacv.thecvf.com/"
+        "https://wacv.thecvf.com/",
+        "https://wacv.thecvf.com/Conferences/2027/index.html"
       ],
-      "deferredUntil": "2026-12-12T20:04:40.000Z",
+      "deferredUntil": "2027-01-03T20:05:29.918Z",
       "proposals": []
     },
     "AAAI": {
@@ -385,13 +386,14 @@
       "proposals": []
     },
     "IJCAI": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "incomplete",
-      "summary": "ijcai.org confirms 2027 dates/places only; no 2027 deadlines, nothing for 2028-2030 (announced at preceding conference).",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
+      "outcome": "not_found",
+      "summary": "ijcai.org future conferences names only chairs for 2028, 2029 and 2030; hosts, dates and deadlines unannounced. IJCAI-27 (Kyoto/Hengqin) unchanged.",
       "checkedUrls": [
-        "https://www.ijcai.org/"
+        "https://www.ijcai.org/",
+        "https://ijcai.org/future_conferences/"
       ],
-      "deferredUntil": "2026-12-12T20:04:40.000Z",
+      "deferredUntil": "2027-01-03T20:05:29.918Z",
       "proposals": []
     },
     "ISSTA": {
@@ -437,15 +439,22 @@
       "proposals": []
     },
     "ICDE": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
       "outcome": "complete",
-      "summary": "ICDE 2027 official pages confirm Copenhagen May 17-21 2027; round 2 deadline Nov 11 2026, notification Feb 10 2027 (approximate). Matches data.",
+      "summary": "ICDE 2027 important dates match the record; added deadlineTime 5:00 pm Pacific (PDT for Jun 11, PST for Nov 11).",
       "checkedUrls": [
-        "https://icde2027.github.io/",
         "https://icde2027.github.io/important-dates.html"
       ],
       "deferredUntil": null,
-      "proposals": []
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://icde2027.github.io/important-dates.html"
+          ]
+        }
+      ]
     },
     "NSDI": {
       "lastCheckedAt": "2026-11-15T20:05:57.000Z",
@@ -617,14 +626,13 @@
       "proposals": []
     },
     "CoNEXT": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "incomplete",
-      "summary": "sigcomm.org lists CoNEXT'27 Rio de Janeiro Dec 6-9 2027 (tbc) with site conferences.sigcomm.org/co-next/2027/, which did not render content; no deadlines verified.",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
+      "outcome": "not_found",
+      "summary": "sigcomm.org still lists CoNEXT27 Rio de Janeiro, 6-9 Dec 2027 as to be confirmed; no CFP or deadlines.",
       "checkedUrls": [
-        "https://www.sigcomm.org/events/conext-conference",
-        "https://conferences.sigcomm.org/co-next/2027/"
+        "https://www.sigcomm.org/events/conext-conference"
       ],
-      "deferredUntil": "2026-12-12T20:04:40.000Z",
+      "deferredUntil": "2027-01-03T20:05:29.918Z",
       "proposals": []
     },
     "KDD": {
@@ -1020,13 +1028,13 @@
       "proposals": []
     },
     "EMSOFT": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "incomplete",
-      "summary": "esweek.org confirms ESWeek 2027 Oct 10-15 Long Beach; no EMSOFT 2027 CFP/deadlines yet.",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
+      "outcome": "not_found",
+      "summary": "esweek.org/emsoft still shows only 2026 CFP dates; ESWeek 2027 (Oct 10-15, Long Beach) matches the record, but no 2027 CFP/deadlines yet.",
       "checkedUrls": [
         "https://esweek.org/emsoft/"
       ],
-      "deferredUntil": "2026-12-12T20:04:40.000Z",
+      "deferredUntil": "2027-01-03T20:05:29.918Z",
       "proposals": []
     },
     "ER": {
@@ -1705,12 +1713,11 @@
       "proposals": []
     },
     "FC": {
-      "lastCheckedAt": "2026-11-07T20:00:00.000Z",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
       "outcome": "complete",
-      "summary": "FC 2027 home page states Feb 8-12 2027, Barbados, with program and general chairs; added chairs. CFP shows deadline Sep 24 2026 (matches); notification shows both Nov 5 and Nov 12 2026, ambiguous so left at Nov 5.",
+      "summary": "FC27 important dates: paper submission 2026-09-17 (record had 09-24), AoE UTC-12; notification 2026-11-05 unchanged. Venue city not stated, so place left as is.",
       "checkedUrls": [
-        "https://fc27.ifca.ai/",
-        "https://fc27.ifca.ai/cfp.html"
+        "https://fc27.ifca.ai/"
       ],
       "deferredUntil": null,
       "proposals": [
@@ -1734,88 +1741,84 @@
       "proposals": []
     },
     "FPGA": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "incomplete",
-      "summary": "FPGA 2027 page: March 14-16 2027, abstracts Oct 1, papers Oct 8 confirmed; page lists two sets of rebuttal/notification dates (original and apparently revised) without saying which is current, so those were left unchanged. Chairs match.",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
+      "outcome": "complete",
+      "summary": "isfpga.org revised: venue Berkeley, CA (was Seaside); rebuttal Nov 22-27, notification Dec 8 (Nov 24 struck through); AoE deadlines.",
       "checkedUrls": [
-        "https://www.isfpga.org/"
+        "https://www.isfpga.org/",
+        "https://fpga27.hotcrp.com/"
       ],
-      "deferredUntil": "2026-11-15T20:04:52.954Z",
+      "deferredUntil": null,
       "proposals": [
         {
-          "action": "update-date",
+          "action": "update",
           "year": 2027,
           "sources": [
-            "https://www.isfpga.org/"
+            "https://www.isfpga.org/",
+            "https://fpga27.hotcrp.com/"
           ]
         }
       ]
     },
     "GECCO": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "incomplete",
-      "summary": "Official GECCO 2027 site returned only a bot-verification page; nothing verified.",
-      "checkedUrls": [
-        "https://gecco-2027.sigevo.org/HomePage",
-        "https://gecco-2027.sigevo.org/"
-      ],
-      "deferredUntil": "2026-11-15T20:04:52.954Z",
-      "proposals": []
-    },
-    "HPCA": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "incomplete",
-      "summary": "Official HPCA 2027 pages returned empty content to the fetcher; nothing verified.",
-      "checkedUrls": [
-        "https://hpca-conf.org/2027/",
-        "https://hpca-conf.org/2027/main-program/"
-      ],
-      "deferredUntil": "2026-11-15T20:04:52.954Z",
-      "proposals": []
-    },
-    "ICAPS": {
-      "lastCheckedAt": "2026-11-08T20:04:52.954Z",
-      "outcome": "incomplete",
-      "summary": "ICAPS 2027 page confirms Columbia SC, Jun 27-Jul 2 2027, abstract 2026-12-07, paper 2026-12-14, notification 2027-02-26. Rebuttal dates and chairs not shown on the page; stored rebuttal unverified.",
-      "checkedUrls": [
-        "https://icaps27.icaps-conference.org/"
-      ],
-      "deferredUntil": "2026-11-15T20:04:52.954Z",
-      "proposals": []
-    },
-    "ICDAR": {
-      "lastCheckedAt": "2026-11-09T16:30:00.000Z",
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
       "outcome": "complete",
-      "summary": "ICDAR 2027 (Aug 18-22 2027, Kuala Lumpur, Malaysia). Auditor: official Important Dates page gives abstract 2027-02-26, full paper 2027-03-05, rebuttal deadline 2027-04-27, notification 2027-05-15; program chairs from the Call for Papers. Record verified.",
+      "summary": "Important Dates page adds notification 2027-03-19; submission dates and venue unchanged.",
       "checkedUrls": [
-        "https://icdar2027.org/",
-        "https://icdar2027.org/important-dates",
-        "https://icdar2027.org/call-for-papers"
+        "https://gecco-2027.sigevo.org/Important-Dates",
+        "https://gecco-2027.sigevo.org/HomePage"
       ],
       "deferredUntil": null,
       "proposals": [
         {
-          "action": "update-place",
+          "action": "update",
           "year": 2027,
           "sources": [
-            "https://icdar2027.org/"
-          ]
-        },
-        {
-          "action": "update-dates",
-          "year": 2027,
-          "sources": [
-            "https://icdar2027.org/important-dates"
-          ]
-        },
-        {
-          "action": "update-chairs",
-          "year": 2027,
-          "sources": [
-            "https://icdar2027.org/call-for-papers"
+            "https://gecco-2027.sigevo.org/Important-Dates"
           ]
         }
       ]
+    },
+    "HPCA": {
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
+      "outcome": "incomplete",
+      "summary": "hpca-conf.org redirects to conf.researchr.org/home/hpca-2027, which confirms Mar 20-24, 2027; the CFP dates are not in the fetched text, so submission fields were not re-verified.",
+      "checkedUrls": [
+        "https://hpca-conf.org/2027/",
+        "https://conf.researchr.org/home/hpca-2027"
+      ],
+      "deferredUntil": "2026-12-20T20:05:29.918Z",
+      "proposals": []
+    },
+    "ICAPS": {
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
+      "outcome": "complete",
+      "summary": "Official dates page/news (12/10/26): author response Feb 19-23, 2027 and notification Mar 19, 2027 (were Feb 4-8 / Feb 26); deadlines unchanged (UTC-12).",
+      "checkedUrls": [
+        "https://icaps27.icaps-conference.org/dates/",
+        "https://icaps27.icaps-conference.org/news/"
+      ],
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://icaps27.icaps-conference.org/dates/",
+            "https://icaps27.icaps-conference.org/news/"
+          ]
+        }
+      ]
+    },
+    "ICDAR": {
+      "lastCheckedAt": "2026-12-13T20:05:29.918Z",
+      "outcome": "complete",
+      "summary": "ICDAR 2027 CFP dates (abstract 02-26, paper 03-05, notification 05-15, AoE) and venue match the record.",
+      "checkedUrls": [
+        "https://icdar2027.org/call-for-papers"
+      ],
+      "deferredUntil": null,
+      "proposals": []
     },
     "ICDT": {
       "lastCheckedAt": "2026-11-10T20:05:19.265Z",

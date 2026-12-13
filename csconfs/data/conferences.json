@@ -9545,7 +9545,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": "Yongluan Zhou"
+    "generalChair": "Yongluan Zhou",
+    "deadlineTime": "17:00-07:00"
   },
   {
     "name": "ICDE",
@@ -9568,7 +9569,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": "Yongluan Zhou"
+    "generalChair": "Yongluan Zhou",
+    "deadlineTime": "17:00-08:00"
   },
   {
     "name": "ICDE",
@@ -41978,7 +41980,7 @@
     "date": "February 8-12, 2027",
     "place": "Accra Beach Hotel & Spa, Barbados",
     "abstractDeadline": null,
-    "deadline": "2026-09-24",
+    "deadline": "2026-09-17",
     "rebuttalDate": null,
     "notificationDate": "2026-11-05",
     "note": null,
@@ -41987,7 +41989,8 @@
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": true
+    "verified": true,
+    "deadlineTime": "AoE"
   },
   {
     "name": "FC",
@@ -42620,18 +42623,19 @@
     "link": "https://fpga27.hotcrp.com/",
     "seriesLink": "https://www.isfpga.org/",
     "date": "March 14–16, 2027 (35th edition)",
-    "place": "Seaside, CA, USA",
+    "place": "Berkeley, CA, US",
     "abstractDeadline": "2026-10-01",
     "deadline": "2026-10-08",
-    "rebuttalDate": "2026-11-09–2026-11-15",
-    "notificationDate": "2026-11-24",
+    "rebuttalDate": "2026-11-22–2026-11-27",
+    "notificationDate": "2026-12-08",
     "note": null,
     "generalChair": "Grace Zgheib",
     "programChair": "Suhaib Fahmy",
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": true
+    "verified": true,
+    "deadlineTime": "AoE"
   },
   {
     "name": "FPGA",
@@ -43198,7 +43202,7 @@
     "abstractDeadline": "2027-01-18",
     "deadline": "2027-01-25",
     "rebuttalDate": null,
-    "notificationDate": null,
+    "notificationDate": "2027-03-19",
     "note": null,
     "generalChair": null,
     "programChair": null,
@@ -43635,8 +43639,8 @@
     "abstractDeadline": "2026-12-07",
     "deadline": "2026-12-14",
     "deadlineTime": "AoE",
-    "rebuttalDate": "2027-02-01–2027-02-04",
-    "notificationDate": "2027-02-26",
+    "rebuttalDate": "2027-02-19–2027-02-23",
+    "notificationDate": "2027-03-19",
     "note": null,
     "generalChair": null,
     "programChair": null,
