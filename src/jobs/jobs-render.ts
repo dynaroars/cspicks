@@ -56,10 +56,11 @@ export function renderJobCard(job: Job, isFavorite: IsFavorite = () => false, no
   ].filter(Boolean);
   const annotationChips = visaChip(job);
 
-  return `<article class="opportunity-card job-card" id="${escapeHtml(job.id)}" data-job-id="${escapeHtml(job.id)}">
+  const active = isActive(job, now);
+  return `<article class="opportunity-card job-card${active ? '' : ' is-closed'}" id="${escapeHtml(job.id)}" data-job-id="${escapeHtml(job.id)}">
     ${opportunityHeader({ id: job.id, title: job.title, url: href, kind: 'job', favorite,
       organizationHtml: showSchool ? `<button type="button" class="opportunity-filter-link job-school-btn" data-search-school="${escapeHtml(job.school)}"><strong>${escapeHtml(job.school)}</strong></button> · ${escapeHtml(job.department)}` : escapeHtml(job.department),
-      tagsHtml: `${newBadge(job.addedAt, now)}<span class="opportunity-chip opportunity-chip-type job-chip-track">${escapeHtml(TRACK_LABELS[job.track])}</span>${job.level ? `<span class="opportunity-chip">${escapeHtml(LEVEL_LABELS[job.level])}</span>` : ''}` })}
+      tagsHtml: `${active ? '' : '<span class="opportunity-chip job-chip-closed" title="This posting has closed or passed its deadline">Closed</span>'}${newBadge(job.addedAt, now)}<span class="opportunity-chip opportunity-chip-type job-chip-track">${escapeHtml(TRACK_LABELS[job.track])}</span>${job.level ? `<span class="opportunity-chip">${escapeHtml(LEVEL_LABELS[job.level])}</span>` : ''}` })}
     ${opportunityDeadline(deadline.text, { className: deadline.className || (!job.deadline || job.rolling ? '' : 'is-confirmed'), valueClass: 'job-deadline' })}
     ${opportunityMeta([
       { label: 'Location', html: `<button type="button" class="opportunity-filter-link job-state-btn" data-location="${escapeHtml(locationFilter)}" title="Show ${escapeHtml(locationFilter)} only">${escapeHtml(place)}</button>` },

@@ -4,12 +4,16 @@
 .csconfs-status { min-height: 1.5rem; margin: 1.25rem 0 .8rem; color: var(--text-secondary); font-size: .92rem; }
 .csconfs-results { display: grid; gap: 1rem; }
 .schedule-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 38%); gap: 1.5rem; padding: 1.3rem 1.4rem; content-visibility: auto; contain-intrinsic-size: auto 150px; }
+.schedule-card.is-past { opacity: .82; }
+.schedule-card.is-past:hover, .schedule-card.is-past:focus-within { opacity: 1; }
+.csconfs-section-heading { margin: .8rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-family: var(--font-heading); font-size: .92rem; font-weight: 600; }
 .schedule-card:has(.result-actions[open]) { z-index: 31; content-visibility: visible; }
 .schedule-card-main { min-width: 0; }
 .schedule-card-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
 .schedule-card-title-row h2 { margin: 0; font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .schedule-card-title-row a { color: var(--text-primary); text-decoration: none; }
 .schedule-card-title-row a:hover { color: var(--accent-color); text-decoration: underline; }
+.schedule-past { border-color: var(--border-color); background: var(--hover-bg); color: var(--text-secondary); }
 .schedule-estimated { color: #9a6700; background: #fff2bf; }
 .schedule-other { color: #3b4fb8; background: #e4e8ff; }
 @media (prefers-color-scheme: dark) {

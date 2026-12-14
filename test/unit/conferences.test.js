@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-import { abstractDeadline, aoeDeadline, conferenceStart, deadlineInstant, deadlineStatus, filterSchedule, formatCalendarDate, formatDeadlineTime, groupConferences, scheduleSuggestions, submissionDeadline } from '../../src/csconfs/schedule-data.js';
+import { abstractDeadline, aoeDeadline, conferenceStart, deadlineInstant, deadlineStatus, effectiveDeadlineMode, filterSchedule, formatCalendarDate, formatDeadlineTime, groupConferences, scheduleSuggestions, submissionDeadline } from '../../src/csconfs/schedule-data.js';
 import { renderScheduleCard } from '../../src/csconfs/schedule-render.js';
 import { buildSubmissionContent, conferenceSubmission } from '../../src/submission.js';
 test('conference schedules group cycles and filter by conference year, venue set, and area', () => {
@@ -35,7 +35,38 @@ test('deadline: past lists conferences already held, most recent first', () => {
   const names = (query) => filterSchedule(conferences, { startYear: 2026, endYear: 2026, confSet: 'all-union', query, now }).map(group => group[0].name);
   assert.deepEqual(names('deadline: past'), ['Recent', 'Older']);
   assert.deepEqual(names(''), ['Ahead']);
-  assert.deepEqual(names('deadline: all'), ['Ahead', 'Older', 'Recent']);
+  assert.deepEqual(names('deadline: all'), ['Ahead', 'Recent', 'Older']);
+});
+
+test('free-text searches include past editions (newest first) and match years, while browsing stays upcoming', () => {
+  const conferences = [
+    { name: 'PLDI', year: 2027, venueKeys: ['pldi'], deadline: '2026-11-12', date: 'June 5–11, 2027' },
+    { name: 'PLDI', year: 2026, venueKeys: ['pldi'], deadline: '2025-11-13', date: 'June 15–19, 2026' },
+    { name: 'PLDI', year: 2024, venueKeys: ['pldi'], deadline: '2023-11-16', date: 'June 24, 2024' },
+    { name: 'PLDI', year: 2025, venueKeys: ['pldi'], deadline: '2024-11-14', date: 'June 16, 2025' }
+  ];
+  const now = Date.UTC(2026, 7, 19);
+  assert.equal(effectiveDeadlineMode(''), 'upcoming');
+  assert.equal(effectiveDeadlineMode('area: security loc: europe'), 'upcoming');
+  assert.equal(effectiveDeadlineMode('PLDI'), 'all');
+  assert.equal(effectiveDeadlineMode('PLDI deadline: upcoming'), 'upcoming');
+
+  assert.deepEqual(
+    filterSchedule(conferences, { startYear: 2020, endYear: 2028, query: 'PLDI', now }).map(g => g[0].year),
+    [2027, 2026, 2025, 2024]
+  );
+  assert.deepEqual(
+    filterSchedule(conferences, { startYear: 2020, endYear: 2028, query: 'PLDI 2025', now }).map(g => g[0].year),
+    [2025]
+  );
+  assert.deepEqual(
+    filterSchedule(conferences, { startYear: 2020, endYear: 2028, query: 'PLDI deadline: upcoming', now }).map(g => g[0].year),
+    [2027]
+  );
+
+  assert.match(renderScheduleCard([conferences[1]], now), /schedule-card is-past/);
+  assert.match(renderScheduleCard([conferences[1]], now), /schedule-past[^>]*>Past</);
+  assert.doesNotMatch(renderScheduleCard([conferences[0]], now), /schedule-card is-past/);
 });
 
 test('conference schedule date handling preserves calendar dates and uses AoE', () => {

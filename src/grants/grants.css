@@ -47,3 +47,8 @@
 
 .grants-empty p { margin-top: 0.5rem; }
 .grants-empty .btn-secondary { margin-top: 1rem; }
+.grant-card.is-historical { opacity: 0.82; }
+.grant-card.is-historical:hover, .grant-card.is-historical:focus-within { opacity: 1; }
+.grants-section-heading { margin: .8rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-family: var(--font-heading); font-size: .92rem; font-weight: 600; }
+.grants-status-toggle { padding: 0; border: 0; background: none; color: var(--accent-color); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.grants-status-toggle:hover, .grants-status-toggle:focus-visible { opacity: 0.85; }

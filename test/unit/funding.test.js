@@ -137,3 +137,17 @@ test('NSF discoveries compare funding periods and publication ranks', () => {
   assert.equal(insights.fundingAhead[0].school.name, 'A');
   assert.equal(insights.publicationsAhead[0].school.name, 'B');
 });
+
+test('NSF search matches school aliases, short names, and award IDs', () => {
+  const mitSchool = { name: 'Massachusetts Inst. of Technology', awards: [], faculty: [], attributedAmount: 100 };
+  const gmuFaculty = {
+    name: 'Alice Example',
+    affiliation: 'George Mason University',
+    awards: [{ id: '2304748', title: 'Formal Verification', program: 'SHF', division: 'CCF', directorate: 'CISE', programManager: 'Bob' }],
+    attributedAmount: 100,
+    totalAwardAmount: 100
+  };
+  assert.equal(fundingSchoolNameMatches(mitSchool, 'MIT'), true);
+  assert.equal(fundingMatches(gmuFaculty, 'GMU'), true);
+  assert.equal(fundingMatches(gmuFaculty, '2304748'), true);
+});

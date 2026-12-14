@@ -14,6 +14,13 @@
 .jobs-results { display: grid; gap: 0.75rem; }
 /* The empty state itself is roars-ui's .empty-state. */
 .jobs-empty .btn-secondary { margin-top: 1rem; }
+.empty-state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.job-card.is-closed { opacity: 0.82; }
+.job-card.is-closed:hover, .job-card.is-closed:focus-within { opacity: 1; }
+.job-chip-closed { border-color: var(--border-color); background: var(--hover-bg); color: var(--text-secondary); }
+.jobs-section-heading { margin: .8rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-family: var(--font-heading); font-size: .92rem; font-weight: 600; }
+.jobs-status-toggle { padding: 0; border: 0; background: none; color: var(--accent-color); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.jobs-status-toggle:hover, .jobs-status-toggle:focus-visible { opacity: 0.85; }
 
 /* State tile map */
 .job-map-details { margin-top: 1.25rem; border: 1px solid var(--border-color); border-radius: 10px; background: var(--hover-bg); padding: 0.6rem 0.9rem; }

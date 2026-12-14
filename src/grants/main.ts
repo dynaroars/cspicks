@@ -6,7 +6,7 @@ import { downloadMarkdown, scrollToHashCard, wireFavoritesActions } from '../opp
 import { downloadCalendar } from '../calendar.js';
 import { createProgressStore, filterByProgress, PROGRESS_SEARCH_CHOICES, wireProgressPickers } from '../progress.js';
 import { createSearchControls, focusSearchOnLoad, renderSearchExamples, sample, searchChoices, updateSearchUrl } from '../search-controls.js';
-import { restoreKeywordQuery, setQueryKeyword } from '../search-keywords.js';
+import { parseKeywordQuery, restoreKeywordQuery, setQueryKeyword } from '../search-keywords.js';
 import { SITE_NAME, updatePageMeta } from '../seo.js';
 import { rankSuggestions } from '../suggestion-box.js';
 import { initTooltipPositioning } from '../tooltip-position.js';
@@ -68,6 +68,9 @@ function render() {
   );
   const now = new Date();
 
+  const currentGrants = filtered.filter(grant => grant.status !== 'historical');
+  const historicalGrants = filtered.filter(grant => grant.status === 'historical');
+
   if (!filtered.length) {
     resultsContainer.innerHTML = `
       <div class="empty-state grants-empty">
@@ -78,6 +81,8 @@ function render() {
     `;
   } else if (filterState.view === 'sponsor') {
     resultsContainer.innerHTML = groupBySponsor(filtered).map(group => renderSponsorGroup(group, favorites.isFavorite, now, progress.get)).join('');
+  } else if (currentGrants.length && historicalGrants.length) {
+    resultsContainer.innerHTML = `${currentGrants.map(grant => renderGrantCard(grant, favorites.isFavorite, now, progress.get)).join('')}<h3 class="grants-section-heading">Historical programs (${historicalGrants.length})</h3>${historicalGrants.map(grant => renderGrantCard(grant, favorites.isFavorite, now, progress.get)).join('')}`;
   } else {
     resultsContainer.innerHTML = filtered.map(grant => renderGrantCard(grant, favorites.isFavorite, now, progress.get)).join('');
   }
@@ -87,9 +92,31 @@ function render() {
   if (statusText) {
     const sponsors = new Set(filtered.map(grant => grant.sponsor)).size;
     statusText.textContent = `Showing ${filtered.length} of ${allGrants.length} funding opportunities${filtered.length ? ` from ${sponsors} sponsor${sponsors === 1 ? '' : 's'}` : ''}`;
+    const statusKeyword = parseKeywordQuery(filterState.query, GRANTS_KEYWORD_SPECS).filters.status?.[0] || 'all';
+    const toggle = historicalToggle(statusKeyword, historicalGrants.length);
+    if (toggle) statusText.append(' · ', toggle);
   }
 
   updateUrl(filterState);
+}
+
+/** One-click toggle to hide or show discontinued historical programs without memorizing `status:`. */
+function historicalToggle(statusKeyword: string, historicalCount: number) {
+  const makeButton = (label: string, values: string[]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'grants-status-toggle';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      input.value = setQueryKeyword(input.value, 'status', values, GRANTS_KEYWORD_SPECS);
+      render();
+    });
+    return button;
+  };
+  if (statusKeyword === 'current') return makeButton('Include historical', []);
+  if (statusKeyword === 'historical') return makeButton('Show current & historical', []);
+  if (historicalCount > 0) return makeButton('Hide historical', ['current']);
+  return null;
 }
 
 function buildSuggestions() {

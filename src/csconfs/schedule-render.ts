@@ -1,6 +1,6 @@
 import { resultActions } from '../result-actions.js';
 import { countryFlag, escapeHtml, safeExternalUrl } from '../shared.js';
-import { conferenceAreas, conferenceTags, deadlineStatus, formatCalendarDate, formatDeadlineTime } from './schedule-data.js';
+import { conferenceAreas, conferenceTags, deadlineStatus, formatCalendarDate, formatDeadlineTime, isUpcoming } from './schedule-data.js';
 import { areaLabels } from '../shared.js';
 import { parsePlace } from './place.js';
 import { favoriteToggleButton } from '../favorites.js';
@@ -79,7 +79,8 @@ export function renderScheduleCard(group: ConferenceGroup, now = Date.now(), isF
     ? cycles.map(conf => renderCycle(conf, now, cycles.length > 1)).join('')
     : `${renderCycle(cycles[0]!, now, true)}<details class="schedule-more-cycles"><summary>Show all ${cycles.length} submission cycles</summary>${cycles.slice(1).map(conf => renderCycle(conf, now, true)).join('')}</details>`;
 
-  return `<article class="card schedule-card" data-name="${escapeHtml(favoriteId)}">
+  const past = !isUpcoming(group, now);
+  return `<article class="card schedule-card${past ? ' is-past' : ''}" data-name="${escapeHtml(favoriteId)}">
     <div class="schedule-card-main">
       <div class="schedule-card-title-row">
         ${place?.countryCode ? countryFlag(place.countryCode, place.display) : ''}
@@ -88,7 +89,8 @@ export function renderScheduleCard(group: ConferenceGroup, now = Date.now(), isF
           : `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(main.name)} ${main.year}</a>`}</h2>
         ${favoriteToggleButton(favoriteId, isFavorite(favoriteId))}
       </div>
-      ${tags.length || areas.length || main.other || main.estimated ? `<p class="schedule-tags">
+      ${past || tags.length || areas.length || main.other || main.estimated ? `<p class="schedule-tags">
+        ${past ? '<span class="schedule-tag schedule-past" title="This conference edition has already been held">Past</span>' : ''}
         ${tags.map(tag => `<span class="schedule-tag schedule-tag-${tag.kind}" title="${escapeHtml(tag.title)}">${escapeHtml(tag.label)}</span>`).join('')}
         ${areas.map(area => `<span class="schedule-tag schedule-tag-area">${escapeHtml(area)}</span>`).join('')}
         ${main.other ? '<span class="schedule-tag schedule-other" title="Curated venue outside the CSRankings and CORE A/A* sets">Other venue</span>' : ''}

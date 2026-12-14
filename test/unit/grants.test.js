@@ -161,3 +161,13 @@ test('keywords replace audience, category, topic, deadline, and status dropdowns
   assert.ok(filterGrants(grants, { query: 'sponsor: NSF audience: faculty' }).length > 0);
   assert.ok(filterGrants(grants, { query: 'audience: faculty,phd' }).length > filterGrants(grants, { query: 'audience: faculty' }).length);
 });
+
+test('plain-text search matches sponsor category and audience without requiring keywords', async () => {
+  const grants = JSON.parse(await fs.readFile(new URL('../fixtures/grants.json', import.meta.url), 'utf8'));
+  const byCategory = filterGrants(grants, { sponsorCategory: 'industry' });
+  const byPlainIndustry = filterGrants(grants, { query: 'industry' });
+  assert.ok(byCategory.every(g => byPlainIndustry.some(m => m.id === g.id)), 'plain "industry" should find every industry-category award');
+  const byPostdoc = filterGrants(grants, { audience: 'postdoc' });
+  const byPlainPostdoc = filterGrants(grants, { query: 'postdoc' });
+  assert.ok(byPostdoc.every(g => byPlainPostdoc.some(m => m.id === g.id)), 'plain "postdoc" should find every postdoc-audience award');
+});
