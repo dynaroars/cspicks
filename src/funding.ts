@@ -1,4 +1,4 @@
-import { buildFundingIndex, formatFunding, fundingFacultyNameMatches, fundingMatches, fundingSchoolNameMatches, loadNsfDataset, NSF_KEYWORD_SPECS, renderFundingFacultyCard, renderFundingSchoolCard } from './nsf.js';
+import { buildFundingIndex, formatFunding, fundingFacultyNameMatches, fundingMatches, fundingSchoolNameMatches, loadNsfDataset, NSF_KEYWORD_SPECS, renderFundingFacultyCard, renderFundingSchoolCard, resolveFundingSchoolName } from './nsf.js';
 import { parseComparisonQuery } from './comparison.js';
 import { compareNumber, renderComparisonNotice, renderScoreboard } from './compare-view.js';
 import { createFilterBar } from './filters.js';
@@ -19,8 +19,25 @@ const SUGGESTION_LIMITS = { schools: 12, faculty: 25, programs: 8 };
 let filters: FilterController = null!;
 let dataset: NsfDataset = null!;
 let index: FundingIndex = null!;
+let fullYearIndex: FundingIndex | null = null;
 let suggestionItems: Record<'schools' | 'faculty' | 'programs', SuggestionItem[]> | null = null;
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const NSF_MIN_YEAR = 1989;
+const NSF_MAX_YEAR = currentYear + 1;
+
+function getFullYearIndex() {
+  if (!fullYearIndex && dataset) fullYearIndex = buildFundingIndex(dataset, NSF_MIN_YEAR, NSF_MAX_YEAR);
+  return fullYearIndex;
+}
+
+function widenToAllYears() {
+  const start = document.getElementById('start-year') as HTMLSelectElement | null;
+  const end = document.getElementById('end-year') as HTMLSelectElement | null;
+  if (!start || !end) return;
+  start.value = String(NSF_MIN_YEAR);
+  end.value = String(NSF_MAX_YEAR);
+  start.dispatchEvent(new Event('change'));
+}
 
 type FundingTarget =
   | { type: 'school', name: string, record: FundingSchool }
@@ -64,7 +81,12 @@ function updateSeoForCurrentView(query: string) {
 // "A vs B" compares two universities or two people, as on Search.
 function resolveFundingTarget(name: string): FundingTarget | null {
   const wanted = cleanName(name).toLowerCase();
-  const school = index.schools.find(record => record.name.toLowerCase() === wanted);
+  const canonicalSchool = resolveFundingSchoolName(name).toLowerCase();
+  const school = index.schools.find(record =>
+    record.name.toLowerCase() === wanted
+      || record.name.toLowerCase() === canonicalSchool
+      || getInstitutionShortName(record.name).toLowerCase() === wanted
+  );
   if (school) return { type: 'school', name: school.name, record: school };
   const person = index.faculty.find(record => cleanName(record.name).toLowerCase() === wanted);
   return person ? { type: 'faculty', name: cleanName(person.name), record: person } : null;
@@ -150,24 +172,35 @@ function render(query = '') {
   hideFundingComparison();
   const awardProgramText = (awards: { program?: string, division?: string, directorate?: string }[]) =>
     awards.map(award => `${award.program || ''} ${award.division || ''} ${award.directorate || ''}`).join(' ');
-  const schools = (normalized ? index.schools.filter(record => fundingSchoolNameMatches(record, normalized)) : index.schools)
-    .filter(record => matchesKeyword(keywordFilters.institution, record.name))
-    .filter(record => matchesKeyword(keywordFilters.program, awardProgramText(record.awards)));
-  const faculty = (normalized ? [
-    ...index.faculty.filter(record => fundingFacultyNameMatches(record, normalized)),
-    ...index.faculty.filter(record => !fundingFacultyNameMatches(record, normalized) && fundingMatches(record, normalized))
-  ] : index.faculty)
-    .filter(record => matchesKeyword(keywordFilters.pi, record.name))
-    .filter(record => matchesKeyword(keywordFilters.institution, record.affiliation || ''))
-    .filter(record => matchesKeyword(keywordFilters.program, awardProgramText(record.awards)));
+  const institutionText = (name: string) => {
+    const shortName = getInstitutionShortName(name);
+    return shortName !== name ? `${name} ${shortName}` : name;
+  };
+  const filterIndex = (source: FundingIndex) => ({
+    schools: (normalized ? source.schools.filter(record => fundingSchoolNameMatches(record, normalized)) : source.schools)
+      .filter(record => matchesKeyword(keywordFilters.institution, institutionText(record.name)))
+      .filter(record => matchesKeyword(keywordFilters.program, awardProgramText(record.awards))),
+    faculty: (normalized ? [
+      ...source.faculty.filter(record => fundingFacultyNameMatches(record, normalized)),
+      ...source.faculty.filter(record => !fundingFacultyNameMatches(record, normalized) && fundingMatches(record, normalized))
+    ] : source.faculty)
+      .filter(record => matchesKeyword(keywordFilters.pi, record.name))
+      .filter(record => matchesKeyword(keywordFilters.institution, institutionText(record.affiliation || '')))
+      .filter(record => matchesKeyword(keywordFilters.program, awardProgramText(record.awards)))
+  });
+  const { schools, faculty } = filterIndex(index);
   const schoolContainer = byId('funding-school-results');
   const facultyContainer = byId('funding-faculty-results');
   byId('funding-award-count').textContent = `${index.awards.length.toLocaleString()} NSF CS awards during`;
   // Universities left, people right, both growing on scroll — as on Search.
   document.body.classList.toggle('showing-rankings', !normalized);
   // The record you searched for opens; the rest stay as names.
-  const isTarget = (value: string) => Boolean(normalized)
-    && cleanName(String(value)).toLowerCase() === cleanName(normalized).toLowerCase();
+  const canonicalTarget = normalized ? resolveFundingSchoolName(normalized).toLowerCase() : '';
+  const isTarget = (value: string) => Boolean(normalized) && (
+    cleanName(String(value)).toLowerCase() === cleanName(normalized).toLowerCase()
+      || value.toLowerCase() === canonicalTarget
+      || getInstitutionShortName(value).toLowerCase() === normalized.toLowerCase()
+  );
   // Viewing one university: the people under it are its faculty, shown in full.
   const underOneSchool = schools.length === 1 && isTarget(schools[0]!.name);
   renderInfiniteLists([
@@ -176,9 +209,26 @@ function render(query = '') {
   ]);
 
   const status = byId('funding-status');
-  status.textContent = normalized && !schools.length && !faculty.length
-    ? `No matched funding records found for “${normalized}” in this year range.`
-    : '';
+  const hasAnyFilter = Boolean(normalized || Object.keys(keywordFilters).length);
+  if (hasAnyFilter && !schools.length && !faculty.length) {
+    const canWiden = filters.startYear > NSF_MIN_YEAR || filters.endYear < NSF_MAX_YEAR;
+    const allYears = canWiden ? getFullYearIndex() : null;
+    const wider = allYears ? filterIndex(allYears) : null;
+    const widerCount = wider ? wider.schools.length + wider.faculty.length : 0;
+    status.textContent = widerCount
+      ? `No matched funding records for “${query.trim()}” in ${filters.startYear}–${filters.endYear} — found ${widerCount} across ${NSF_MIN_YEAR}–${NSF_MAX_YEAR}.`
+      : `No matched funding records found for “${query.trim()}” in this year range.`;
+    if (widerCount) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-rescue-btn';
+      btn.textContent = `Search all years (${NSF_MIN_YEAR}–${NSF_MAX_YEAR})`;
+      btn.addEventListener('click', widenToAllYears);
+      status.append(' ', btn);
+    }
+  } else {
+    status.textContent = '';
+  }
   updateUrl();
 }
 

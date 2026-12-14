@@ -1,10 +1,10 @@
-import { getConferenceAreaMap, loadData, publicationMatchesConferenceSet } from './data.js';
+import { filterByYears, getConferenceAreaMap, loadData, publicationMatchesConferenceSet, schoolAliases } from './data.js';
 import { fetchAuthorStats, parseDblpProfileUrl, searchAuthor } from './dblp.js';
 import { createFilterBar } from './filters.js';
 import { calculatePerCapita } from './metrics.js';
 import { wireSearchInput } from './search-controls.js';
 import { SITE_NAME, updatePageMeta } from './seo.js';
-import { areaLabels, cleanName, escapeHtml } from './shared.js';
+import { areaLabels, cleanName, escapeHtml, getInstitutionShortName } from './shared.js';
 import { calculateRankImpact, fuzzyMatch, parseCandidateNames } from './simulation.js';
 import { initTooltipPositioning } from './tooltip-position.js';
 import type { DblpAuthorResult } from './dblp.js';
@@ -266,7 +266,26 @@ function setupSimulator() {
     });
   });
 
-  wireSearchInput(univSearch, rawQuery => {
+  const matchSchools = (schools: Record<string, FilteredSchool>, query: string) => {
+    const canonical = schoolAliases[query]?.toLowerCase();
+    const tokens = (canonical || query).split(/\s+/).filter(Boolean);
+    const rawTokens = query.split(/\s+/).filter(Boolean);
+    return Object.values(schools)
+      .filter(school => {
+        const lower = school.name.toLowerCase();
+        if (canonical && lower === canonical) return true;
+        const shortName = getInstitutionShortName(school.name);
+        const haystack = `${lower} ${shortName !== school.name ? shortName.toLowerCase() : ''}`;
+        return tokens.every(token => haystack.includes(token)) || rawTokens.every(token => haystack.includes(token));
+      })
+      .sort((a, b) => {
+        const exactA = canonical && a.name.toLowerCase() === canonical ? 0 : 1;
+        const exactB = canonical && b.name.toLowerCase() === canonical ? 0 : 1;
+        return exactA - exactB || (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.name.localeCompare(b.name);
+      });
+  };
+
+  const renderUniversitySearch = (rawQuery: string) => {
     const query = rawQuery.trim().toLowerCase();
     const container = byId('sim-univ-results');
     if (!query) {
@@ -274,9 +293,26 @@ function setupSimulator() {
       return;
     }
 
-    const results = Object.values(appData.schools)
-      .filter(school => school.name.toLowerCase().includes(query))
-      .slice(0, 10);
+    const results = matchSchools(appData.schools, query).slice(0, 10);
+
+    if (!results.length && filters.region !== 'world' && rawData) {
+      const worldMatches = matchSchools(
+        filterByYears(rawData, filters.startYear, filters.endYear, 'world', filters.historyMap, filters.aliasMap, filters.confSet, filters.corePubsMap).schools,
+        query
+      );
+      if (worldMatches.length) {
+        const regionSelect = document.getElementById('region-select') as HTMLSelectElement | null;
+        const regionLabel = regionSelect?.selectedOptions[0]?.textContent || filters.region.toUpperCase();
+        container.innerHTML = `<p class="filter-rescue-notice">No matching university in ${escapeHtml(regionLabel)} — found ${worldMatches.length} worldwide. <button type="button" class="filter-rescue-btn" id="sim-switch-world">Switch to World</button></p>`;
+        container.querySelector('#sim-switch-world')?.addEventListener('click', () => {
+          if (!regionSelect) return;
+          regionSelect.value = 'world';
+          regionSelect.dispatchEvent(new Event('change'));
+          renderUniversitySearch(univSearch.value);
+        });
+        return;
+      }
+    }
 
     container.innerHTML = results.map(school => `
       <button type="button" class="sim-item" data-name="${escapeHtml(school.name)}">
@@ -298,7 +334,9 @@ function setupSimulator() {
         candidatesInput.focus();
       });
     });
-  });
+  };
+
+  wireSearchInput(univSearch, renderUniversitySearch);
 
   candidatesInput.addEventListener('keydown', event => {
     if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) {

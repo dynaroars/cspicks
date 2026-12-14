@@ -29,9 +29,28 @@ test('CS Confs reuses search behavior and defaults to this and next conference y
   await expect(page.locator('#universal-suggestions')).toBeVisible();
   await expect(page.locator('#universal-suggestions')).toContainText('PLDI');
   await page.getByRole('option', { name: /PLDI/ }).click();
-  await expect(page.locator('#csconfs-results .schedule-card')).toHaveCount(1);
-  await expect(page.locator('#csconfs-results')).toContainText(`PLDI ${fixtureYear + 1}`);
+  // Searching includes upcoming editions first, then past editions (newest first) across earlier years.
+  const cards = page.locator('#csconfs-results .schedule-card');
+  await expect(cards.first()).toContainText(`PLDI ${fixtureYear + 1}`);
+  await expect(page.locator('#csconfs-results .csconfs-section-heading')).toContainText('Past conferences');
+  await expect(page.locator('#csconfs-results .schedule-card.is-past').first()).toContainText(`PLDI ${fixtureYear}`);
+  await expect(page.locator('#csconfs-results')).toContainText(`PLDI ${fixtureYear - 1}`);
+  await expect(page.locator('#csconfs-status')).toContainText('upcoming');
+  await expect(page.locator('#csconfs-status')).toContainText('past');
   await expect(page).toHaveURL(/q=PLDI/);
+
+  // One-click narrowing to upcoming only, and back to including past editions.
+  await page.getByRole('button', { name: 'Upcoming only' }).click();
+  await expect(page.locator('#csconfs-search')).toHaveAttribute('data-query', 'deadline: upcoming PLDI');
+  await expect(page.locator('#csconfs-results .schedule-card.is-past')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Include past conferences' }).click();
+  await expect(page.locator('#csconfs-search')).toHaveAttribute('data-query', 'PLDI');
+  await expect(page.locator('#csconfs-results .schedule-card.is-past').first()).toBeVisible();
+
+  // Searching with a past year directly finds that edition without opening Dataset settings.
+  await page.locator('#csconfs-search').fill(`PLDI ${fixtureYear - 1}`);
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText(`PLDI ${fixtureYear - 1}`);
 
   await page.locator('#csconfs-search').fill('Security');
   await expect(page.locator('#universal-suggestions')).toContainText('Research areas');

@@ -10,7 +10,7 @@ import type { ConferenceGroup, ConferenceRecord } from '../types.js';
 export const CSCONFS_KEYWORD_SPECS: KeywordSpec[] = [
   { key: 'loc', aliases: ['location', 'country'], example: 'loc: europe', description: 'Country, US state, region (Europe, Asia, …) or city the conference is held in' },
   { key: 'area', aliases: ['topic'], example: 'area: security', description: 'Research area the conference covers' },
-  { key: 'deadline', example: 'deadline: passed', description: '"upcoming" (default), "open" (deadline still ahead), "passed" (deadline over, conference still ahead), "past" (conference already held), or "all" (everything)' },
+  { key: 'deadline', example: 'deadline: passed', description: '"upcoming" (default when browsing), "open" (deadline still ahead), "passed" (deadline over, conference still ahead), "past" (conference already held), or "all" (default when searching)' },
   { key: 'verified', aliases: ['status'], example: 'verified: yes', description: '"yes" for reviewed listings, "no" for unverified/estimated ones' },
   FAVORITES_KEYWORD_SPEC
 ];
@@ -188,7 +188,7 @@ function matchesDeadline(group: ConferenceGroup, mode: DeadlineMode, now: number
   return isUpcoming(group, now);
 }
 
-function isUpcoming(group: ConferenceGroup, now: number) {
+export function isUpcoming(group: ConferenceGroup, now = Date.now()) {
   if (group.some(conf => {
     const deadline = submissionDeadline(conf);
     return deadline !== null && deadline >= now;
@@ -196,6 +196,18 @@ function isUpcoming(group: ConferenceGroup, now: number) {
   const event = conferenceStart(group[0].date, group[0].year);
   if (event !== null && event >= now) return true;
   return group[0].year > new Date(now).getUTCFullYear();
+}
+
+/** True when the search box contains free-text terms (not empty or keyword-only filters). */
+export function hasSearchTerms(query: string) {
+  return parseKeywordQuery(query, CSCONFS_KEYWORD_SPECS).rest.trim().length > 0;
+}
+
+/** Explicit `deadline:` wins; otherwise free-text searches include past editions (`all`) while browsing shows `upcoming`. */
+export function effectiveDeadlineMode(query: string): DeadlineMode {
+  const typed = parseKeywordQuery(query, CSCONFS_KEYWORD_SPECS).filters.deadline?.[0] as DeadlineMode | undefined;
+  if (typed && DEADLINE_MODES.includes(typed)) return typed;
+  return hasSearchTerms(query) ? 'all' : 'upcoming';
 }
 
 function nextDeadline(group: ConferenceGroup, now: number) {
@@ -207,15 +219,17 @@ function scheduleSortKey(group: ConferenceGroup, now: number) {
   const deadline = nextDeadline(group, now);
   if (Number.isFinite(deadline)) return deadline;
   const event = conferenceStart(group[0].date, group[0].year);
-  // Dated conferences without a future submission deadline follow all open
-  // deadlines, while concluded conferences always stay at the end.
-  return event !== null && event >= now ? 1e16 + event : Infinity;
+  // Dated conferences without a future submission deadline follow open deadlines;
+  // undated future-year conferences come after those, and concluded ones stay at the end.
+  if (event !== null && event >= now) return 1e16 + event;
+  if (isUpcoming(group, now)) return 2e16 + Date.UTC(group[0].year, 0, 1);
+  return Infinity;
 }
 
 function searchText(group: ConferenceGroup) {
   const conf = group[0];
   const areas = conferenceAreas(conf).map(area => `${area} ${areaLabels[area] || ''}`);
-  return [conf.name, conf.description, conf.place, ...conf.venueKeys, ...areas].filter(Boolean).join(' ').toLowerCase();
+  return [conf.name, String(conf.year), conf.description, conf.place, ...conf.venueKeys, ...areas].filter(Boolean).join(' ').toLowerCase();
 }
 
 function matchesLocation(group: ConferenceGroup, values: string[] | undefined) {
@@ -240,7 +254,7 @@ export function filterSchedule(conferences: ConferenceRecord[], {
   endYear,
   confSet = 'all-union',
   query = '',
-  upcomingOnly = true,
+  upcomingOnly,
   deadline,
   location = '',
   now = Date.now()
@@ -248,9 +262,9 @@ export function filterSchedule(conferences: ConferenceRecord[], {
   const { filters, rest } = parseKeywordQuery(query, CSCONFS_KEYWORD_SPECS);
   const terms = rest.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const typedMode = filters.deadline?.[0] as DeadlineMode | undefined;
-  const mode: DeadlineMode = typedMode && DEADLINE_MODES.includes(typedMode) ? typedMode : deadline ?? (upcomingOnly ? 'upcoming' : 'all');
-  // Past-only views read like an archive: most recently held first.
-  const newestFirst = mode === 'past' && (filters.deadline?.length ?? 0) <= 1;
+  const mode: DeadlineMode = typedMode && DEADLINE_MODES.includes(typedMode)
+    ? typedMode
+    : deadline ?? (upcomingOnly !== undefined ? (upcomingOnly ? 'upcoming' : 'all') : (terms.length ? 'all' : 'upcoming'));
   return groupConferences(conferences)
     .filter(group => group[0].year >= startYear && group[0].year <= endYear)
     .filter(group => matchesConferenceSet(group[0], confSet))
@@ -266,14 +280,15 @@ export function filterSchedule(conferences: ConferenceRecord[], {
       ? matchesKeywordOptions(filters.deadline, value => DEADLINE_MODES.includes(value as DeadlineMode) && matchesDeadline(group, value as DeadlineMode, now))
       : matchesDeadline(group, mode, now))
     .sort((a, b) => {
-      if (newestFirst) {
+      const deadlineA = scheduleSortKey(a, now);
+      const deadlineB = scheduleSortKey(b, now);
+      if (deadlineA !== deadlineB) return deadlineA - deadlineB;
+      // Past/concluded conferences read like an archive: most recently held first.
+      if (!Number.isFinite(deadlineA)) {
         const heldA = conferenceStart(a[0].date, a[0].year) ?? Date.UTC(a[0].year, 0, 1);
         const heldB = conferenceStart(b[0].date, b[0].year) ?? Date.UTC(b[0].year, 0, 1);
         return heldB - heldA || a[0].name.localeCompare(b[0].name);
       }
-      const deadlineA = scheduleSortKey(a, now);
-      const deadlineB = scheduleSortKey(b, now);
-      if (deadlineA !== deadlineB) return deadlineA - deadlineB;
       const eventA = conferenceStart(a[0].date, a[0].year) ?? Infinity;
       const eventB = conferenceStart(b[0].date, b[0].year) ?? Infinity;
       return eventA - eventB || a[0].name.localeCompare(b[0].name);

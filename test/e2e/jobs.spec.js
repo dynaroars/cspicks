@@ -51,6 +51,17 @@ test('Jobs shows only active postings by default and reveals older ones on reque
 
   await page.locator('#jobs-search').fill('status: all');
   await expect(page.locator('.job-card')).toHaveCount(3);
+
+  // Free-text searches automatically include closed postings below a divider, with a 1-click Active only toggle.
+  await page.locator('#jobs-search').fill('George Mason');
+  await expect(page.locator('.job-card')).toHaveCount(2);
+  await expect(page.locator('.jobs-section-heading')).toContainText('Closed postings (1)');
+  await expect(page.locator('.job-card.is-closed')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Active only' }).click();
+  await expect(page.locator('.job-card')).toHaveCount(1);
+  await expect(page.locator('.job-card.is-closed')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Include closed postings' }).click();
+  await expect(page.locator('.job-card')).toHaveCount(2);
 });
 
 test('search, filters, and the state map narrow the list', async ({ page }) => {

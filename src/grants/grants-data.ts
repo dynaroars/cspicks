@@ -314,12 +314,18 @@ export function filterGrants(grants: Grant[], {
 
     // Free-text Query filter
     if (q) {
+      const audienceKeywords = ['faculty', 'students', 'phd', 'undergrad', 'postdoc'].filter(kind => audienceMatches(grant, kind));
       const textToSearch = [
         grant.id,
         grant.name,
         grant.shortName,
         grant.sponsor,
+        grant.sponsorCategory,
         grant.whoFor,
+        ...(grant.targetAudience || []),
+        ...audienceKeywords,
+        grant.citizenship ? CITIZENSHIP_LABELS[grant.citizenship] : '',
+        grant.locationLabel,
         grant.summary,
         grant.amount,
         grant.deadline,
@@ -327,7 +333,7 @@ export function filterGrants(grants: Grant[], {
         ...(grant.locations || []),
         ...(grant.topics || []),
         ...(grant.eligibility || [])
-      ].join(' ').toLowerCase();
+      ].filter(Boolean).join(' ').toLowerCase();
 
       // Support multi-term queries
       const tokens = q.split(/\s+/).filter(Boolean);

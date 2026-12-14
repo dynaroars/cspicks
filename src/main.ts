@@ -1,14 +1,14 @@
 import { filterSchedule, formatCalendarDate, submissionDeadline } from './csconfs/schedule-data.js';
 import { initAnalysis, refreshAnalysis, setAnalysisTarget } from './analysis.js';
 import { hideComparison, initComparison, isComparing, renderComparison, resolveComparison } from './comparison.js';
-import { getConferenceAreaMap, loadData, publicationMatchesConferenceSet, schoolAliases } from './data.js';
+import { filterByYears, getConferenceAreaMap, loadData, publicationMatchesConferenceSet, schoolAliases } from './data.js';
 import { createFilterBar } from './filters.js';
 import { calculateDiscoveryInsights, calculateSubfieldDiscoveries } from './metrics.js';
 import { renderDeferredContent, renderProfessorCard as renderProfessorCardView, renderSchoolCard as renderSchoolCardView } from './search-cards.js';
 import { createSearchControls, focusSearchOnLoad, renderSearchExamples as renderExampleChips, sample, updateSearchUrl } from './search-controls.js';
 import type { SearchExample } from './search-controls.js';
 import { parseKeywordQuery } from './search-keywords.js';
-import { clearSearchSections, createDblpAuthorSearch, filterSearchRecords, initSearchResults, searchAreaPeople, searchProfessorByAffiliation, searchProfessors, searchSchools, showDefaultRankings } from './search-results.js';
+import { clearSearchSections, createDblpAuthorSearch, filterSearchRecords, findMatchingArea, findMatchingConference, initSearchResults, searchAreaPeople, searchProfessorByAffiliation, searchProfessors, searchSchools, showDefaultRankings } from './search-results.js';
 import { SITE_NAME, updatePageMeta } from './seo.js';
 import { areaLabels, cleanName, countryFlagEmoji, escapeHtml, getConferenceLabel, getInstitutionShortName } from './shared.js';
 import { rankSuggestions } from './suggestion-box.js';
@@ -330,7 +330,16 @@ function updateSeoForCurrentView(query: string | null | undefined) {
 // Search's empty-query landing browses every university and professor;
 // Discoveries uses the same shell but shows the insight-card grid where
 // those lists would go instead.
+function clearSearchFilterHint() {
+  const hint = document.getElementById('search-filter-hint');
+  if (hint) {
+    hint.hidden = true;
+    hint.textContent = '';
+  }
+}
+
 function showLandingState() {
+  clearSearchFilterHint();
   if (isDiscoveries) {
     displayIntegratedAnalysis(null);
     hideComparison();
@@ -646,6 +655,7 @@ function runQuery(query: string, { includeDblp = true }: { includeDblp?: boolean
   const effective = scope ? (rest || singleValue) : rest;
   const comparison = resolveComparison(effective);
   if (comparison) {
+    clearSearchFilterHint();
     clearSearchSections();
     displayIntegratedAnalysis(null);
     renderComparison(comparison);
@@ -665,7 +675,102 @@ function runQuery(query: string, { includeDblp = true }: { includeDblp?: boolean
   if (includeDblp && !scope) searchDBLPAuthors(normalized);
   else document.getElementById('dblp-results')!.innerHTML = '';
   updateIntegratedAnalysis(Object.keys(keywordFilters).length > 1 ? '' : normalized);
+  updateSearchFilterHint(normalized, Boolean(Object.keys(keywordFilters).length));
   return false;
+}
+
+function countDirectSearchMatches(data: FilteredData, query: string) {
+  const effectiveQuery = (schoolAliases[query] || query).toLowerCase();
+  const schoolTokens = effectiveQuery.split(/\s+/).filter(Boolean);
+  const rawTokens = query.split(/\s+/).filter(Boolean);
+  const schools = Object.values(data.schools).filter(s => {
+    if (!s.name) return false;
+    const name = s.name.toLowerCase();
+    return schoolTokens.every(token => name.includes(token)) || rawTokens.every(token => name.includes(token));
+  }).length;
+  const professors = Object.values(data.professors).filter(p => {
+    const names = [p.name, ...(p.aliases || [])].join(' ').toLowerCase();
+    return rawTokens.every(token => names.includes(token));
+  }).length;
+  return schools + professors;
+}
+
+/** When hidden Dataset settings (e.g. default USA region or 10-year window) hide every match, offer a 1-click rescue. */
+function updateSearchFilterHint(query: string, hasKeywords: boolean) {
+  clearSearchFilterHint();
+  const hint = document.getElementById('search-filter-hint');
+  if (!hint || !rawData || !query || hasKeywords) return;
+  if (findMatchingConference(query) || findMatchingArea(schoolAliases[query] || query) || countDirectSearchMatches(appData, query) > 0) return;
+
+  const regionSelect = document.getElementById('region-select') as HTMLSelectElement | null;
+  const startSelect = document.getElementById('start-year') as HTMLSelectElement | null;
+  const regionLabel = regionSelect?.selectedOptions[0]?.textContent || filters.region.toUpperCase();
+  const showRescue = (message: string, buttonLabel: string, onClick: () => void) => {
+    hint.textContent = message;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'filter-rescue-btn';
+    button.textContent = buttonLabel;
+    button.addEventListener('click', onClick);
+    hint.append(' ', button);
+    hint.hidden = false;
+  };
+
+  if (filters.region !== 'world') {
+    const worldCount = countDirectSearchMatches(
+      filterByYears(rawData, filters.startYear, filters.endYear, 'world', filters.historyMap, filters.aliasMap, filters.confSet, filters.corePubsMap),
+      query
+    );
+    if (worldCount > 0) {
+      showRescue(
+        `No matches in ${regionLabel} — found ${worldCount} ${worldCount === 1 ? 'match' : 'matches'} worldwide.`,
+        'Switch to World',
+        () => {
+          if (!regionSelect) return;
+          regionSelect.value = 'world';
+          regionSelect.dispatchEvent(new Event('change'));
+        }
+      );
+      return;
+    }
+  }
+
+  const earliestYear = Number(startSelect?.options[0]?.value || 1970);
+  if (filters.startYear > earliestYear) {
+    const allYearsCount = countDirectSearchMatches(
+      filterByYears(rawData, earliestYear, filters.endYear, filters.region, filters.historyMap, filters.aliasMap, filters.confSet, filters.corePubsMap),
+      query
+    );
+    if (allYearsCount > 0) {
+      showRescue(
+        `No matches in ${filters.startYear}–${filters.endYear} — found ${allYearsCount} across ${earliestYear}–${filters.endYear}.`,
+        `Search all years (${earliestYear}–${filters.endYear})`,
+        () => {
+          if (!startSelect) return;
+          startSelect.value = String(earliestYear);
+          startSelect.dispatchEvent(new Event('change'));
+        }
+      );
+      return;
+    }
+    if (filters.region !== 'world') {
+      const allWorldCount = countDirectSearchMatches(
+        filterByYears(rawData, earliestYear, filters.endYear, 'world', filters.historyMap, filters.aliasMap, filters.confSet, filters.corePubsMap),
+        query
+      );
+      if (allWorldCount > 0) {
+        showRescue(
+          `No matches in ${regionLabel} (${filters.startYear}–${filters.endYear}) — found ${allWorldCount} worldwide across ${earliestYear}–${filters.endYear}.`,
+          'Switch to World & all years',
+          () => {
+            if (regionSelect) regionSelect.value = 'world';
+            if (startSelect) startSelect.value = String(earliestYear);
+            (regionSelect || startSelect)?.dispatchEvent(new Event('change'));
+          }
+        );
+      }
+    }
+  }
 }
 
 function showIntegratedAnalysis(type: AnalysisTarget['type'], name: string) {

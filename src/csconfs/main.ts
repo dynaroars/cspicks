@@ -3,11 +3,11 @@ import { rankSuggestions } from '../suggestion-box.js';
 import { initTooltipPositioning } from '../tooltip-position.js';
 import { SITE_NAME, updatePageMeta } from '../seo.js';
 import { createFavoritesStore, onFavoriteChange, onlyFavorites, prioritizeFavorites, wantsFavoritesOnly, wireFavoriteToggles } from '../favorites.js';
-import { keywordValue, parseKeywordQuery, restoreKeywordQuery, setQueryKeyword } from '../search-keywords.js';
+import { keywordValue, restoreKeywordQuery, setQueryKeyword } from '../search-keywords.js';
 import { createSearchControls, focusSearchOnLoad, renderSearchExamples as renderExampleChips, sample, searchChoices, updateSearchUrl } from '../search-controls.js';
 import { areaLabels } from '../shared.js';
 import { parsePlace } from './place.js';
-import { CSCONFS_KEYWORD_SPECS, DEADLINE_MODES, filterSchedule, scheduleSuggestions } from './schedule-data.js';
+import { CSCONFS_KEYWORD_SPECS, DEADLINE_MODES, effectiveDeadlineMode, filterSchedule, hasSearchTerms, isUpcoming, scheduleSuggestions } from './schedule-data.js';
 import { LOCATION_REGIONS } from './place.js';
 import { renderScheduleCard } from './schedule-render.js';
 import type { DeadlineMode } from './schedule-data.js';
@@ -23,10 +23,13 @@ const status = document.getElementById('csconfs-status')!;
 const favorites = createFavoritesStore('cspicks:csconfs-favorites');
 let conferences: ConferenceRecord[] = [];
 let filters: FilterController;
+let earliestYear = currentYear;
+let latestYear = currentYear + 1;
+let customYears = params.has('start') || params.has('end');
 
-const deadlineMode = () => (parseKeywordQuery(input.value, CSCONFS_KEYWORD_SPECS).filters.deadline?.[0] || 'upcoming') as DeadlineMode;
+const deadlineMode = () => effectiveDeadlineMode(input.value);
 
-function updateUrl() {
+function updateUrl(searchingAllYears = false) {
   const next = filters.toParams();
   const query = input.value.trim();
   if (query) next.set('q', query);
@@ -34,44 +37,86 @@ function updateUrl() {
   updatePageMeta({
     title: query ? `${query} - CS Conference Schedule - ${SITE_NAME}` : `${SITE_NAME} - CS Conference Schedule`,
     description: query
-      ? `Conference dates and submission deadlines matching “${query}” for ${filters.startYear}–${filters.endYear}.`
+      ? searchingAllYears
+        ? `Conference dates and submission deadlines matching “${query}”.`
+        : `Conference dates and submission deadlines matching “${query}” for ${filters.startYear}–${filters.endYear}.`
       : `Search computer science conference dates and submission deadlines for ${filters.startYear}–${filters.endYear}.`
   });
 }
 
 function render() {
   if (!conferences.length) return;
+  const now = Date.now();
   const mode = deadlineMode();
+  const searching = hasSearchTerms(input.value);
+  const searchingAllYears = searching && !customYears;
   const favoritesOnly = wantsFavoritesOnly(input.value);
   const matched = filterSchedule(conferences, {
-    startYear: filters.startYear,
-    endYear: filters.endYear,
+    startYear: searchingAllYears ? earliestYear : filters.startYear,
+    endYear: searchingAllYears ? latestYear : filters.endYear,
     confSet: filters.confSet,
     query: input.value,
     deadline: mode,
+    now
   });
   const favoriteIdOf = (group: typeof matched[number]) => `${group[0].name} ${group[0].year}`;
-  const groups = favoritesOnly ? onlyFavorites(matched, favoriteIdOf, favorites) : prioritizeFavorites(matched, favoriteIdOf, favorites);
-  results.innerHTML = groups.map(group => renderScheduleCard(group, Date.now(), favorites.isFavorite)).join('');
-  const suffix = mode === 'upcoming' ? ' upcoming' : mode === 'open' ? ' open-deadline' : mode === 'passed' ? ' past-deadline, still ahead' : mode === 'past' ? ' past' : '';
-  status.textContent = groups.length
-    ? `${groups.length} matching${suffix} conference${groups.length === 1 ? '' : 's'}`
-    : favoritesOnly ? 'No starred conferences match. Star a conference with the ☆ button, or clear “favorites: only” from search.' : `No conferences match these years, venue set, and search terms.`;
-  if (mode === 'past' && filters.startYear >= currentYear) status.append(' (widen Conference years for earlier editions)');
-  status.append(' · ', pastToggle(mode));
-  document.getElementById('csconfs-count')!.textContent = `${groups.length} conferences during`;
-  updateUrl();
+  const orderFavorites = (list: typeof matched) => favoritesOnly
+    ? onlyFavorites(list, favoriteIdOf, favorites)
+    : prioritizeFavorites(list, favoriteIdOf, favorites);
+  const upcomingGroups = orderFavorites(matched.filter(group => isUpcoming(group, now)));
+  const pastGroups = orderFavorites(matched.filter(group => !isUpcoming(group, now)));
+  const total = upcomingGroups.length + pastGroups.length;
+  const renderCard = (group: typeof matched[number]) => renderScheduleCard(group, now, favorites.isFavorite);
+  results.innerHTML = upcomingGroups.length && pastGroups.length
+    ? `${upcomingGroups.map(renderCard).join('')}<h3 class="csconfs-section-heading">Past conferences (${pastGroups.length})</h3>${pastGroups.map(renderCard).join('')}`
+    : [...upcomingGroups, ...pastGroups].map(renderCard).join('');
+
+  if (!total) {
+    status.textContent = favoritesOnly
+      ? 'No starred conferences match. Star a conference with the ☆ button, or clear “favorites: only” from search.'
+      : searchingAllYears
+        ? 'No conferences match this venue set and search terms.'
+        : 'No conferences match these years, venue set, and search terms.';
+  } else if (upcomingGroups.length && pastGroups.length) {
+    status.textContent = `${total} matching conferences (${upcomingGroups.length} upcoming, ${pastGroups.length} past)`;
+  } else {
+    const suffix = mode === 'open' ? ' open-deadline'
+      : mode === 'passed' ? ' past-deadline, still ahead'
+      : pastGroups.length ? ' past' : ' upcoming';
+    status.textContent = `${total} matching${suffix} conference${total === 1 ? '' : 's'}`;
+  }
+  if (mode === 'past' && !searchingAllYears && filters.startYear >= currentYear) {
+    status.append(' (widen Conference years for earlier editions)');
+  }
+  const toggle = pastToggle(mode, searching, upcomingGroups.length, pastGroups.length);
+  if (toggle) status.append(' · ', toggle);
+  document.getElementById('csconfs-count')!.textContent = searchingAllYears
+    ? `${total} conferences across all years · Limit to`
+    : `${total} conferences during`;
+  updateUrl(searchingAllYears);
 }
 
-/** One-click switch between the default upcoming view and held conferences (`deadline: past`). */
-function pastToggle(mode: DeadlineMode) {
+/** One-click toggle between upcoming and past/all views, adapting cleanly when a search already includes past editions. */
+function pastToggle(mode: DeadlineMode, searching: boolean, upcomingCount: number, pastCount: number) {
+  if (searching) {
+    if (mode === 'all') {
+      if (!upcomingCount || !pastCount) return null;
+      return deadlineButton('Upcoming only', ['upcoming']);
+    }
+    if (mode === 'past') return deadlineButton('Show upcoming conferences', ['upcoming']);
+    return deadlineButton('Include past conferences', []);
+  }
   const showingPast = mode === 'past' || mode === 'all';
+  return deadlineButton(showingPast ? 'Show upcoming conferences' : 'Show past conferences', showingPast ? [] : ['past']);
+}
+
+function deadlineButton(label: string, values: string[]) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'csconfs-past-toggle';
-  button.textContent = showingPast ? 'Show upcoming conferences' : 'Show past conferences';
+  button.textContent = label;
   button.addEventListener('click', () => {
-    input.value = setQueryKeyword(input.value, 'deadline', showingPast ? [] : ['past'], CSCONFS_KEYWORD_SPECS);
+    input.value = setQueryKeyword(input.value, 'deadline', values, CSCONFS_KEYWORD_SPECS);
     render();
     renderExamples();
   });
@@ -94,10 +139,16 @@ function buildSuggestions() {
     },
     emptyText: 'No matching conference or research area',
     getGroups: query => {
-      const items = scheduleSuggestions(conferences, filters.startYear, filters.endYear, filters.confSet);
+      const confItems = scheduleSuggestions(
+        conferences,
+        customYears ? filters.startYear : earliestYear,
+        customYears ? filters.endYear : latestYear,
+        filters.confSet
+      );
+      const areaItems = scheduleSuggestions(conferences, filters.startYear, filters.endYear, filters.confSet);
       return [
-        ['Conferences', rankSuggestions(items.conferences, query, 10)],
-        ['Research areas', rankSuggestions(items.areas, query, 8)]
+        ['Conferences', rankSuggestions(confItems.conferences, query, 10)],
+        ['Research areas', rankSuggestions(areaItems.areas, query, 8)]
       ];
     },
     onSelect: item => {
@@ -131,11 +182,12 @@ async function init() {
     if (!response.ok) throw new Error(`Conference data request failed (${response.status})`);
     conferences = await response.json();
 
-    const earliestYear = conferences.reduce((min, conf) => Math.min(min, conf.year), currentYear);
+    earliestYear = conferences.reduce((min, conf) => Math.min(min, conf.year), currentYear);
+    latestYear = conferences.reduce((max, conf) => Math.max(max, conf.year), currentYear + 1);
     filters = createFilterBar('#filter-bar', {
       label: 'Conference schedule filters',
       fields: ['years', 'confSet'],
-      years: { min: earliestYear, max: currentYear + 1 },
+      years: { min: earliestYear, max: latestYear },
       defaults: { startYear: currentYear, endYear: currentYear + 1 },
       persist: { years: false },
       prefix: 'Conference years',
@@ -147,6 +199,9 @@ async function init() {
         renderExamples();
       }
     });
+    for (const id of ['#start-year', '#end-year']) {
+      filters.element.querySelector(id)?.addEventListener('change', () => { customYears = true; }, { capture: true });
+    }
     input.value = restoreKeywordQuery(params, { loc: 'loc', deadline: 'deadline', favorites: 'favorites' });
     if (params.get('upcoming') === 'false' && !params.has('deadline')) input.value += ' deadline: all';
     wireFavoriteToggles(results, favorites);

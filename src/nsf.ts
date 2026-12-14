@@ -1,3 +1,4 @@
+import { schoolAliases } from './data/institution-aliases.js';
 import { cleanName, escapeHtml, getInstitutionShortName } from './shared.js';
 import type { KeywordSpec } from './search-keywords.js';
 import type { AttributedNsfAward, FilteredSchool, FundingFaculty, FundingIndex, FundingSchool, NsfAward, NsfDataset } from './types.js';
@@ -237,10 +238,23 @@ export function renderFundingSchoolCard(school: FundingSchool, { expanded = fals
   </article>`;
 }
 
+export function resolveFundingSchoolName(query: string) {
+  const key = query.trim().toLowerCase();
+  return schoolAliases[key] || query.trim();
+}
+
 export function fundingMatches(record: FundingFaculty, query: string) {
-  const haystack = [record.name, record.affiliation, ...(record.awards || []).flatMap(award => [award.title, award.program, award.programManager, award.division, award.directorate])]
-    .filter(Boolean).join(' ').toLowerCase();
-  return query.trim().toLowerCase().split(/\s+/).every(token => haystack.includes(token));
+  const trimmed = query.trim().toLowerCase();
+  const shortAff = record.affiliation ? getInstitutionShortName(record.affiliation) : '';
+  const canonical = schoolAliases[trimmed]?.toLowerCase();
+  if (canonical && record.affiliation?.toLowerCase() === canonical) return true;
+  const haystack = [
+    record.name,
+    record.affiliation,
+    shortAff !== record.affiliation ? shortAff : '',
+    ...(record.awards || []).flatMap(award => [award.id, award.title, award.program, award.programManager, award.division, award.directorate])
+  ].filter(Boolean).join(' ').toLowerCase();
+  return trimmed.split(/\s+/).every(token => haystack.includes(token));
 }
 
 function normalizedSearchTokens(value: unknown) {
@@ -256,8 +270,14 @@ export function fundingFacultyNameMatches(record: FundingFaculty, query: string)
 }
 
 export function fundingSchoolNameMatches(record: FundingSchool, query: string) {
-  const name = String(record?.name || '').toLowerCase();
-  return query.trim().toLowerCase().split(/\s+/).every(token => name.includes(token));
+  const name = String(record?.name || '');
+  const trimmed = query.trim().toLowerCase();
+  if (!trimmed) return false;
+  const canonical = schoolAliases[trimmed]?.toLowerCase();
+  if (canonical && name.toLowerCase() === canonical) return true;
+  const shortName = getInstitutionShortName(name);
+  const haystack = `${name} ${shortName !== name ? shortName : ''}`.toLowerCase();
+  return trimmed.split(/\s+/).every(token => haystack.includes(token));
 }
 
 export function calculateFundingDiscoveries(current: FundingIndex, prior: FundingIndex, publicationSchools: Record<string, FilteredSchool> = {}) {

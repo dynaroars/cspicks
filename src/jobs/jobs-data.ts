@@ -103,7 +103,7 @@ export const JOBS_KEYWORD_SPECS: KeywordSpec[] = [
   { key: 'level', aliases: ['rank'], example: 'level: assistant', description: 'assistant, associate, full, or open rank' },
   { key: 'dept', aliases: ['department', 'unit'], example: 'dept: information', description: 'Hiring unit: cs, information (IST/iSchool), ece, data, lab (industry/national labs), or other' },
   { key: 'visa', aliases: ['sponsorship'], example: 'visa: possible', description: 'What the posting says about visa sponsorship: yes, case, no, not-stated, unknown (not checked yet), or possible (anything but no)' },
-  { key: 'status', example: 'status: closed', description: '"active" (default), "closed" (older postings), or "all"' },
+  { key: 'status', example: 'status: closed', description: '"active" (default when browsing), "closed" (older postings), or "all" (default when searching)' },
   { key: 'deadline', aliases: ['closing'], example: 'deadline: soon', description: 'soon (next 30 days), week (next 7 days), rolling, or none (no deadline listed)' },
   { key: 'added', aliases: ['new'], example: 'added: week', description: 'Added to CS Picks recently: week, month, or a number of days' },
   PROGRESS_KEYWORD_SPEC,
@@ -143,7 +143,20 @@ export function jobCalendarEvents(job: Job, now = Date.now()): CalendarEvent[] {
   return events;
 }
 
-type StatusFilter = 'active' | 'closed' | 'all';
+export type StatusFilter = 'active' | 'closed' | 'all';
+const STATUS_VALUES: StatusFilter[] = ['active', 'closed', 'all'];
+
+/** True when the search box contains free-text terms (not empty or keyword-only filters). */
+export function hasJobSearchTerms(query: string) {
+  return parseKeywordQuery(query, JOBS_KEYWORD_SPECS).rest.trim().length > 0;
+}
+
+/** Explicit `status:` wins; otherwise free-text searches include closed postings (`all`) while browsing shows `active`. */
+export function effectiveJobStatus(query: string): StatusFilter {
+  const typed = parseKeywordQuery(query, JOBS_KEYWORD_SPECS).filters.status?.[0] as StatusFilter | undefined;
+  if (typed && STATUS_VALUES.includes(typed)) return typed;
+  return hasJobSearchTerms(query) ? 'all' : 'active';
+}
 export type JobSort = 'deadline' | 'posted' | 'added' | 'school';
 export const JOB_SORTS: JobSort[] = ['deadline', 'posted', 'added', 'school'];
 
@@ -306,9 +319,15 @@ export function filterValues(choice: FilterChoice | undefined): string[] {
 }
 
 function searchText(job: Job) {
+  const countryCode = (job.country || 'US').toUpperCase();
+  const countryName = countryDisplayName(countryCode);
+  const countryExtras = countryCode === 'GB' ? 'uk united kingdom' : countryCode === 'US' ? 'usa united states' : '';
+  const continent = jobContinent(job);
+  const continentName = continent ? CONTINENT_LABELS[continent]?.replace(/^[^\p{L}]+/u, '') || '' : '';
+  const unitKind = jobUnitKind(job);
   return [
-    job.id, job.school, job.department, job.title, job.city, job.state, US_STATES[job.state],
-    job.country,
+    job.id, job.school, job.department, unitKind, DEPARTMENT_LABELS[unitKind], job.title, job.city, job.state, US_STATES[job.state],
+    countryCode, countryName, countryExtras, continentName,
     TRACK_LABELS[job.track], job.level ? LEVEL_LABELS[job.level] : '', job.summary, job.anyArea ? 'all areas any area open' : '',
     job.visaSponsorship && job.visaSponsorship !== 'not-stated' ? VISA_LABELS[job.visaSponsorship] : '',
     ...job.areas.map(area => `${area} ${areaLabels[area] || ''}`)

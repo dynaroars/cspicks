@@ -88,6 +88,11 @@ test('funding compares two universities with vs', async ({ page }) => {
   await page.goto('nsf.html?q=George%20Mason%20University');
   await expect(page.locator('#funding-school-results .funding-card').first()).toBeVisible();
   await expect(comparison).toBeHidden();
+
+  // Common school abbreviations work directly in search and A vs B comparisons.
+  await page.goto('nsf.html?q=GMU%20vs%20UIUC');
+  await expect(comparison).toBeVisible();
+  await expect(comparison.locator('.comparison-cards .funding-card')).toHaveCount(2);
 });
 
 test('funding suggestions complete both sides of a vs query', async ({ page }) => {

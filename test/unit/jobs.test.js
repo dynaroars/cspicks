@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {
-  continentCounts, deadlineLabel, filterJobs, formatDay, groupBySchool, isActive, jobProblems, jobsSuggestions, parseJobs, stateCounts
+  continentCounts, deadlineLabel, effectiveJobStatus, filterJobs, formatDay, groupBySchool, isActive, jobProblems, jobsSuggestions, parseJobs, stateCounts
 } from '../../src/jobs/jobs-data.js';
 import { exportFileName, jobsToMarkdown, renderJobCard, renderSchoolCard, renderStateMap } from '../../src/jobs/jobs-render.js';
 import { STATE_TILE_ROWS, US_STATES, resolveState } from '../../src/jobs/jobs-data.js';
@@ -324,4 +324,27 @@ test('crawl queue can be limited to US or to international schools', () => {
   assert.deepEqual(names('intl'), ['Uni Berlin']);
   assert.deepEqual(names('US'), ['US U', 'Old U']);
   assert.deepEqual(names(null), ['US U', 'Old U', 'Uni Berlin']);
+});
+
+test('free-text searches default to including closed jobs, and match country names and department labels', () => {
+  assert.equal(effectiveJobStatus(''), 'active');
+  assert.equal(effectiveJobStatus('track: teaching loc: TX'), 'active');
+  assert.equal(effectiveJobStatus('Stanford'), 'all');
+  assert.equal(effectiveJobStatus('Stanford status: active'), 'active');
+
+  const intl = [
+    job({ id: 'de-1', school: 'TU Munich', country: 'DE', state: '', city: 'Munich', department: 'Informatics' }),
+    job({ id: 'uk-1', school: 'Oxford', country: 'GB', state: '', city: 'Oxford', department: 'Computer Science' }),
+    job({ id: 'ch-1', school: 'ETH Zurich', country: 'CH', state: '', city: 'Zurich', department: 'Electrical Engineering' })
+  ];
+  assert.deepEqual(ids(filterJobs(intl, { query: 'Germany', now: NOW })), ['de-1']);
+  assert.deepEqual(ids(filterJobs(intl, { query: 'UK', now: NOW })), ['uk-1']);
+  assert.deepEqual(ids(filterJobs(intl, { query: 'United Kingdom', now: NOW })), ['uk-1']);
+  assert.deepEqual(ids(filterJobs(intl, { query: 'Switzerland', now: NOW })), ['ch-1']);
+  assert.deepEqual(ids(filterJobs(intl, { query: 'Europe', now: NOW })).length, 3);
+  assert.deepEqual(ids(filterJobs(intl, { query: 'ece', now: NOW })), ['ch-1']);
+
+  assert.match(renderJobCard(jobs[3], () => false, NOW), /job-card is-closed/);
+  assert.match(renderJobCard(jobs[3], () => false, NOW), /job-chip-closed[^>]*>Closed</);
+  assert.doesNotMatch(renderJobCard(jobs[0], () => false, NOW), /job-card is-closed/);
 });

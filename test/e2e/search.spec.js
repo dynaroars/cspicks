@@ -530,3 +530,15 @@ test('shared search completes keywords and combines constraints without opening 
   await input.press('Escape');
   await expect(page.locator('#school-results .card').first()).toBeVisible();
 });
+
+test('search offers a 1-click Switch to World rescue when hidden region settings hide all matches', async ({ page }) => {
+  await page.goto('./?region=europe&percapita=false');
+  await page.locator('#main-search').fill('George Mason University');
+  const rescue = page.locator('#search-filter-hint');
+  await expect(rescue).toBeVisible();
+  await expect(rescue).toContainText('worldwide');
+  await rescue.getByRole('button', { name: 'Switch to World' }).click();
+  await expect(page.locator('#region-select')).toHaveValue('world');
+  await expect(rescue).toBeHidden();
+  await expect(page.locator('#school-results')).toContainText('George Mason University');
+});

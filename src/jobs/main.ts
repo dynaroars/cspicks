@@ -1,7 +1,7 @@
 /**
  * Academic Jobs page controller: search, filters, US state map, position/school views.
  */
-import { CONTINENT_LABELS, DEPARTMENT_LABELS, JOBS_KEYWORD_SPECS, JOB_SORTS, LEVEL_LABELS, jobCalendarEvents, STATE_TILE_ROWS, TRACK_LABELS, US_STATES, VISA_FILTER_LABELS, continentCounts, filterJobs, groupBySchool, jobsSuggestions, loadJobsData, resolveState, stateCounts } from './jobs-data.js';
+import { CONTINENT_LABELS, DEPARTMENT_LABELS, effectiveJobStatus, hasJobSearchTerms, isActive, JOBS_KEYWORD_SPECS, JOB_SORTS, LEVEL_LABELS, jobCalendarEvents, STATE_TILE_ROWS, TRACK_LABELS, US_STATES, VISA_FILTER_LABELS, continentCounts, filterJobs, groupBySchool, jobsSuggestions, loadJobsData, resolveState, stateCounts } from './jobs-data.js';
 import { filterLabs, loadLabsData, renderLabs } from './labs.js';
 import type { Lab } from './labs.js';
 import { exportFileName, jobsToMarkdown, renderJobCard, renderSchoolCard, renderStateMap } from './jobs-render.js';
@@ -12,7 +12,7 @@ import { SITE_NAME, updatePageMeta } from '../seo.js';
 import { areaLabels } from '../shared.js';
 import { createFavoritesStore, onFavoriteChange, onlyFavorites, prioritizeFavorites, wantsFavoritesOnly, wireFavoriteToggles } from '../favorites.js';
 import { keywordValue, parseKeywordQuery, restoreKeywordQuery, setQueryKeyword } from '../search-keywords.js';
-import type { JobFilters, JobSort } from './jobs-data.js';
+import type { JobFilters, JobSort, StatusFilter } from './jobs-data.js';
 import type { Job } from '../types.js';
 import { downloadCalendar } from '../calendar.js';
 import { createProgressStore, filterByProgress, PROGRESS_SEARCH_CHOICES, wireProgressPickers } from '../progress.js';
@@ -68,11 +68,17 @@ function updateUrl(current: ReturnType<typeof state>) {
 function render() {
   if (!allJobs.length && !statusText.dataset.loaded) return;
   const current = state();
-  const filters: JobFilters = { ...current, now: Date.now() };
+  const now = Date.now();
+  const searching = hasJobSearchTerms(current.query);
+  const status = effectiveJobStatus(current.query);
+  const filters: JobFilters = { ...current, status, now };
   const favoritesOnly = wantsFavoritesOnly(current.query);
   // Starred postings lead the list; "favorites only" hides the rest.
   const byFavorites = (list: Job[]) => filterByProgress(favoritesOnly ? onlyFavorites(list, job => job.id, favorites) : prioritizeFavorites(list, job => job.id, favorites), current.query, JOBS_KEYWORD_SPECS, job => job.id, progress);
-  const shown = byFavorites(filterJobs(allJobs, filters));
+  const matched = filterJobs(allJobs, filters);
+  const activeJobs = byFavorites(matched.filter(job => isActive(job, now)));
+  const closedJobs = byFavorites(matched.filter(job => !isActive(job, now)));
+  const shown = current.view === 'school' ? byFavorites(matched) : [...activeJobs, ...closedJobs];
   renderContinentOptions(byFavorites(filterJobs(allJobs, { ...filters, continent: 'world' })));
   // The map ignores its own state filter so every state keeps a count.
   const counts = stateCounts(byFavorites(filterJobs(allJobs, filters, true)));
@@ -82,31 +88,71 @@ function render() {
   mapClear.hidden = !selectedStates.length;
   mapClear.textContent = `Clear ${selectedStates.length === 1 ? US_STATES[selectedStates[0]!] : `${selectedStates.length} states`}`;
 
-  const now = Date.now();
   if (!shown.length) {
+    const worldCount = current.continent !== 'world'
+      ? byFavorites(filterJobs(allJobs, { ...filters, continent: 'world' })).length
+      : 0;
+    const closedCount = !worldCount && status === 'active'
+      ? byFavorites(filterJobs(allJobs, { ...filters, status: 'all' })).length
+      : 0;
+    const rescueActions = [
+      worldCount ? `<button type="button" class="btn-secondary" id="search-jobs-worldwide">Search Worldwide (${worldCount} matching)</button>` : '',
+      closedCount ? `<button type="button" class="btn-secondary" id="include-closed-jobs">Show ${closedCount} closed posting${closedCount === 1 ? '' : 's'}</button>` : '',
+      allJobs.length ? '<button type="button" class="btn-secondary" id="reset-jobs-filters">Reset all filters</button>' : ''
+    ].filter(Boolean).join(' ');
     results.innerHTML = `<div class="empty-state jobs-empty">
       <h3>${favoritesOnly ? 'No starred positions match' : allJobs.length ? 'No matching positions' : 'No postings yet'}</h3>
       <p>${favoritesOnly ? 'Star a posting with the ☆ button to keep it here, or clear “favorites: only” from search.' : allJobs.length
-        ? 'Try broadening your search, searching “status: all”, or clearing some filters.'
+        ? worldCount
+          ? `None in ${CONTINENT_LABELS[current.continent]?.replace(/^[^\p{L}]+/u, '') || current.continent}, but ${worldCount} match worldwide.`
+          : closedCount
+            ? `No active openings match, but ${closedCount} closed posting${closedCount === 1 ? '' : 's'} match.`
+            : 'Try broadening your search, searching “status: all”, or clearing some filters.'
         : 'Postings are added as department hiring pages are crawled and as people submit them.'}
         You can also <a href="submit.html?type=job">submit a posting</a>.</p>
-      ${allJobs.length ? '<button type="button" class="btn-secondary" id="reset-jobs-filters">Reset all filters</button>' : ''}
+      ${rescueActions ? `<div class="empty-state-actions">${rescueActions}</div>` : ''}
     </div>`;
   } else if (current.view === 'school') {
     results.innerHTML = groupBySchool(shown).map(group => renderSchoolCard(group, favorites.isFavorite, now, progress.get)).join('');
+  } else if (activeJobs.length && closedJobs.length) {
+    results.innerHTML = `${activeJobs.map(job => renderJobCard(job, favorites.isFavorite, now, true, progress.get)).join('')}<h3 class="jobs-section-heading">Closed postings (${closedJobs.length})</h3>${closedJobs.map(job => renderJobCard(job, favorites.isFavorite, now, true, progress.get)).join('')}`;
   } else {
     results.innerHTML = shown.map(job => renderJobCard(job, favorites.isFavorite, now, true, progress.get)).join('');
   }
 
-  const status = parseKeywordQuery(current.query, JOBS_KEYWORD_SPECS).filters.status?.[0] || 'active';
-  const label = status === 'active' ? 'active ' : status === 'closed' ? 'closed ' : '';
   const schools = new Set(shown.filter(job => !job.lab).map(job => job.school)).size;
   const labs = new Set(shown.filter(job => job.lab).map(job => job.lab)).size;
   const places = [schools ? `${schools} school${schools === 1 ? '' : 's'}` : '', labs ? `${labs} lab${labs === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ');
-  statusText.textContent = `Showing ${shown.length} ${label}position${shown.length === 1 ? '' : 's'}${places ? ` at ${places}` : ''} of ${allJobs.length} listed`;
+  if (activeJobs.length && closedJobs.length) {
+    statusText.textContent = `Showing ${shown.length} positions (${activeJobs.length} active, ${closedJobs.length} closed)${places ? ` at ${places}` : ''} of ${allJobs.length} listed`;
+  } else {
+    const label = status === 'active' ? 'active ' : status === 'closed' || closedJobs.length ? 'closed ' : '';
+    statusText.textContent = `Showing ${shown.length} ${label}position${shown.length === 1 ? '' : 's'}${places ? ` at ${places}` : ''} of ${allJobs.length} listed`;
+  }
+  const toggle = jobStatusToggle(status, searching, activeJobs.length, closedJobs.length);
+  if (toggle) statusText.append(' · ', toggle);
   countElement.textContent = `${shown.length} position${shown.length === 1 ? '' : 's'}`;
   renderLabsSection(current.query, shown);
   updateUrl(current);
+}
+
+/** One-click toggle between active and closed/all postings, matching CS Confs' past toggle. */
+function jobStatusToggle(status: StatusFilter, searching: boolean, activeCount: number, closedCount: number) {
+  const makeButton = (label: string, values: string[]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'jobs-status-toggle';
+    button.textContent = label;
+    button.addEventListener('click', () => setFilter('status', values));
+    return button;
+  };
+  if (searching) {
+    if (status === 'all') return activeCount && closedCount ? makeButton('Active only', ['active']) : null;
+    if (status === 'closed') return makeButton('Show active postings', ['active']);
+    return makeButton('Include closed postings', []);
+  }
+  const showingClosed = status === 'closed' || status === 'all';
+  return makeButton(showingClosed ? 'Show active postings' : 'Show closed postings', showingClosed ? [] : ['closed']);
 }
 
 /**
@@ -179,11 +225,12 @@ function buildSuggestions() {
     specs: JOBS_KEYWORD_SPECS, example: 'track: teaching loc: TX,VA level: assistant',
     examples: document.getElementById('jobs-examples'), onQuery: () => render(),
     getKeywordSources: () => keywordSources,
-    emptyText: 'No matching school, area, or state',
+    emptyText: 'No matching school, area, state, or country',
     getGroups: query => [
       ['Schools', rankSuggestions(items.schools, query, 8)],
       ['Research areas', rankSuggestions(items.areas, query, 5)],
       ['States', rankSuggestions(items.states, query, 5)],
+      ['Countries', rankSuggestions(items.countries.map(({ value: _code, ...rest }) => rest), query, 5)],
       ['Position types', rankSuggestions(items.tracks, query, 4)]
     ],
     onSelect: item => {
@@ -236,6 +283,12 @@ function setupEvents() {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     if (target.closest('#reset-jobs-filters')) return resetFilters();
+    if (target.closest('#search-jobs-worldwide')) {
+      continent = 'world';
+      render();
+      return;
+    }
+    if (target.closest('#include-closed-jobs')) return setFilter('status', ['all']);
     const calendar = target.closest<HTMLElement>('[data-calendar-job]');
     if (calendar) {
       const job = allJobs.find(item => item.id === calendar.dataset.calendarJob);
