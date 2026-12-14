@@ -1715,9 +1715,10 @@
     "FC": {
       "lastCheckedAt": "2026-12-13T20:05:29.918Z",
       "outcome": "complete",
-      "summary": "FC27 important dates: paper submission 2026-09-17 (record had 09-24), AoE UTC-12; notification 2026-11-05 unchanged. Venue city not stated, so place left as is.",
+      "summary": "FC27 CFP: paper submission extended 2026-09-17 -> 2026-09-24 (firm), notification 2026-11-12, AoE UTC-12 (auditor corrected: the home page date list is an HTML comment). Venue city not stated, so place left as is.",
       "checkedUrls": [
-        "https://fc27.ifca.ai/"
+        "https://fc27.ifca.ai/",
+        "https://fc27.ifca.ai/cfp.html"
       ],
       "deferredUntil": null,
       "proposals": [
