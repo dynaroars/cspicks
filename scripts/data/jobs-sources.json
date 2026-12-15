@@ -13419,12 +13419,10 @@
     "region": "australasia",
     "jobsUrl": "https://jobs.canterbury.ac.nz/search",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official Work at UC and vacancy pages and Computer Science/Software Engineering department. The current vacancy search redirects to a job portal returning 403, so active CS roles could not be verified; revisit the portal later.",
+    "summary": "Official vacancy portal rendered (23 vacancies; only first page of 10 viewable, no pagination via script): no CS/software engineering academic post seen on page 1 (Lecturer in Finance, IT service desk and admin roles only). Recheck later pages.",
     "checkedUrls": [
-      "https://www.canterbury.ac.nz/about-uc/work-at-uc",
-      "https://www.canterbury.ac.nz/about-uc/work-at-uc/vacancies",
       "https://jobs.canterbury.ac.nz/search",
       "https://www.canterbury.ac.nz/study/academic-study/engineering/schools-and-departments-engineering-forestry-product-design/computer-science-and-software-engineering-department"
     ],
@@ -13440,12 +13438,12 @@
     "region": "europe",
     "jobsUrl": "https://www.exeter.ac.uk/about/prospective/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed official prospective-staff and recruitment pages. An official recruitment notice says University-funded new, replacement, and backfill hiring requests were paused from 2026-02-02; current vacancies were not enumerable in this pass, so revisit later.",
+    "summary": "Official careers portal listing reviewed on 2026-12-15: no Computer Science academic post; only Lecturer (E&S) internal-only posts in environmental science and a BBSRC postdoc. Only the portal's first results page was readable.",
     "checkedUrls": [
-      "https://www.exeter.ac.uk/about/prospective/",
-      "https://www.exeter.ac.uk/staff/employment/recruitment/overview/"
+      "https://careers.exeter.ac.uk/vacancies/vacancy-search-results.aspx",
+      "https://www.exeter.ac.uk/about/prospective/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -14211,14 +14209,11 @@
     "region": "europe",
     "jobsUrl": "https://www.dundee.ac.uk/work-for-us/jobs",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the central vacancies portal, the School of Science and Engineering jobs page, and CS PhD listings. One active Data Engineer opening in the Health Informatics Centre involves SQL/Python ETL, large clinical data, and research support; closes 2026-10-14. CS PhD projects listed on the site were unfunded and excluded.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "blocked",
+    "summary": "Official jobs page returned a Cloudflare bot check (HTTP 403) on 2026-12-15; not bypassed. Recheck later.",
     "checkedUrls": [
-      "https://www.dundee.ac.uk/work-for-us/jobs",
-      "https://www.dundee.ac.uk/work-for-us/jobs/uod2420",
-      "https://www.dundee.ac.uk/science-engineering/jobs",
-      "https://www.dundee.ac.uk/phds/opportunities"
+      "https://www.dundee.ac.uk/work-for-us/jobs"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -14312,13 +14307,11 @@
     "region": "asia",
     "jobsUrl": "https://www.iitj.ac.in/main/en/recruitment",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official CSE faculty page and institute recruitment FAQ. CSE accepts rolling applications at all faculty levels throughout the year; Indian, PIO and foreign nationals may apply, with foreign nationals eligible for contract appointments and ministry clearance.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "blocked",
+    "summary": "Official recruitment page returned HTTP 502 (upstream failure) on 2026-12-15; not checked. Retry next pass.",
     "checkedUrls": [
-      "https://iitj.ac.in/computer-science-engineering/en/faculty",
-      "https://www.iitj.ac.in/main/en/recruitment",
-      "https://www.iitj.ac.in/Faculty-Positions/en/Faculty-Positions"
+      "https://www.iitj.ac.in/main/en/recruitment"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -14332,12 +14325,11 @@
     "region": "europe",
     "jobsUrl": "https://www.uni-paderborn.de/zv/4-4/stellenangebote/stellenangeboteprof",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official professorship listing and English call reviewed. Current W2 professorship in IT Security in the Department of Computer Science; deadline 2026-10-28.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official professorship vacancies page (2026-12-15) lists one post: W2 Didaktik der Mathematik in the EIM faculty (deadline 2026-12-16), a mathematics-education chair; no computer science professorship open.",
     "checkedUrls": [
-      "https://www.uni-paderborn.de/zv/4-4/stellenangebote/stellenangeboteprof",
-      "https://www.uni-paderborn.de/fileadmin/zv/4-4/stellenangebote/Kennziffer7395_-_Englisch.pdf"
+      "https://www.uni-paderborn.de/zv/4-4/stellenangebote/stellenangeboteprof"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -14857,12 +14849,12 @@
     "region": "europe",
     "jobsUrl": "https://academicjobsonline.org/ajo/jobs/33061",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "A current AJO employer listing posted 2026-10-13 advertises full-time Computer Science and Engineering faculty positions for spring/fall 2027, all CS areas, evaluated until filled. Official department page is linked for institutional context; no separate university-hosted vacancy detail page found during this pass. Recheck the department and hiring portal next time.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "blocked",
+    "summary": "Official department and university pages return HTTP 403 (CloudFront block) on 2026-12-15; not bypassed. The AcademicJobsOnline listing (a lead only, deadline shown 2027-01-01) could not be confirmed on an official page, so nothing added. Retry later.",
     "checkedUrls": [
       "https://eng.ku.edu.tr/en/computer-engineering/",
-      "https://academicjobsonline.org/ajo/jobs/33061"
+      "https://www.ku.edu.tr/en/faculty-recruitment"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -15016,13 +15008,11 @@
     "region": "asia",
     "jobsUrl": "https://cse.iitgn.ac.in/about/careers/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official CSE careers and institute recruitment pages. CSE faculty recruitment is rolling throughout the year through IITGN’s faculty portal; priority areas include programming languages, cryptography/security, quantum computing, embedded systems and networking.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "blocked",
+    "summary": "Official CSE careers page returned HTTP 403 on 2026-12-15; not bypassed. Retry later.",
     "checkedUrls": [
-      "https://cse.iitgn.ac.in/about/careers/",
-      "https://cs.iitgn.ac.in/career",
-      "https://iitgn.ac.in/careers"
+      "https://cse.iitgn.ac.in/about/careers/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -15114,13 +15104,11 @@
     "region": "asia",
     "jobsUrl": "https://www.waseda.jp/fsci/gips/news-en/2026/09/07/35804/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed Waseda’s official faculty recruitment index and the Graduate School of Information, Production and Systems posting. The School is recruiting a few full-time non-tenure-track Assistant Professors in Information Architecture, Production Systems or Integrated Systems; application deadline 2026-11-18 at 15:00 JST. Official page and application guideline are recorded for later rechecks.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official GIPS page rechecked 2026-12-15: the only post (non-tenure-track Assistant Professors, Information Architecture/Production/Integrated Systems) closed 2026-11-18. No open CS post.",
     "checkedUrls": [
-      "https://www.waseda.jp/top/en/about/work/organizations/academic-affairs-division/faculty-recruitment",
-      "https://www.waseda.jp/fsci/gips/news-en/2026/09/07/35804/",
-      "https://www.waseda.jp/fsci/gips/assets/uploads/2026/09/dcb7eedff42b09924d7e117f5d06ad61.pdf"
+      "https://www.waseda.jp/fsci/gips/news-en/2026/09/07/35804/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15134,11 +15122,10 @@
     "region": "asia",
     "jobsUrl": "https://rsc.yzu.edu.cn/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Searched official university/College of Information Engineering pages for current faculty and research hiring; no current official CS vacancy was verified. A 2026 overseas-talent call appeared only on a third-party mirror, so it was not counted. Revisit official HR and college notices for a fresh hiring cycle.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "blocked",
+    "summary": "Official recruitment site unreachable from the crawler (proxy tunnel connection failed) on 2026-12-15. Retry later.",
     "checkedUrls": [
-      "https://xxgcxy.yzu.edu.cn",
       "https://rsc.yzu.edu.cn/"
     ],
     "relatedUnits": [],
@@ -15153,16 +15140,14 @@
     "region": "europe",
     "jobsUrl": "https://www.uni-bielefeld.de/fakultaeten/technische-fakultaet/fakultaet/stellen/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Checked the Faculty of Technology vacancy index and selected official postings. The AI-assisted circuit-design research associate role closed 2026-07-30; Computational Linguistics research position closed 2026-06-29; Semantic Computing says no current research vacancies. The professor appointment portal shows positions but requires registration/login to view them, so computing faculty availability remains unresolved; revisit the portal and faculty research-vacancy page.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official professorship list (2026-12-15): W2 Verteilte Systeme closed 2026-12-13 and W3 Interaktive Robotik closed 2026-02-28 (both past deadline, not added); W3 Medizinische Informatik (Medical Faculty OWL) listed with no deadline on the index, not reviewed. Wissenschaftliches-Personal listing not checked.",
     "checkedUrls": [
-      "https://www.uni-bielefeld.de/fakultaeten/technische-fakultaet/",
       "https://www.uni-bielefeld.de/fakultaeten/technische-fakultaet/fakultaet/stellen/",
-      "https://jobs.uni-bielefeld.de/job/view/5001/wissenschaftliche-r-mitarbeiter-in-m-w-d-im-bereich-des-ki-gestuetzten-schaltungsentwurfs?page_lang=de",
-      "https://jobs.uni-bielefeld.de/job/view/4910/research-position-m-f-d-in-computational-linguistics?page_lang=en",
-      "https://www.uni-bielefeld.de/fakultaeten/technische-fakultaet/arbeitsgruppen/semantic-computing/stellenangebote/",
-      "https://berufungen.uni-bielefeld.de/"
+      "https://www.uni-bielefeld.de/uni/karriere/professuren/",
+      "https://www.uni-bielefeld.de/uni/karriere/professuren/wiss3108.xml",
+      "https://www.uni-bielefeld.de/uni/karriere/professuren/wiss3086.xml"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15196,14 +15181,11 @@
     "region": "asia",
     "jobsUrl": "https://www.iitbhilai.ac.in/index.php?pid=rec_faculty",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official 2026 faculty recruitment invited CSE and other departments, but the application deadline was 2026-05-14. Recent CSE R&D staff calls found in the official index closed in May/June; the CSE outreach page still says it is recruiting but links to the old cycle. No current dated CS vacancy verified; revisit faculty and project-staff indexes for a new cycle.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "blocked",
+    "summary": "Official faculty recruitment page returned HTTP 502 on 2026-12-15; not checked. Retry next pass.",
     "checkedUrls": [
-      "https://www.iitbhilai.ac.in/index.php?pid=rec_faculty",
-      "https://www.iitbhilai.ac.in/index.php?pid=rnd_staff_rec",
-      "https://cse.iitbhilai.ac.in/outreach/",
-      "https://cse.iitbhilai.ac.in/phd/"
+      "https://www.iitbhilai.ac.in/index.php?pid=rec_faculty"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15217,13 +15199,11 @@
     "region": "asia",
     "jobsUrl": "https://careers.must.edu.mo/?locale=en_US&workClassification=TP",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Official MUST recruitment system lists the School of Computer Science and Engineering open-rank Professor/Associate Professor/Assistant Professor call, posting 20260701024, live from 2026-07-01 until filled. It seeks candidates across AI/ML, architecture, data science, robotics, security, software, systems, algorithms, networks, HCI, graphics, and related CS areas; doctorate required. Added as the first lead in Batch 57. Revisit until filled.",
+    "summary": "Official careers site rendered on 2026-12-15 but the listing showed only faculty/office names; no CS/computing post confirmed. Recheck with the portal search.",
     "checkedUrls": [
-      "https://careers.must.edu.mo/?locale=en_US&workClassification=TP",
-      "https://careers.must.edu.mo/recruitment-latest-details?0=696&from=RecruitmentLatest",
-      "https://hro.must.edu.mo/page/careers.html?locale=en_US"
+      "https://careers.must.edu.mo/recruitment-latest?locale=en_US&workClassification=TP"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15237,13 +15217,12 @@
     "region": "europe",
     "jobsUrl": "https://www.tu-chemnitz.de/tu/stellen.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official university vacancy page lists a Research Associate position at the Faculty of Computer Science, Professorship of Neurorobotics, deadline 2026-10-27. The linked official portal is the application endpoint; it could not be read directly in this browser, but the advertised position and closing date are visible on the official university index. Added the role to Batch 57; revisit before deadline.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official portal (2026-12-15): no open professorships (page states none). Informatik has one Wissenschaftliche/-r Mitarbeiter/-in post (Professur Visual Computing, closes 2027-01-08) that is a fixed-term doctoral-qualification post, not added.",
     "checkedUrls": [
       "https://www.tu-chemnitz.de/tu/stellen.html",
-      "https://jobs.tu-chemnitz.de/jobposting/9586093d85d9159f619fd4ee07d6712654824c110",
-      "https://www.tu-chemnitz.de/informatik/neurorobotik/"
+      "https://jobs.tu-chemnitz.de/jobposting/f4a78b35f3c55b5e79b7d628c4c0313a8a72d53a0"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15257,14 +15236,11 @@
     "region": "europe",
     "jobsUrl": "https://www.uantwerpen.be/en/jobs/vacancies/academic-staff/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official academic vacancies page lists a full-time Department of Computer Science doctoral scholarship holder in low-latency wireless embedded systems (IDLab-UAntwerp), fully funded up to four years, deadline 2026-10-22. Other current CS opening checked in the list (6G resilient communications) closed 2026-09-28. Added current role to Batch 57; recheck after deadline.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official academic-staff vacancies (2026-12-15): no computer science/informatics posts; only engineering, business and science doctoral/postdoc posts.",
     "checkedUrls": [
-      "https://www.uantwerpen.be/en/jobs/vacancies/",
-      "https://www.uantwerpen.be/en/jobs/vacancies/academic-staff/",
-      "https://www.uantwerpen.be/en/jobs/vacancies/academic-staff/?descr=Doctoral-scholarship-holder-low-latency-wireless-embedded-systems&q=4548",
-      "https://www.uantwerpen.be/en/jobs/vacancies/academic-staff/?descr=Doctoral-scholarship-holder-resilient-communications-for-future-6G-networks&q=4534"
+      "https://www.uantwerpen.be/en/jobs/vacancies/academic-staff/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15278,14 +15254,11 @@
     "region": "europe",
     "jobsUrl": "https://stellen.uni-konstanz.de/site/v2/en/wissenschaftliches-personal.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Reviewed the official science-support and scientific-staff vacancy indexes and department/group pages. Found a full-time Postdoctoral Researcher in Multi-Robot Systems, reference 2026/193, at CASCB; PhD in robotics, computer science, engineering or related field, deadline 2026-10-15, preferred start 2027-01-01. Added to Batch 57; revisit after deadline.",
+    "summary": "Official vacancy page rendered with no listings in the readable text on 2026-12-15; the job index may load elsewhere. Recheck.",
     "checkedUrls": [
-      "https://stellen.uni-konstanz.de/site/v2/en/wissenschaftliches-personal.html",
-      "https://stellen.uni-konstanz.de/site/v2/de/wissenschaftsunterstuetzendes-personal.html",
-      "https://stellen.uni-konstanz.de/jobposting/b392214dfaeecee0e5b1f0ba7dbe7381e5efcb290",
-      "https://www.informatik.uni-konstanz.de/en/"
+      "https://stellen.uni-konstanz.de/site/v2/en/wissenschaftliches-personal.html"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15299,14 +15272,12 @@
     "region": "europe",
     "jobsUrl": "https://www.uni-passau.de/en/university/current-vacancies",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official current vacancies lists an open Research Assistant role at the Chair of Digital Security; the official English ad confirms a full-time three-year contract, PhD-oriented cybersecurity research, E13 TV-L, applications until filled (review began 2026-08-31). The official appointments monitor lists a Chair of Medical Data Science (W3) in the Faculty of Computer Science and Mathematics with deadline 2026-10-18; official news confirms the call has been published. Both roles are in Batch 57. Revisit after deadlines.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official vacancies page (2026-12-15): no professorship; only a doctoral post at a business chair (not added). Appointments Monitor not reviewed.",
     "checkedUrls": [
       "https://www.uni-passau.de/en/university/current-vacancies",
-      "https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/Stellenangebote/2026_07_WM_Prof_Reiser_ENG.pdf",
-      "https://www.uni-passau.de/en/university/current-vacancies/appointments-monitor",
-      "https://www.uni-passau.de/en/medizincampus-niederbayern/aktuelles/news/stellenausschreibung-fuer-die-professur-medical-data-science"
+      "https://www.uni-passau.de/en/university/current-vacancies/appointments-monitor"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15320,12 +15291,11 @@
     "region": "europe",
     "jobsUrl": "https://www.uni-potsdam.de/de/verwaltung/dezernat3/stellenausschreibungen/w2-und-w3-professuren",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official Digital Engineering Faculty/HPI joint CS faculty call reviewed. Up to ten open-topic W1 tenure-track junior professorships or W2 associate professorships across Data and AI, Digital Health, Foundations, Security, Systems, and Business and Society; deadline 2026-10-31. German language skills are not initially required.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official W2/W3 professorship page (2026-12-15) lists only two astrophysics AIP chairs (deadline 2026-11-30); no CS/Informatik professorship open.",
     "checkedUrls": [
-      "https://www.uni-potsdam.de/de/verwaltung/dezernat3/stellenausschreibungen/w2-und-w3-professuren",
-      "https://www.uni-potsdam.de/fileadmin/projects/verwaltung/docs/Dezernat3/Ausschreibungen/1_Professuren/AT_10x_W1_TT_oder_W2_Open_Topic_engl_lang_v8.pdf"
+      "https://www.uni-potsdam.de/de/verwaltung/dezernat3/stellenausschreibungen/w2-und-w3-professuren"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -15339,12 +15309,11 @@
     "region": "africa",
     "jobsUrl": "https://www.wits.ac.za/vacancies/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Checked the official central vacancies page. It lists a Researcher in Machine Learning and MLOps (2-year full-time contract) in Statistics and Actuarial Science with an Oct 18, 2026 closing date, but the applicant portal timed out and the specific qualifications/role details could not be verified; not counted as a lead pending detail access. Several CS faculty listings found through third-party mirrors are closed. Revisit central vacancies and the portal.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official vacancy list (2026-12-15): no Computer Science post; related unit shows a Lecturer in the School of Electrical & Information Engineering (closes 2027-01-08) whose discipline is not stated on the list, so not added.",
     "checkedUrls": [
-      "https://www.wits.ac.za/vacancies/",
-      "https://irec.wits.ac.za/OA_HTML/OA.jsp?IRC_EXT_SITE_VISITOR_APP=IRC_VIS_VAC_DISPLAY&p_spid=5193846&p_svid=107137&page=%2Foracle%2Fapps%2Firc%2FcandidateSelfService%2Fwebui%2FVisVacDispPG"
+      "https://www.wits.ac.za/vacancies/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15358,12 +15327,12 @@
     "region": "asia",
     "jobsUrl": "https://iitbhu.ac.in/dean/dofa/recruitment",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Official DOFA page lists the 2026 rolling Assistant Professor recruitment. The official advertisement covers Computer Science & Engineering and states there is no last date; applications are accepted throughout the year. Added the CSE faculty call to Batch 57. Revisit until the rolling call closes.",
+    "summary": "Official recruitment page lists 2026 advertisements (Conventional 01/02, Special Drive, Rolling) by number only, without dates or disciplines; individual ads not readable. Recheck via https://facultyrecruitment.iitbhu.ac.in/.",
     "checkedUrls": [
       "https://iitbhu.ac.in/dean/dofa/recruitment",
-      "https://facultyrecruitment.iitbhu.ac.in/faculty/dashboard//1000"
+      "https://facultyrecruitment.iitbhu.ac.in/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15398,11 +15367,13 @@
     "region": "asia",
     "jobsUrl": "https://iitmandi.ac.in/recruitments/teaching",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official Teaching Opportunities page lists Assistant Professor positions in the School of Computing and Electrical Engineering, with application window 2026-01-01 to 2026-12-31. Added the open call to Batch 57; revisit before year-end.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official Teaching page (2026-12-15): Advt SCEE/2026/01 (Assistant Professor, School of Computing and Electrical Engineering; closes 2026-12-30) and CAIR/2026/01 (Assistant Professor, Centre for AI and Robotics; closes 2026-12-30) added; a separate Associate/Professor call (closes 2027-01-14, various schools) was not read.",
     "checkedUrls": [
-      "https://iitmandi.ac.in/recruitments/teaching"
+      "https://iitmandi.ac.in/recruitments/teaching",
+      "https://iitmandi.ac.in/recruitment/Advertisement_2026_Assistant%20Professor_SCEE.pdf",
+      "https://iitmandi.ac.in/recruitment/Advertisement_2026_Assistant%20Professor_CAIR.pdf"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15416,14 +15387,11 @@
     "region": "asia",
     "jobsUrl": "https://iitrpr.ac.in/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Checked official institute recruitment/admissions pages and department notices. Current homepage indexes a CSE Junior Research Fellow post under a MeitY project, but the linked detail/closing date could not be accessed in this pass. The latest visible CSE PhD admission interview cycle was May 2026 and is closed. No lead counted until JRF details and deadline are verified; revisit the homepage/research recruitment pages.",
+    "summary": "Only the institute homepage was reviewed on 2026-12-15; no recruitment page found there. Locate the faculty recruitment page next time.",
     "checkedUrls": [
-      "https://iitrpr.ac.in/",
-      "https://iitrpr.ac.in/admission-notifications",
-      "https://cse.iitrpr.ac.in/?page_id=85",
-      "https://cse.iitrpr.ac.in/?page_id=327"
+      "https://iitrpr.ac.in/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15437,13 +15405,11 @@
     "region": "asia",
     "jobsUrl": "https://k-recruit.khu.ac.kr/hjis2/index_eng.jsp",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Official faculty recruitment portal currently shows 2026 Fall full-time faculty calls for the College of Science and other units, but the opening detail is embedded in a board view that did not render; could not verify whether CSE/AI/software positions are included or whether application remains open. Revisit the faculty portal and inspect the College of Science announcement.",
+    "summary": "Official faculty recruitment index (2026-12-15) lists 2027 Spring full-time faculty ads (Politics, Management, Science, Humanities colleges, posted 2026-10-19); no computing/engineering ad confirmed.",
     "checkedUrls": [
-      "https://k-recruit.khu.ac.kr/hjis2/index_eng.jsp",
-      "https://k-recruit.khu.ac.kr/hjis2/professor/board_list1_eng.jsp",
-      "https://k-recruit.khu.ac.kr/hjis2/professor/board_list1.jsp"
+      "https://k-recruit.khu.ac.kr/hjis2/index_eng.jsp"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15478,13 +15444,11 @@
     "region": "asia",
     "jobsUrl": "https://cs.qcri.org/job/postdoc/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Checked official QCRI/QCAI careers and news pages. The Cybersecurity Group has a full-time PostDoc – Cybersecurity position focused on agent security and/or deepfake detection, requiring a PhD in CS/cybersecurity/AI or related field; no closing date is shown. Added to Batch 57; recheck availability with the group before submission.",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
+    "outcome": "complete",
+    "summary": "Official careers page: PostDoc - Cybersecurity (agent security, deepfake detection) live 2026-12-15, no deadline stated; added.",
     "checkedUrls": [
-      "https://cs.qcri.org/job/postdoc/",
-      "https://qcai.qcri.org/news/join-the-qatar-computing-research-institute-qcri",
-      "https://qcai.qcri.org/news/opportunities"
+      "https://cs.qcri.org/job/postdoc/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15498,14 +15462,11 @@
     "region": "asia",
     "jobsUrl": "https://www.tamu.edu/employment/index.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Checked the official TAMU faculty job board and Qatar transition information. The board shows several Texas-based CSE/ECE roles, not clearly located at the Qatar campus. A Qatar ECE instructional-faculty item surfaced only in an aggregator and its copied text contains stale 2024 start dates, so it was not counted. TAMUQ is winding down campus operations toward 2028; revisit official faculty board with Qatar location filter and transition updates.",
+    "summary": "Only the main Texas A&M employment page was reviewed (faculty ads are on Interfolio); no Qatar CS/engineering post confirmed on 2026-12-15.",
     "checkedUrls": [
-      "https://www.tamu.edu/employment/index.html",
-      "https://faculty.tamu.edu/Positions",
-      "https://www.qatar.tamu.edu/transition/faculty-and-staff-information",
-      "https://www.qatar.tamu.edu/transition"
+      "https://www.tamu.edu/employment/index.html"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15541,14 +15502,12 @@
     "region": "europe",
     "jobsUrl": "https://www.tu-clausthal.de/en/university/careers-vocational-training/job-offers",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-15T23:30:00Z",
     "outcome": "incomplete",
-    "summary": "Official Institute for Software and Systems Engineering page is currently inviting applications for a research assistant in software and systems engineering. Computer science/business informatics degree required; research, teaching, industry projects, and opportunity to pursue a doctorate; no closing date stated. Added to Batch 57; revisit to confirm availability. Other recent CS-related institute calls closed in August 2026.",
+    "summary": "Official job-offers page (2026-12-15) lists no open professorship directly; the appointment-procedures page shows 'Security and Generative AI (W1-TT-W2)' with no deadline or posting link, so not added.",
     "checkedUrls": [
       "https://www.tu-clausthal.de/en/university/careers-vocational-training/job-offers",
-      "https://www.isse.tu-clausthal.de/en/vacancies",
-      "https://www.isse.tu-clausthal.de/en/vacancies/research-assistants",
-      "https://www.ifi.tu-clausthal.de/ueber-uns/stellenangebote"
+      "https://www.tu-clausthal.de/en/university/careers-vocational-training/job-offers/appeal-procedure"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
