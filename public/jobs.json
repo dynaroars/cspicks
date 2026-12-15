@@ -23379,15 +23379,16 @@
     "areas": [],
     "state": "CT",
     "city": "Storrs",
-    "deadline": null,
+    "deadline": "2027-01-31",
     "startDate": "2027-08",
-    "url": "https://computing.engineering.uconn.edu/about/job-opportunities/#499925",
-    "summary": "Tenure-track or tenured position in quantum computing, part of a multidisciplinary quantum science cluster hire (QuantumCT Engine). Deadline not stated on the department page.",
+    "url": "https://jobs.hr.uconn.edu/en-us/job/499925/assistantassociatefull-professor-in-soc-quantum-computing",
+    "summary": "Tenure-track or tenured position at any rank in quantum computing, part of a multidisciplinary quantum science cluster hire (QuantumCT Engine). Review begins immediately; full consideration for applications received before January 31, 2027.",
     "source": "crawl",
     "verified": true,
     "country": "US",
     "lastSeenAt": "2026-12-14",
-    "addedAt": "2026-12-14"
+    "addedAt": "2026-12-14",
+    "rolling": true
   },
   {
     "id": "uconn-director-school-of-computing-2027-499857",
@@ -23401,12 +23402,13 @@
     "city": "Storrs",
     "deadline": null,
     "startDate": "2027-08",
-    "url": "https://computing.engineering.uconn.edu/about/job-opportunities/#499857",
-    "summary": "Tenured Full Professor to lead the School of Computing, 10-month appointment. Deadline not stated on the department page.",
+    "url": "https://jobs.hr.uconn.edu/en-us/job/499857/director-school-of-computing",
+    "summary": "Tenured Full Professor to lead the School of Computing, 10-month appointment. Evaluation of applicants begins immediately; open until filled.",
     "source": "crawl",
     "verified": true,
     "country": "US",
     "lastSeenAt": "2026-12-14",
-    "addedAt": "2026-12-14"
+    "addedAt": "2026-12-14",
+    "rolling": true
   }
 ]
