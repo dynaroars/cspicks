@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import { filterGrants, grantDeadlinePresentation, grantsSuggestions, parseGrants } from '../../src/grants/grants-data.js';
+import { filterGrants, grantAudienceCounts, grantDeadlinePresentation, grantsSuggestions, parseGrants } from '../../src/grants/grants-data.js';
 
 test('grants parser rejects malformed external data', () => {
   assert.throws(() => parseGrants({}), /Invalid grants dataset/);
@@ -170,4 +170,15 @@ test('plain-text search matches sponsor category and audience without requiring 
   const byPostdoc = filterGrants(grants, { audience: 'postdoc' });
   const byPlainPostdoc = filterGrants(grants, { query: 'postdoc' });
   assert.ok(byPostdoc.every(g => byPlainPostdoc.some(m => m.id === g.id)), 'plain "postdoc" should find every postdoc-audience award');
+});
+
+test('grant audience counts and masters filter work cleanly', async () => {
+  const grants = JSON.parse(await fs.readFile(new URL('../fixtures/grants.json', import.meta.url), 'utf8'));
+  const counts = Object.fromEntries(grantAudienceCounts(grants));
+  assert.equal(counts.faculty, filterGrants(grants, { audience: 'faculty' }).length);
+  assert.equal(counts.phd, filterGrants(grants, { audience: 'phd' }).length);
+  assert.equal(counts.postdoc, filterGrants(grants, { audience: 'postdoc' }).length);
+  assert.equal(counts.masters, filterGrants(grants, { audience: 'masters' }).length);
+  assert.equal(counts.undergrad, filterGrants(grants, { audience: 'undergrad' }).length);
+  assert.ok(counts.masters > 0, 'masters should match Master\'s Students');
 });

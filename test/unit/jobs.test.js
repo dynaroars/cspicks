@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {
-  continentCounts, deadlineLabel, effectiveJobStatus, filterJobs, formatDay, groupBySchool, isActive, jobProblems, jobsSuggestions, parseJobs, stateCounts
+  continentCounts, deadlineLabel, effectiveJobStatus, filterJobs, formatDay, groupBySchool, isActive, jobAudienceCounts, jobProblems, jobsSuggestions, parseJobs, stateCounts
 } from '../../src/jobs/jobs-data.js';
+import { filterLabs } from '../../src/jobs/labs.js';
 import { exportFileName, jobsToMarkdown, renderJobCard, renderSchoolCard, renderStateMap } from '../../src/jobs/jobs-render.js';
 import { STATE_TILE_ROWS, US_STATES, resolveState } from '../../src/jobs/jobs-data.js';
 import { buildQueue, recheckDays } from '../../scripts/jobs-maintain.mjs';
@@ -347,4 +348,31 @@ test('free-text searches default to including closed jobs, and match country nam
   assert.match(renderJobCard(jobs[3], () => false, NOW), /job-card is-closed/);
   assert.match(renderJobCard(jobs[3], () => false, NOW), /job-chip-closed[^>]*>Closed</);
   assert.doesNotMatch(renderJobCard(jobs[0], () => false, NOW), /job-card is-closed/);
+});
+
+test('job audience filter, keyword, counts, and lab filtering align', () => {
+  const mixed = [
+    job({ id: 'tt', track: 'tenure-track' }),
+    job({ id: 'teach', track: 'teaching' }),
+    job({ id: 'res', track: 'research' }),
+    job({ id: 'pd', track: 'postdoc' }),
+    job({ id: 'intern', track: 'internship' }),
+    job({ id: 'ind', track: 'industry' })
+  ];
+  assert.deepEqual(jobAudienceCounts(mixed), [['faculty', 3], ['postdoc', 1], ['phd', 1], ['industry', 1]]);
+  assert.deepEqual(ids(filterJobs(mixed, { audience: 'faculty', now: NOW })).sort(), ['res', 'teach', 'tt']);
+  assert.deepEqual(ids(filterJobs(mixed, { audience: 'postdoc', now: NOW })), ['pd']);
+  assert.deepEqual(ids(filterJobs(mixed, { audience: 'phd', now: NOW })), ['intern']);
+  assert.deepEqual(ids(filterJobs(mixed, { audience: 'industry', now: NOW })), ['ind']);
+  assert.deepEqual(ids(filterJobs(mixed, { query: 'audience: phd', now: NOW })), ['intern']);
+  assert.deepEqual(ids(filterJobs(mixed, { query: 'audience: faculty,postdoc', now: NOW })).sort(), ['pd', 'res', 'teach', 'tt']);
+
+  const labs = [
+    { id: 'lab-a', name: 'Lab A', org: 'Org A', kind: 'industry', areas: ['ai'], locations: ['Seattle, WA'], summary: 'AI lab', careersUrl: 'https://example.com/a', internshipsUrl: 'https://example.com/a/intern', checkedAt: '2026-10-01' },
+    { id: 'lab-b', name: 'Lab B', org: 'Org B', kind: 'national', areas: ['sec'], locations: ['Berkeley, CA'], summary: 'Sec lab', careersUrl: 'https://example.com/b', postdocsUrl: 'https://example.com/b/postdoc', checkedAt: '2026-10-01' }
+  ];
+  assert.deepEqual(filterLabs(labs, '', 'faculty'), []);
+  assert.deepEqual(filterLabs(labs, '', 'phd').map(l => l.id), ['lab-a']);
+  assert.deepEqual(filterLabs(labs, '', 'postdoc').map(l => l.id), ['lab-b']);
+  assert.deepEqual(filterLabs(labs, '', 'industry').map(l => l.id), ['lab-a', 'lab-b']);
 });

@@ -28,6 +28,56 @@ export const TRACK_LABELS: Record<JobTrack, string> = {
   internship: 'PhD internship'
 };
 
+export type JobAudience = 'faculty' | 'postdoc' | 'phd' | 'industry';
+
+export const JOB_AUDIENCE_LABELS: Record<JobAudience, string> = {
+  faculty: 'Faculty',
+  postdoc: 'Postdocs',
+  phd: 'PhD students',
+  industry: 'Industry & labs'
+};
+
+const AUDIENCE_TRACKS: Record<JobAudience, JobTrack[]> = {
+  faculty: ['tenure-track', 'teaching', 'research', 'visiting', 'leadership'],
+  postdoc: ['postdoc'],
+  phd: ['internship'],
+  industry: ['industry']
+};
+
+const AUDIENCE_ALIASES: Record<string, JobAudience> = {
+  faculty: 'faculty', professor: 'faculty', academic: 'faculty',
+  postdoc: 'postdoc', postdocs: 'postdoc', postdoctoral: 'postdoc',
+  phd: 'phd', intern: 'phd', interns: 'phd', internship: 'phd', internships: 'phd', student: 'phd', students: 'phd',
+  industry: 'industry', lab: 'industry', labs: 'industry'
+};
+
+export function jobAudience(job: Pick<Job, 'track'>): JobAudience {
+  if (job.track === 'postdoc') return 'postdoc';
+  if (job.track === 'internship') return 'phd';
+  if (job.track === 'industry') return 'industry';
+  return 'faculty';
+}
+
+export function jobAudienceMatches(job: Pick<Job, 'track'>, value: string): boolean {
+  const normalized = value.trim().toLowerCase();
+  if (!normalized || normalized === 'all') return true;
+  const resolved = AUDIENCE_ALIASES[normalized];
+  if (resolved) return AUDIENCE_TRACKS[resolved].includes(job.track);
+  const audience = jobAudience(job);
+  return `${audience} ${JOB_AUDIENCE_LABELS[audience]}`.toLowerCase().includes(normalized);
+}
+
+/** Matching postings per audience choice, in display order. */
+export function jobAudienceCounts(jobs: Job[]): Array<[JobAudience, number]> {
+  const counts = new Map<JobAudience, number>();
+  for (const job of jobs) {
+    const audience = jobAudience(job);
+    counts.set(audience, (counts.get(audience) ?? 0) + 1);
+  }
+  return (Object.keys(JOB_AUDIENCE_LABELS) as JobAudience[])
+    .map(key => [key, counts.get(key) ?? 0]);
+}
+
 export const LEVEL_LABELS: Record<JobLevel, string> = {
   assistant: 'Assistant',
   associate: 'Associate',
@@ -100,6 +150,7 @@ export const JOBS_KEYWORD_SPECS: KeywordSpec[] = [
   { key: 'loc', aliases: ['state', 'location'], example: 'loc: texas', description: 'City, province or region, or US state' },
   { key: 'country', aliases: ['nation'], example: 'country: us', description: 'Country (e.g. US, Canada, UK, Germany)' },
   { key: 'track', example: 'track: teaching', description: 'tenure-track, teaching, research, postdoc, visiting, leadership, industry, or internship' },
+  { key: 'audience', aliases: ['who'], example: 'audience: postdoc', description: 'Who the position is for: faculty, postdoc, phd (internships), or industry' },
   { key: 'level', aliases: ['rank'], example: 'level: assistant', description: 'assistant, associate, full, or open rank' },
   { key: 'dept', aliases: ['department', 'unit'], example: 'dept: information', description: 'Hiring unit: cs, information (IST/iSchool), ece, data, lab (industry/national labs), or other' },
   { key: 'visa', aliases: ['sponsorship'], example: 'visa: possible', description: 'What the posting says about visa sponsorship: yes, case, no, not-stated, unknown (not checked yet), or possible (anything but no)' },
@@ -299,6 +350,7 @@ export type FilterChoice = string | string[];
 
 export interface JobFilters {
   query?: string;
+  audience?: FilterChoice;
   track?: FilterChoice;
   dept?: FilterChoice;
   level?: FilterChoice;
@@ -357,6 +409,7 @@ function sortKey(job: Job, sortBy: JobSort, now: number) {
 /** `ignoreState` lets the state map count jobs per state without the state filter hiding the others. */
 export function filterJobs(jobs: Job[], filters: JobFilters = {}, ignoreState = false) {
   const { query = '', status = 'active', sortBy = 'deadline', now = Date.now() } = filters;
+  const audiences = filterValues(filters.audience);
   const tracks = filterValues(filters.track);
   const depts = filterValues(filters.dept);
   const levels = filterValues(filters.level);
@@ -375,6 +428,7 @@ export function filterJobs(jobs: Job[], filters: JobFilters = {}, ignoreState = 
       if (status === 'active' && !active) return false;
       if (status === 'closed' && active) return false;
     }
+    if (audiences.length && !audiences.some(value => jobAudienceMatches(job, value))) return false;
     if (tracks.length && !tracks.includes(job.track)) return false;
     if (levels.length && !levels.includes(job.level ?? '')) return false;
     if (depts.length && !depts.includes(jobUnitKind(job))) return false;
@@ -393,6 +447,7 @@ export function filterJobs(jobs: Job[], filters: JobFilters = {}, ignoreState = 
     if (!matchesKeywordOptions(keywords.school, value => job.school.toLowerCase().includes(value))) return false;
     if (keywords.area && !job.anyArea && !matchesKeywordOptions(keywords.area, value => job.areas.some(key => `${key} ${areaLabels[key] || ''}`.toLowerCase().includes(value)))) return false;
     if (!matchesKeywordOptions(keywords.track, value => `${job.track} ${TRACK_LABELS[job.track]}`.toLowerCase().includes(value))) return false;
+    if (!matchesKeywordOptions(keywords.audience, value => jobAudienceMatches(job, value))) return false;
     if (!matchesKeywordOptions(keywords.level, value => Boolean(job.level && `${job.level} ${LEVEL_LABELS[job.level]}`.toLowerCase().includes(value)))) return false;
     if (!ignoreState && !matchesKeywordOptions(keywords.loc, value => stateMatches(job, value))) return false;
     if (keywords.country && !matchesKeywordOptions(keywords.country, value => countryMatches(job.country || 'US', value))) return false;
