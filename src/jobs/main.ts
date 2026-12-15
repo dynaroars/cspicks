@@ -1,7 +1,7 @@
 /**
  * Academic Jobs page controller: search, filters, US state map, position/school views.
  */
-import { CONTINENT_LABELS, DEPARTMENT_LABELS, effectiveJobStatus, hasJobSearchTerms, isActive, JOBS_KEYWORD_SPECS, JOB_SORTS, LEVEL_LABELS, jobCalendarEvents, STATE_TILE_ROWS, TRACK_LABELS, US_STATES, VISA_FILTER_LABELS, continentCounts, filterJobs, groupBySchool, jobsSuggestions, loadJobsData, resolveState, stateCounts } from './jobs-data.js';
+import { CONTINENT_LABELS, DEPARTMENT_LABELS, effectiveJobStatus, hasJobSearchTerms, isActive, JOB_AUDIENCE_LABELS, JOBS_KEYWORD_SPECS, JOB_SORTS, LEVEL_LABELS, jobAudienceCounts, jobCalendarEvents, STATE_TILE_ROWS, TRACK_LABELS, US_STATES, VISA_FILTER_LABELS, continentCounts, filterJobs, groupBySchool, jobsSuggestions, loadJobsData, resolveState, stateCounts } from './jobs-data.js';
 import { filterLabs, loadLabsData, renderLabs } from './labs.js';
 import type { Lab } from './labs.js';
 import { exportFileName, jobsToMarkdown, renderJobCard, renderSchoolCard, renderStateMap } from './jobs-render.js';
@@ -35,8 +35,9 @@ const labsCount = document.getElementById('labs-count')!;
 let allJobs: Job[] = [];
 let allLabs: Lab[] = [];
 let suggestions: ReturnType<typeof createSearchControls>;
-// The continent options are built from the data, so a ?continent= value waits here until they exist.
+// The continent and audience options are built from the data, so URL values wait here until they exist.
 let continent = 'world';
+let audience = 'all';
 
 
 function state() {
@@ -44,13 +45,14 @@ function state() {
     query: input.value.trim(),
     sortBy: select('sort-select').value as JobSort,
     view: select('view-select').value,
-    continent
+    continent,
+    audience
   };
 }
 
 function updateUrl(current: ReturnType<typeof state>) {
   const next = new URLSearchParams();
-  const defaults = { sortBy: 'deadline', view: 'position', continent: 'world' };
+  const defaults = { sortBy: 'deadline', view: 'position', continent: 'world', audience: 'all' };
   const names: Record<string, string> = { sortBy: 'sort' };
   if (current.query) next.set('q', current.query);
   (Object.keys(defaults) as Array<keyof typeof defaults>).forEach(key => {
@@ -80,6 +82,7 @@ function render() {
   const closedJobs = byFavorites(matched.filter(job => !isActive(job, now)));
   const shown = current.view === 'school' ? byFavorites(matched) : [...activeJobs, ...closedJobs];
   renderContinentOptions(byFavorites(filterJobs(allJobs, { ...filters, continent: 'world' })));
+  renderAudienceOptions(byFavorites(filterJobs(allJobs, { ...filters, audience: 'all' })));
   // The map ignores its own state filter so every state keeps a count.
   const counts = stateCounts(byFavorites(filterJobs(allJobs, filters, true)));
   const locations = parseKeywordQuery(current.query, JOBS_KEYWORD_SPECS).filters.loc || [];
@@ -132,7 +135,7 @@ function render() {
   const toggle = jobStatusToggle(status, searching, activeJobs.length, closedJobs.length);
   if (toggle) statusText.append(' · ', toggle);
   countElement.textContent = `${shown.length} position${shown.length === 1 ? '' : 's'}`;
-  renderLabsSection(current.query, shown);
+  renderLabsSection(current.query, current.audience, shown);
   updateUrl(current);
 }
 
@@ -159,8 +162,8 @@ function jobStatusToggle(status: StatusFilter, searching: boolean, activeCount: 
  * The lab directory follows the search box; it hides when the search is about postings only (track, level, …)
  * and opens itself when a search finds labs but no postings (e.g. "galois").
  */
-function renderLabsSection(query: string, shown: Job[]) {
-  const labs = filterLabs(allLabs, query);
+function renderLabsSection(query: string, selectedAudience: string, shown: Job[]) {
+  const labs = filterLabs(allLabs, query, selectedAudience);
   labsDetails.hidden = !labs.length;
   if (labs.length && !shown.length && query.trim()) labsDetails.open = true;
   const postings = new Map<string, number>();
@@ -176,6 +179,15 @@ function renderContinentOptions(jobs: Job[]) {
   select('continent-select').innerHTML = [`<option value="world">🌐 World (${jobs.length})</option>`,
     ...counts.map(([key, count]) => `<option value="${key}">${CONTINENT_LABELS[key]} (${count})</option>`)].join('');
   select('continent-select').value = continent;
+}
+
+function renderAudienceOptions(jobs: Job[]) {
+  const counts = jobAudienceCounts(jobs);
+  select('audience-select').innerHTML = [
+    `<option value="all">All audiences (${jobs.length})</option>`,
+    ...counts.map(([key, count]) => `<option value="${key}">${JOB_AUDIENCE_LABELS[key]} (${count})</option>`)
+  ].join('');
+  select('audience-select').value = audience;
 }
 
 /** Four random keyword searches drawn from the active postings, so every chip finds something. */
@@ -203,6 +215,8 @@ function populateOptions() {
   if (view === 'school') select('view-select').value = view;
   const requestedContinent = params.get('continent');
   if (requestedContinent && requestedContinent in CONTINENT_LABELS) continent = requestedContinent;
+  const requestedAudience = params.get('audience');
+  if (requestedAudience && requestedAudience in JOB_AUDIENCE_LABELS) audience = requestedAudience;
   const sort = params.get('sort');
   if (sort && (JOB_SORTS as string[]).includes(sort)) select('sort-select').value = sort;
   input.value = restoreKeywordQuery(params, { track: 'track', dept: 'dept', level: 'level', area: 'area', state: 'loc', visa: 'visa', status: 'status', favorites: 'favorites' });
@@ -212,7 +226,7 @@ function buildSuggestions() {
   const items = jobsSuggestions(allJobs);
   const keywordSources = {
     school: items.schools, area: Object.entries(areaLabels).map(([value, label]) => ({ value, label, detail: 'Research area' })),
-    loc: items.states, country: items.countries, track: searchChoices(TRACK_LABELS), level: searchChoices(LEVEL_LABELS), dept: searchChoices(DEPARTMENT_LABELS), visa: searchChoices({ ...VISA_FILTER_LABELS, possible: 'Anything but no sponsorship' }),
+    loc: items.states, country: items.countries, audience: searchChoices(JOB_AUDIENCE_LABELS), track: searchChoices(TRACK_LABELS), level: searchChoices(LEVEL_LABELS), dept: searchChoices(DEPARTMENT_LABELS), visa: searchChoices({ ...VISA_FILTER_LABELS, possible: 'Anything but no sponsorship' }),
     status: searchChoices({ active: 'Active postings', closed: 'Closed postings', all: 'All postings' }),
     favorites: searchChoices({ only: 'Starred postings only' }),
     deadline: searchChoices({ soon: 'Deadline in the next 30 days', week: 'Deadline in the next 7 days', rolling: 'Rolling review', none: 'No deadline listed' }),
@@ -246,6 +260,7 @@ function setupEvents() {
     select('sort-select').value = 'deadline';
     select('view-select').value = 'position';
     continent = 'world';
+    audience = 'all';
     render();
     input.focus();
   };
@@ -253,6 +268,10 @@ function setupEvents() {
     .forEach(id => select(id).addEventListener('change', render));
   select('continent-select').addEventListener('change', () => {
     continent = select('continent-select').value;
+    render();
+  });
+  select('audience-select').addEventListener('change', () => {
+    audience = select('audience-select').value;
     render();
   });
 

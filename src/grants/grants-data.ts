@@ -244,14 +244,31 @@ export async function loadGrantsData(): Promise<Grant[]> {
   return cachedGrants;
 }
 
-function audienceMatches(grant: Grant, value: string) {
+export const GRANT_AUDIENCE_LABELS = {
+  faculty: 'Faculty',
+  postdoc: 'Postdocs',
+  phd: 'PhD students',
+  masters: "Master's students",
+  undergrad: 'Undergraduates'
+} as const;
+
+export type GrantAudience = keyof typeof GRANT_AUDIENCE_LABELS;
+
+export function audienceMatches(grant: Grant, value: string) {
   if (value === 'all') return true;
   const text = grant.targetAudience.join(' ').toLowerCase();
-  if (value === 'students') return /student|phd|undergraduate|doctoral/.test(text);
+  if (value === 'students') return /student|phd|undergraduate|doctoral|master/.test(text);
   if (value === 'phd') return /phd|doctoral/.test(text);
+  if (value === 'masters' || value === 'ms') return /master/.test(text);
   if (value === 'undergrad') return text.includes('undergraduate');
   if (value === 'postdoc') return /postdoc|fellow/.test(text);
   return text.includes(value);
+}
+
+/** Matching grants per audience choice, in display order. */
+export function grantAudienceCounts(grants: Grant[]): Array<[GrantAudience, number]> {
+  return (Object.keys(GRANT_AUDIENCE_LABELS) as GrantAudience[])
+    .map(key => [key, grants.filter(grant => audienceMatches(grant, key)).length]);
 }
 
 function categoryMatches(grant: Grant, value: string) {
@@ -314,7 +331,7 @@ export function filterGrants(grants: Grant[], {
 
     // Free-text Query filter
     if (q) {
-      const audienceKeywords = ['faculty', 'students', 'phd', 'undergrad', 'postdoc'].filter(kind => audienceMatches(grant, kind));
+      const audienceKeywords = ['faculty', 'students', 'phd', 'masters', 'undergrad', 'postdoc'].filter(kind => audienceMatches(grant, kind));
       const textToSearch = [
         grant.id,
         grant.name,

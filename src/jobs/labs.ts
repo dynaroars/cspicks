@@ -119,11 +119,20 @@ function locationMatches(lab: Lab, value: string) {
   return lab.locations.some(place => code ? stateOf(place) === code : place.toLowerCase().includes(val));
 }
 
+function labMatchesAudience(lab: Lab, value: string): boolean {
+  const normalized = value.trim().toLowerCase();
+  if (!normalized || normalized === 'all') return true;
+  if (['industry', 'lab', 'labs'].includes(normalized)) return true;
+  if (['phd', 'intern', 'interns', 'internship', 'internships', 'student', 'students'].includes(normalized)) return Boolean(lab.internshipsUrl);
+  if (['postdoc', 'postdocs', 'postdoctoral'].includes(normalized)) return Boolean(lab.postdocsUrl);
+  return false;
+}
+
 /**
  * Labs matching the Jobs search box. Uses the same `school:`, `area:`, `loc:`, `country:`, and free-text terms as
- * postings; a search for academic-only tracks or units, or a posting-only keyword (level, visa, …), matches no labs.
+ * postings; a search for academic-only tracks, audiences, or units, or a posting-only keyword (level, visa, …), matches no labs.
  */
-export function filterLabs(labs: Lab[], query = ''): Lab[] {
+export function filterLabs(labs: Lab[], query = '', audience = 'all'): Lab[] {
   const { filters: keywords, rest } = parseKeywordQuery(query, JOBS_KEYWORD_SPECS);
   if (POSTING_ONLY_KEYWORDS.some(key => keywords[key]?.length)) return [];
   const labOnly = (values?: string[]) => (values || []).every(value =>
@@ -131,6 +140,8 @@ export function filterLabs(labs: Lab[], query = ''): Lab[] {
   if (!labOnly(keywords.track) || !labOnly(keywords.dept)) return [];
   const terms = rest.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return labs.filter(lab => {
+    if (!labMatchesAudience(lab, audience)) return false;
+    if (!matchesKeywordOptions(keywords.audience, value => labMatchesAudience(lab, value))) return false;
     if (keywords.area && !lab.broad && !matchesKeywordOptions(keywords.area, value =>
       lab.areas.some(key => `${key} ${areaLabels[key] || ''}`.toLowerCase().includes(value)))) return false;
     if (!matchesKeywordOptions(keywords.school, value => [lab.name, ...(lab.aka || [])].some(name => name.toLowerCase().includes(value)))) return false;

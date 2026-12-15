@@ -84,15 +84,23 @@ test('Grants page loads, displays awards, and provides search and filters', asyn
   await expect(page.locator('.grant-card')).toHaveCount(initialCount);
 });
 
-test('awards keyword help fits mobile and legacy filters become editable search text', async ({ page }) => {
+test('awards keyword help fits mobile, audience dropdown filters and syncs URL, and legacy filters become editable search text', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('grants.html?audience=phd&sponsor=industry');
   const input = page.locator('#grants-search');
-  await expect(input).toHaveAttribute('data-query', 'audience: phd category: industry');
+  const audienceSelect = page.locator('#audience-select');
+  await expect(audienceSelect).toHaveValue('phd');
+  await expect(input).toHaveAttribute('data-query', 'category: industry');
   await expect(page.locator('.grant-card').first()).toBeVisible();
-  await expect(page.locator('.search-filters select')).toHaveCount(2);
+  await expect(page.locator('.search-filters select')).toHaveCount(3);
   await page.reload();
-  await expect(input).toHaveAttribute('data-query', 'audience: phd category: industry');
+  await expect(audienceSelect).toHaveValue('phd');
+  await expect(input).toHaveAttribute('data-query', 'category: industry');
+
+  await audienceSelect.selectOption('faculty');
+  await expect(page).toHaveURL(/audience=faculty/);
+  await audienceSelect.selectOption('all');
+  await expect(page).not.toHaveURL(/audience=/);
 
   const help = page.getByRole('button', { name: 'Search keywords and examples' });
   await help.click();

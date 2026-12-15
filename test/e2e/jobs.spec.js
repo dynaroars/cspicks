@@ -201,7 +201,17 @@ test('keyword help opens on click and keyboard, and scoped suggestions preserve 
   await page.goto('jobs.html');
   const input = page.locator('#jobs-search');
   await expect(input).toBeEnabled();
-  await expect(page.locator('.search-filters select')).toHaveCount(3);
+  await expect(page.locator('.search-filters select')).toHaveCount(4);
+  const audienceSelect = page.locator('#audience-select');
+  await expect(audienceSelect).toHaveValue('all');
+  await audienceSelect.selectOption('faculty');
+  await expect(page).toHaveURL(/audience=faculty/);
+  await expect(page.locator('.job-card')).toHaveCount(2);
+  await audienceSelect.selectOption('postdoc');
+  await expect(page).toHaveURL(/audience=postdoc/);
+  await expect(page.locator('.job-card')).toHaveCount(0);
+  await audienceSelect.selectOption('all');
+  await expect(page).not.toHaveURL(/audience=/);
   const help = page.getByRole('button', { name: 'Search keywords and examples' });
   const panel = page.locator('#search-help-panel');
   await expect(panel).toBeHidden();

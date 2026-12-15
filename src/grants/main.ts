@@ -10,7 +10,7 @@ import { parseKeywordQuery, restoreKeywordQuery, setQueryKeyword } from '../sear
 import { SITE_NAME, updatePageMeta } from '../seo.js';
 import { rankSuggestions } from '../suggestion-box.js';
 import { initTooltipPositioning } from '../tooltip-position.js';
-import { filterGrants, grantCalendarEvents, GRANTS_KEYWORD_SPECS, grantsSuggestions, groupBySponsor, loadGrantsData } from './grants-data.js';
+import { filterGrants, GRANT_AUDIENCE_LABELS, grantAudienceCounts, grantCalendarEvents, GRANTS_KEYWORD_SPECS, grantsSuggestions, groupBySponsor, loadGrantsData } from './grants-data.js';
 import { grantsExportFileName, grantsToMarkdown, renderGrantCard, renderSponsorGroup } from './grants-render.js';
 import type { Grant } from '../types.js';
 
@@ -23,6 +23,7 @@ const favorites = createFavoritesStore('cspicks:grants-favorites');
 const progress = createProgressStore('cspicks:grants-progress');
 
 let allGrants: Grant[] = [];
+let audience = 'all';
 const selectById = (id: string) => document.getElementById(id) as HTMLSelectElement | null;
 
 const DEFAULT_SORT = 'deadline';
@@ -32,6 +33,7 @@ const DEFAULT_EXAMPLES = ['NSF CAREER', 'Google PhD Fellowship', 'audience: phd'
 function getFilterState() {
   return {
     query: input ? input.value.trim() : '',
+    audience,
     sortBy: selectById('sort-select')?.value || DEFAULT_SORT,
     view: selectById('view-select')?.value || 'award'
   };
@@ -40,6 +42,7 @@ function getFilterState() {
 function updateUrl(filterState: ReturnType<typeof getFilterState>) {
   const next = new URLSearchParams();
   if (filterState.query) next.set('q', filterState.query);
+  if (filterState.audience !== 'all') next.set('audience', filterState.audience);
   if (filterState.sortBy !== DEFAULT_SORT) next.set('sort', filterState.sortBy);
   if (filterState.view !== 'award') next.set('view', filterState.view);
 
@@ -54,18 +57,30 @@ function updateUrl(filterState: ReturnType<typeof getFilterState>) {
   });
 }
 
+function renderAudienceOptions(grants: Grant[]) {
+  const audienceSelect = selectById('audience-select');
+  if (!audienceSelect) return;
+  const counts = grantAudienceCounts(grants);
+  audienceSelect.innerHTML = [
+    `<option value="all">All audiences (${grants.length})</option>`,
+    ...counts.map(([key, count]) => `<option value="${key}">${GRANT_AUDIENCE_LABELS[key]} (${count})</option>`)
+  ].join('');
+  audienceSelect.value = audience;
+}
+
 function render() {
   if (!allGrants.length) return;
   const filterState = getFilterState();
   const favoritesOnly = wantsFavoritesOnly(filterState.query);
-  const matched = filterGrants(allGrants, filterState);
-  const filtered = filterByProgress(
-    favoritesOnly ? onlyFavorites(matched, grant => grant.id, favorites) : prioritizeFavorites(matched, grant => grant.id, favorites),
+  const byFavorites = (list: Grant[]) => filterByProgress(
+    favoritesOnly ? onlyFavorites(list, grant => grant.id, favorites) : prioritizeFavorites(list, grant => grant.id, favorites),
     filterState.query,
     GRANTS_KEYWORD_SPECS,
     grant => grant.id,
     progress
   );
+  renderAudienceOptions(byFavorites(filterGrants(allGrants, { ...filterState, audience: 'all' })));
+  const filtered = byFavorites(filterGrants(allGrants, filterState));
   const now = new Date();
 
   const currentGrants = filtered.filter(grant => grant.status !== 'historical');
@@ -122,7 +137,7 @@ function historicalToggle(statusKeyword: string, historicalCount: number) {
 function buildSuggestions() {
   const items = grantsSuggestions(allGrants);
   const keywordSources = {
-    sponsor: items.sponsors, audience: searchChoices(['faculty', 'students', 'phd', 'undergrad', 'postdoc']), topic: items.topics,
+    sponsor: items.sponsors, audience: searchChoices(['faculty', 'students', 'phd', 'masters', 'undergrad', 'postdoc']), topic: items.topics,
     category: searchChoices(['government', 'industry', 'foundation', 'society']),
     deadline: searchChoices({ soon: 'Next 30 days', week: 'Next 7 days', rolling: 'Rolling / open', fixed: 'Fixed dates' }), status: searchChoices(['all', 'current', 'historical']),
     citizenship: searchChoices({ international: 'Not limited to US citizens or residents', open: 'Stated open to international applicants', pr: 'US permanent residents eligible', 'us-only': 'US citizens only' }),
@@ -172,6 +187,7 @@ function setupDelegatedListeners() {
     const resetBtn = target.closest('#reset-grants-filters');
     if (resetBtn) {
       input.value = '';
+      audience = 'all';
       selectById('sort-select')!.value = DEFAULT_SORT;
       selectById('view-select')!.value = 'award';
       render();
@@ -204,6 +220,10 @@ function setupDelegatedListeners() {
   });
 
   // Filter change listeners
+  selectById('audience-select')?.addEventListener('change', () => {
+    audience = selectById('audience-select')!.value;
+    render();
+  });
   ['sort-select', 'view-select'].forEach(id => {
     document.getElementById(id)?.addEventListener('change', () => {
       render();
@@ -212,7 +232,14 @@ function setupDelegatedListeners() {
 }
 
 function restoreFilters() {
-  input.value = restoreKeywordQuery(params, { audience: 'audience', sponsor: 'category', topic: 'topic', deadline: 'deadline', status: 'status', favorites: 'favorites' });
+  const requestedAudience = params.get('audience');
+  const legacyMap: Record<string, string> = { sponsor: 'category', topic: 'topic', deadline: 'deadline', status: 'status', favorites: 'favorites' };
+  if (requestedAudience && requestedAudience in GRANT_AUDIENCE_LABELS) {
+    audience = requestedAudience;
+  } else {
+    legacyMap.audience = 'audience';
+  }
+  input.value = restoreKeywordQuery(params, legacyMap);
   const sort = params.get('sort');
   const sortSelect = selectById('sort-select')!;
   if (sort && [...sortSelect.options].some(option => option.value === sort)) sortSelect.value = sort;
