@@ -663,7 +663,7 @@
     "url": "https://grants.nih.gov/grants-process/write-application/how-to-apply-application-guide",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "nasa-nstgro",
@@ -883,7 +883,7 @@
     "url": "https://www.amazon.science/news/amazon-launches-68-million-ai-phd-fellowship-program",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "meta-phd-fellowship",
@@ -1048,7 +1048,7 @@
     "url": "https://machinelearning.apple.com/work-with-us",
     "featured": true,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "nvidia-graduate-fellowship",
@@ -1531,7 +1531,7 @@
     "url": "https://research.cisco.com/open-rfps",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "bell-labs-prize",
@@ -1616,7 +1616,7 @@
     "url": "https://www.intel.com/content/www/us/en/research/academic-collaborations.html",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "samsung-gro",
@@ -2015,7 +2015,7 @@
     "url": "https://latticex.foundation/grants",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "netapp-faculty-grants",
@@ -2104,7 +2104,7 @@
     "url": "https://www.vmware.com/resources/research/faculty-programs",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "consumer-reports-digital-lab",
@@ -2168,7 +2168,7 @@
     "url": "https://innovationfund.comcast.com/",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "att-labs-fellowship",
@@ -2503,7 +2503,7 @@
     "url": "https://www.nsf.gov/funding/opportunities/national-artificial-intelligence-research-institutes",
     "featured": true,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "nsf-robotics-frr",
@@ -2651,7 +2651,7 @@
     "url": "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "nsf-pose",
@@ -3579,7 +3579,7 @@
     "url": "https://www.informs.org/Recognizing-Excellence/Senior-Membership",
     "featured": false,
     "addedAt": "2026-08-31",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "aaai-acm-sigai-dissertation",
@@ -3642,7 +3642,7 @@
     "url": "https://www.sigcomm.org/awards/doctoral-dissertation-award-nominations",
     "featured": false,
     "addedAt": "2026-08-31",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "acm-sigsac-dissertation",
@@ -3767,7 +3767,7 @@
     "url": "https://www.sigplan.org/Awards/Dissertation/",
     "featured": false,
     "addedAt": "2026-08-31",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "acm-sigmetrics-dissertation",
@@ -4076,7 +4076,7 @@
     "url": "https://www.siggraph.org/awards/outstanding-doctoral-dissertation-award/",
     "featured": false,
     "addedAt": "2026-08-31",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "acm-sigmobile-doctoral-dissertation",
@@ -5515,7 +5515,7 @@
         "note": "By invitation only"
       }
     ],
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "dod-depscor-capacity-building-2026",
@@ -6466,7 +6466,7 @@
         "date": "2027-04-09"
       }
     ],
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "nsf-mri",
@@ -6478,14 +6478,14 @@
       "Faculty"
     ],
     "whoFor": "Faculty and research teams at U.S. institutions seeking to acquire or develop shared-use research instrumentation",
-    "deadline": "No open window: NSF 23-519 is archived and NSF 'anticipates issuing an updated MRI solicitation for an opportunity to submit proposals in FY 2027' (dates not yet published by NSF)",
-    "deadlineMonth": 10,
-    "amount": "Track 1: >$100,000 to <$1.4 million; Track 2: $1.4 million to $4 million; Track 3 (helium conservation equipment): $100,000 to $4 million (cost-sharing waived for 5 years from the FY2023 competition)",
+    "deadline": "Full proposals accepted January 4–29, 2027 and October 18–November 19, 2027 (5:00 PM submitting organization's local time; NSF 27-500)",
+    "deadlineMonth": 1,
+    "amount": "Requests of $100,000 to $4 million (mathematics proposals and proposals from non-Ph.D.-granting institutions may request less than $100,000); about 60 awards and roughly $50 million expected, subject to funds; up to 3 years for acquisition, up to 5 for development; at least 70% of acquisition Total Project Cost must be on the Equipment line",
     "summary": "Funds the acquisition or development of shared-use, multi-user research instruments that advance science and engineering research and research training capacity, including instrumentation for computing, sensing, and data-intensive research.",
     "eligibility": [
-      "U.S. institutions of higher education (PhD-granting and non-PhD-granting) or not-for-profit scientific/engineering research organizations, individually or as a consortium",
-      "Instrument must be for shared, multi-user use rather than a single investigator's exclusive use",
-      "Submission limits per institution per competition: up to 2 Track 1, 1 Track 2, and 1 Track 3 proposal"
+      "Two- and four-year accredited U.S. institutions of higher education (including community colleges) acting for their faculty; international branch campuses need added justification",
+      "U.S. nonprofit, non-academic organizations tied to education or research (museums, observatories, research labs, professional societies), and federally recognized American Indian and Alaska Native tribes",
+      "Instrument must be shared, multi-user; no limit on proposals per organization, PI, or co-PI; voluntary committed cost sharing is prohibited; standalone helium-conservation equipment requests are still accepted"
     ],
     "topics": [
       "Systems",
@@ -6496,7 +6496,14 @@
     "url": "https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program",
     "featured": false,
     "addedAt": "2026-09-22",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16",
+    "deadlines": [
+      {
+        "stage": "Full proposal window closes",
+        "date": "2027-01-29",
+        "note": "Window opens January 4, 2027; next window October 18–November 19, 2027"
+      }
+    ]
   },
   {
     "id": "sigbed-early-career",
@@ -6973,7 +6980,7 @@
     "url": "https://cloud.google.com/edu/researchers",
     "featured": false,
     "addedAt": "2026-10-10",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "anthropic-claude-scientists-plan",
@@ -7063,7 +7070,7 @@
     "url": "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program",
     "featured": false,
     "addedAt": "2026-10-22",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-16"
   },
   {
     "id": "nebius-research-grants",
@@ -7317,7 +7324,7 @@
     ],
     "url": "https://nairrpilot.org/",
     "featured": false,
-    "lastVerifiedAt": "2026-11-02",
+    "lastVerifiedAt": "2026-12-16",
     "addedAt": "2026-11-02"
   },
   {
