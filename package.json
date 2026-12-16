@@ -32,6 +32,7 @@
     "stats:history": "node --import tsx scripts/build-stats-history.mjs",
     "feeds": "node scripts/build-feeds.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:cron": "bash scripts/check-cron.sh",
     "prebuild": "npm run stats:history && npm run feeds",
     "build": "vite build && node --import tsx scripts/generate-seo-pages.mjs",
     "postbuild": "rm -rf dist/data",

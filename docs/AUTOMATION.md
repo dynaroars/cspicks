@@ -68,9 +68,25 @@ Outside the cloud:
 | What | Where | When | Notes |
 | :-- | :-- | :-- | :-- |
 | OpenAlex affiliation history | Owner's crontab: `15 3 * * * …/scripts/daily-openalex-sync.sh` | Daily 3:15 AM local | Budget-capped, commits and pushes to `main` itself; log in `.openalex-cron.log`. It aborts (and reverts) on a script crash instead of logging "No changes". |
-| Automation watchdog | GitHub Action `.github/workflows/automation-watchdog.yml` | Mondays 12:00 UTC; manual via `gh workflow run automation-watchdog.yml` | Opens or comments on one "Automation watchdog (automated)" Issue when a PR has been open more than 10 days or nothing `[scheduled:*]` appeared in 10 days; closes it when checks pass. No model involved. |
-| Full NSF resync | GitHub Action `.github/workflows/nsf-full-sync.yml` | 2nd of Jan/Apr/Jul/Oct, 08:00 UTC; manual via `gh workflow run nsf-full-sync.yml` | Runs `sync:nsf:all` with its resume cache kept per quarter; an incomplete run re-dispatches itself (up to 6 attempts, then an Issue). Opens a `[scheduled:nsf-full]` PR, or an Issue if awards drop more than 3%. |
-| CORE A/A* extra publications | GitHub Action `.github/workflows/dblp-core-extra.yml` | 6th of Jan/Apr/Jul/Oct, 08:30 UTC; manual via `gh workflow run dblp-core-extra.yml` | Downloads the newest DBLP release from the Dagstuhl mirror (dblp.org itself blocks scripts), verifies md5, skips if already built from it, rebuilds per `TASKS/csrankings.md`, and opens a `[scheduled:dblp]` PR (or an Issue if rows drop more than 10%). |
+| Automation watchdog | Owner's crontab: `0 8 * * 1 …/scripts/cron-watchdog.sh` | Mondays 8:00 AM local | Opens or comments on one "Automation watchdog (automated)" Issue when a PR has been open more than 10 days or nothing `[scheduled:*]` appeared in 10 days; closes it when checks pass. No model involved. |
+| Full NSF resync | Owner's crontab: `0 3 2 1,4,7,10 * …/scripts/cron-nsf-full-sync.sh` | 2nd of Jan/Apr/Jul/Oct, 3:00 AM local | Runs `sync:nsf:all` with `.nsf-sync-cache.json` kept on disk for resumability, validates, and commits + pushes to `main` (or opens an Issue if incomplete or if awards drop > 3%; pass `--allow-drop` to override). |
+| CORE A/A* extra publications | Owner's crontab: `30 3 6 1,4,7,10 * …/scripts/cron-dblp-core-extra.sh` | 6th of Jan/Apr/Jul/Oct, 3:30 AM local | Downloads the newest DBLP release from the Dagstuhl mirror (md5 verified), skips if already built from it (pass `--force` to override), rebuilds per `TASKS/csrankings.md`, validates, and commits + pushes to `main` (or opens an Issue if rows drop > 10%). |
+
+### Checking local cron health
+
+Run `npm run check:cron` (or `scripts/check-cron.sh`) at any time to verify:
+- `crond` is active (`systemctl is-active crond`)
+- All 3 `# cspicks-cron:*` entries are installed in `crontab -l` and executable
+- `gh` CLI auth and non-interactive SSH push to `origin` work
+- Each job's last run timestamp, exit status, and whether it is overdue (status + logs live in gitignored `logs/cron/*.status` and `logs/cron/*.log`)
+
+To install or restore the crontab entries on a new machine (without touching other crontab lines):
+
+```bash
+scripts/check-cron.sh --install
+```
+
+To run any job on demand: `scripts/cron-watchdog.sh`, `scripts/cron-nsf-full-sync.sh`, or `scripts/cron-dblp-core-extra.sh`.
 
 ## Conventions for every scheduled run
 
