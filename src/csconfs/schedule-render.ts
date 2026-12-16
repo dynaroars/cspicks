@@ -1,6 +1,6 @@
 import { resultActions } from '../result-actions.js';
 import { countryFlag, escapeHtml, safeExternalUrl } from '../shared.js';
-import { conferenceAreas, conferenceTags, deadlineStatus, formatCalendarDate, formatDeadlineTime, isUpcoming } from './schedule-data.js';
+import { calendarDateStatus, conferenceAreas, conferenceTags, deadlineStatus, formatCalendarDate, formatDeadlineTime, isUpcoming } from './schedule-data.js';
 import { areaLabels } from '../shared.js';
 import { parsePlace } from './place.js';
 import { favoriteToggleButton } from '../favorites.js';
@@ -28,7 +28,7 @@ function renderCycle(conf: ConferenceRecord, now: number, showLabel: boolean) {
     ['Notification', conf.notificationDate, null, false]
   ] as const)
     .map(([label, raw, time, timed]) => {
-      const dateStatus = deadlineStatus(raw, now, time);
+      const dateStatus = timed ? deadlineStatus(raw, now, time) : calendarDateStatus(raw, now);
       return [label, timed ? deadlineLabel(raw, time, dateStatus.instant) : escapeHtml(formatCalendarDate(raw)), dateStatus] as const;
     })
     .filter(([, value]) => value);

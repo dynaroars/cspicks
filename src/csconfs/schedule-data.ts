@@ -125,6 +125,31 @@ export function deadlineStatus(value: unknown, now = Date.now(), time?: string |
   };
 }
 
+/**
+ * Day-level status for calendar milestones without a submission cutoff (rebuttal, notification).
+ * Compares against the viewer's local calendar day so "Dec 16" shows "Today" on Dec 16 instead of
+ * counting hours to 23:59 AoE.
+ */
+export function calendarDateStatus(value: unknown, now = Date.now()) {
+  const text = String(value ?? '').trim();
+  const range = /^(\d{4}-\d{2}-\d{2})–(\d{4}-\d{2}-\d{2})$/.exec(text);
+  const startParts = calendarParts(range ? range[1] : value);
+  if (!startParts) return { text: 'TBD', className: 'is-tbd', instant: null };
+  const endParts = range ? calendarParts(range[2]) : null;
+  const startDay = Date.UTC(startParts[0], startParts[1] - 1, startParts[2]);
+  const endDay = endParts ? Date.UTC(endParts[0], endParts[1] - 1, endParts[2]) : startDay;
+  const local = new Date(now);
+  const today = Date.UTC(local.getFullYear(), local.getMonth(), local.getDate());
+  if (today > endDay) return { text: 'Passed', className: 'is-passed', instant: endDay };
+  if (today >= startDay) return { text: endDay > startDay ? 'Now' : 'Today', className: 'is-urgent', instant: startDay };
+  const days = Math.round((startDay - today) / DAY);
+  return {
+    text: `in ${days} day${days === 1 ? '' : 's'}`,
+    className: days <= 7 ? 'is-urgent' : days <= 30 ? 'is-soon' : '',
+    instant: startDay
+  };
+}
+
 export function conferenceAreas(conf: ConferenceRecord) {
   if (conf.other) return conf.area ? [conf.area] : [];
   const map = getConferenceAreaMap('all-union');
