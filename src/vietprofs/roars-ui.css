@@ -332,6 +332,19 @@
   color: var(--text-secondary);
 }
 
+.roars-link {
+  --icon: url('https://roars.dev/files/roars-up.svg');
+}
+
+.roars-link::before {
+  width: 1.45rem;
+  height: 1.45rem;
+  background: currentColor;
+  content: '';
+  mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+}
+
 .icon-link svg {
   width: 1.25rem;
   height: 1.25rem;

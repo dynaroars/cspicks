@@ -43,8 +43,8 @@ scripted downloads, but Schloss Dagstuhl mirrors every monthly release, with
 md5 checksums, at
 `https://drops.dagstuhl.de/storage/artifacts/dblp/xml/<YYYY>/dblp-<YYYY-MM-DD>.xml.gz`
 (the DTD sits alongside as `dblp-<version>.dtd`). The quarterly
-`.github/workflows/dblp-core-extra.yml` Action does the steps below and opens
-a PR; to run them by hand:
+`scripts/cron-dblp-core-extra.sh` cron job does the steps below and commits
+to `main`; to run them by hand:
 
 1. Download a fresh dump and its matching `.dtd` from the Dagstuhl mirror
    above (or from `https://dblp.org/xml/release/` in a regular browser).

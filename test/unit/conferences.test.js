@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-import { abstractDeadline, aoeDeadline, conferenceStart, deadlineInstant, deadlineStatus, effectiveDeadlineMode, filterSchedule, formatCalendarDate, formatDeadlineTime, groupConferences, scheduleSuggestions, submissionDeadline } from '../../src/csconfs/schedule-data.js';
+import { abstractDeadline, aoeDeadline, calendarDateStatus, conferenceStart, deadlineInstant, deadlineStatus, effectiveDeadlineMode, filterSchedule, formatCalendarDate, formatDeadlineTime, groupConferences, scheduleSuggestions, submissionDeadline } from '../../src/csconfs/schedule-data.js';
 import { renderScheduleCard } from '../../src/csconfs/schedule-render.js';
 import { buildSubmissionContent, conferenceSubmission } from '../../src/submission.js';
 test('conference schedules group cycles and filter by conference year, venue set, and area', () => {
@@ -109,6 +109,28 @@ test('deadline countdown counts hours in the last two days', () => {
   assert.equal(deadlineStatus('2026-12-01', deadline - 20 * 60000, '17:59-05:00').text, 'in 20 min');
   assert.equal(deadlineStatus('2026-12-01', deadline - 47 * 3600000, '17:59-05:00').text, 'in 47 hours');
   assert.equal(deadlineStatus('2026-12-01', deadline - 3 * 86400000, '17:59-05:00').text, 'in 3 days');
+});
+
+test('calendar milestones (notification, rebuttal) use local day status rather than AoE hours', () => {
+  const localDay = (y, m, d, h = 0, min = 10) => new Date(y, m - 1, d, h, min).getTime();
+  assert.equal(calendarDateStatus('2026-12-16', localDay(2026, 12, 16, 0, 10)).text, 'Today');
+  assert.equal(calendarDateStatus('2026-12-16', localDay(2026, 12, 15, 23, 50)).text, 'in 1 day');
+  assert.equal(calendarDateStatus('2026-12-16', localDay(2026, 12, 17, 0, 5)).text, 'Passed');
+  assert.equal(calendarDateStatus('TBD', localDay(2026, 12, 16)).text, 'TBD');
+
+  assert.equal(calendarDateStatus('2026-11-05–2026-11-18', localDay(2026, 11, 1)).text, 'in 4 days');
+  assert.equal(calendarDateStatus('2026-11-05–2026-11-18', localDay(2026, 11, 10)).text, 'Now');
+  assert.equal(calendarDateStatus('2026-11-05–2026-11-18', localDay(2026, 11, 19)).text, 'Passed');
+
+  const iclr = {
+    name: 'ICLR', year: 2027, venueKeys: ['iclr'],
+    deadline: '2026-09-25', rebuttalDate: '2026-11-05–2026-11-18', notificationDate: '2026-12-16'
+  };
+  const onDec16 = renderScheduleCard([iclr], localDay(2026, 12, 16, 0, 10));
+  assert.match(onDec16, /<dt>Notification<\/dt><dd>Dec 16, 2026 <span[^>]*>Today<\/span><\/dd>/);
+  assert.doesNotMatch(onDec16, /in 30 hours/);
+  const duringRebuttal = renderScheduleCard([iclr], localDay(2026, 11, 10, 12, 0));
+  assert.match(duringRebuttal, /<dt>Rebuttal<\/dt><dd>Nov 5, 2026 – Nov 18, 2026 <span[^>]*>Now<\/span><\/dd>/);
 });
 
 test('conference schedule suggestions include compound venue aliases', () => {

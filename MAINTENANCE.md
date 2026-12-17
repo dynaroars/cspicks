@@ -15,8 +15,8 @@ doesn't confirm a fact, leave it `null`/`TBD` and say so.
 | Twice weekly (scheduled) | US jobs | `npm run maintain:jobs -- --limit 30` lists schools due | [jobs.md](TASKS/jobs.md) |
 | Twice yearly (Aug, Feb); postings monthly in season | Industry & national labs directory and lab postings | re-open every link in `public/labs.json`; recheck `lab` postings in `jobs.json`; `npm run validate:jobs` | [labs.md](TASKS/labs.md) |
 | Monthly (scheduled) | NSF name matching, CSRankings rules | `npm run sync:nsf:names`, `npm run sync:csrankings-rules` | [nsf.md](TASKS/nsf.md), [csrankings.md](TASKS/csrankings.md) |
-| Quarterly (GitHub Action) | NSF full resync | `.github/workflows/nsf-full-sync.yml` (`npm run sync:nsf:all`) | [nsf.md](TASKS/nsf.md) |
-| Quarterly (GitHub Action) | CORE A/A* extra publications | `.github/workflows/dblp-core-extra.yml` | [csrankings.md](TASKS/csrankings.md) |
+| Quarterly (owner's cron) | NSF full resync | `scripts/cron-nsf-full-sync.sh` (`npm run sync:nsf:all`); check via `npm run check:cron` | [nsf.md](TASKS/nsf.md) |
+| Quarterly (owner's cron) | CORE A/A* extra publications | `scripts/cron-dblp-core-extra.sh`; check via `npm run check:cron` | [csrankings.md](TASKS/csrankings.md) |
 | When submissions arrive | Jobs, grants, conferences | verify against the official page, then apply | the domain's playbook |
 | Before a release | Sitemap, OG image | `npm run sitemap`, `npm run og:image` | [csrankings.md](TASKS/csrankings.md) |
 | Never | CSRankings CSVs | fetched live at page load; nothing to refresh | [csrankings.md](TASKS/csrankings.md) |
