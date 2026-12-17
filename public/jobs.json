@@ -23410,5 +23410,80 @@
     "lastSeenAt": "2026-12-14",
     "addedAt": "2026-12-14",
     "rolling": true
+  },
+  {
+    "country": "IN",
+    "rolling": false,
+    "lastSeenAt": "2026-12-15",
+    "source": "crawl",
+    "verified": true,
+    "addedAt": "2026-12-15",
+    "id": "iit-mandi-scee-assistant-prof-2026",
+    "school": "IIT Mandi",
+    "department": "School of Computing and Electrical Engineering",
+    "title": "Assistant Professor (Advt. IIT Mandi/Fac./Recruit./Specific/SCEE/2026/01)",
+    "track": "research",
+    "level": "assistant",
+    "areas": [
+      "act",
+      "ai",
+      "nlp",
+      "vision",
+      "chi"
+    ],
+    "state": "Himachal Pradesh",
+    "city": "Mandi",
+    "deadline": "2026-12-30",
+    "postedDate": "2026-12-09",
+    "url": "https://iitmandi.ac.in/recruitment/Advertisement_2026_Assistant%20Professor_SCEE.pdf",
+    "summary": "Assistant Professor posts in quantum computing, foundations/applied AI (NLP, agentic systems, vision), HCI, plus VLSI, power electronics, control and signal processing; fresh PhDs may apply. Appointment term is not stated on the advertisement."
+  },
+  {
+    "country": "IN",
+    "rolling": false,
+    "lastSeenAt": "2026-12-15",
+    "source": "crawl",
+    "verified": true,
+    "addedAt": "2026-12-15",
+    "id": "iit-mandi-cair-assistant-prof-2026",
+    "school": "IIT Mandi",
+    "department": "Centre for Artificial Intelligence and Robotics (CAIR)",
+    "title": "Assistant Professor (Advt. IIT Mandi/Fac./Recruit./Specific/CAIR/2026/01)",
+    "track": "research",
+    "level": "assistant",
+    "areas": [
+      "ai",
+      "vision",
+      "robotics"
+    ],
+    "state": "Himachal Pradesh",
+    "city": "Mandi",
+    "deadline": "2026-12-30",
+    "postedDate": "2026-12-10",
+    "url": "https://iitmandi.ac.in/recruitment/Advertisement_2026_Assistant%20Professor_CAIR.pdf",
+    "summary": "Assistant Professor in trustworthy AI and robotics, multimodal AI/computer vision for robotics, cyber-physical systems, humanoids and AI hardware for robotics; fresh PhDs may apply. Appointment term is not stated on the advertisement."
+  },
+  {
+    "country": "QA",
+    "rolling": false,
+    "lastSeenAt": "2026-12-15",
+    "source": "crawl",
+    "verified": true,
+    "addedAt": "2026-12-15",
+    "id": "qcri-postdoc-cybersecurity-2026",
+    "school": "Qatar Computing Research Inst.",
+    "department": "Cybersecurity Group",
+    "title": "PostDoc - Cybersecurity",
+    "track": "postdoc",
+    "level": null,
+    "areas": [
+      "sec",
+      "ai"
+    ],
+    "state": "",
+    "city": "Doha",
+    "deadline": null,
+    "url": "https://cs.qcri.org/job/postdoc/",
+    "summary": "Full-time postdoc on agentic-AI security and deepfake detection (benchmarking LLM agents, supply-chain auditing, multimodal forensics); PhD in CS, security or AI required. No deadline or term is stated; the page shows it as posted about four months ago."
   }
 ]
