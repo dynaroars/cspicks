@@ -23425,6 +23425,7 @@
     "track": "research",
     "level": "assistant",
     "areas": [
+      "act",
       "ai",
       "nlp",
       "vision",
