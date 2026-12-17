@@ -33894,6 +33894,29 @@
     "venueKeys": [
       "acsac"
     ],
+    "year": 2027,
+    "description": "Annual Computer Security Applications Conference",
+    "link": "https://www.acsac.org/",
+    "seriesLink": "https://www.acsac.org/",
+    "date": "December 6-10, 2027",
+    "place": "Los Angeles, CA, US",
+    "abstractDeadline": null,
+    "deadline": null,
+    "rebuttalDate": null,
+    "notificationDate": null,
+    "note": "Dates and place from the ACSAC home page; submission timeline not yet announced.",
+    "generalChair": null,
+    "programChair": null,
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": true,
+    "verified": false
+  },
+  {
+    "name": "ACSAC",
+    "venueKeys": [
+      "acsac"
+    ],
     "year": 2026,
     "description": "Annual Computer Security Applications Conference",
     "link": "https://www.acsac.org/2026/",
@@ -48354,7 +48377,7 @@
     "description": "IEEE International Symposium on Mixed and Augmented Reality",
     "link": "https://www.ieeeismar.net/2027/",
     "seriesLink": "https://www.ismar.net/",
-    "date": null,
+    "date": "October 11-15, 2027",
     "place": "Kobe, Japan",
     "abstractDeadline": null,
     "deadline": null,
