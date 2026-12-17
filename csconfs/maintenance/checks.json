@@ -356,14 +356,23 @@
       ]
     },
     "EuroSys": {
-      "lastCheckedAt": "2026-11-22T20:05:09.000Z",
-      "outcome": "not_found",
-      "summary": "eurosys.org lists only 2027 (Rabat); 2028 not announced. 2028.eurosys.org does not resolve from the session.",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
+      "outcome": "incomplete",
+      "summary": "EuroSys 2027 page states Apr 19-22 2027 in Rabat (record said 19-23; corrected) and fall deadlines Sep 17/24 2026 AoE. No EuroSys 2028 announcement on eurosys.org.",
       "checkedUrls": [
+        "https://2027.eurosys.org/",
         "https://www.eurosys.org/"
       ],
-      "deferredUntil": "2026-12-13T20:05:09.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-22T20:05:00.000Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://2027.eurosys.org/"
+          ]
+        }
+      ]
     },
     "FAST": {
       "lastCheckedAt": "2026-12-10T20:04:18.000Z",
@@ -408,13 +417,13 @@
       "proposals": []
     },
     "NeurIPS": {
-      "lastCheckedAt": "2026-11-22T20:05:09.000Z",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
       "outcome": "not_found",
-      "summary": "FutureMeetings lists 2027 Europe and 2028 Western US only; no city, dates or deadlines. neurips.cc/Conferences/2027 returned 404.",
+      "summary": "neurips.cc FutureMeetings lists only 2027 Europe and 2028 Western United States; no dates or deadlines announced.",
       "checkedUrls": [
         "https://neurips.cc/Conferences/FutureMeetings"
       ],
-      "deferredUntil": "2026-12-13T20:05:09.000Z",
+      "deferredUntil": "2027-01-05T20:05:00.000Z",
       "proposals": []
     },
     "SIGMOD": {
@@ -477,23 +486,15 @@
       "proposals": []
     },
     "USENIX Security": {
-      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
       "outcome": "incomplete",
-      "summary": "USENIX Security '27 CFP states all cycle 1/2 deadlines are AoE; added missing deadlineTime to cycle 1. '28 page is a stub with no dates or place, so 2028 stays estimated.",
+      "summary": "USENIX Security '27 CFP confirms both cycles (Aug 25 2026 / Jan 26 2027 AoE, rebuttal and notification dates) matching data; the '28 page is an empty stub with no dates or deadlines.",
       "checkedUrls": [
         "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
         "https://www.usenix.org/conference/usenixsecurity28"
       ],
-      "deferredUntil": "2026-12-13T20:05:41.000Z",
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            "https://www.usenix.org/conference/usenixsecurity27/call-for-papers"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-22T20:05:00.000Z",
+      "proposals": []
     },
     "ASE": {
       "lastCheckedAt": "2026-11-22T20:05:09.000Z",
@@ -526,23 +527,16 @@
       "proposals": []
     },
     "MICRO": {
-      "lastCheckedAt": "2026-11-22T20:05:09.000Z",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
       "outcome": "not_found",
-      "summary": "micro.org/microarch.org list only MICRO-59 (Athens, Oct 31-Nov 4 2026); MICRO 2027 unannounced. Removed date that duplicated the 2026 edition.",
+      "summary": "micro.org and microarch.org mention only MICRO-59 (Athens, Oct 31-Nov 4 2026); no MICRO 2027 info announced.",
       "checkedUrls": [
         "https://micro.org/",
-        "https://www.microarch.org/"
+        "https://www.microarch.org/",
+        "https://www.microarch.org/micro60/"
       ],
-      "deferredUntil": "2026-12-13T20:05:09.000Z",
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            "https://www.microarch.org/"
-          ]
-        }
-      ]
+      "deferredUntil": "2027-01-05T20:05:00.000Z",
+      "proposals": []
     },
     "SenSys": {
       "lastCheckedAt": "2026-11-15T20:05:57.000Z",
@@ -566,14 +560,22 @@
       "proposals": []
     },
     "ICSE": {
-      "lastCheckedAt": "2026-11-22T20:05:09.000Z",
-      "outcome": "not_found",
-      "summary": "2028 edition page confirms Apr 29-May 7 2028, Waikoloa; research-track dates and chairs not found (track page 404). 2029 not checked beyond existing record.",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
+      "outcome": "incomplete",
+      "summary": "ICSE 2028 edition site confirms Apr 29-May 7 2028 (main May 3-5), Hilton Waikoloa Village, Hawaii; no research-track deadlines or chairs published. Record link now points to the edition site. ICSE 2029 not re-checked.",
       "checkedUrls": [
         "https://conf.researchr.org/home/icse-2028"
       ],
-      "deferredUntil": "2026-12-13T20:05:09.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-22T20:05:00.000Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2028,
+          "sources": [
+            "https://conf.researchr.org/home/icse-2028"
+          ]
+        }
+      ]
     },
     "NDSS": {
       "lastCheckedAt": "2026-12-01T20:04:58.806Z",
@@ -636,22 +638,20 @@
       "proposals": []
     },
     "KDD": {
-      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
-      "outcome": "incomplete",
-      "summary": "KDD 2027 research/ADS CFP confirm cycle 1 dates (AoE); org page lists research PCs Caverlee, Zhang, He, Riondato (Gleich removed). Cycle 2 dates still 'to be confirmed' on FAQ.",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
+      "outcome": "complete",
+      "summary": "KDD 2027 research CFP states cycle 2: abstract 2027-01-18, paper 2027-01-25 (AoE), rebuttal Mar 22-Apr 4, notification May 3 2027; cycle 2 record filled and marked verified.",
       "checkedUrls": [
         "https://kdd2027.kdd.org/research-track-call-for-papers/",
-        "https://kdd2027.kdd.org/acm-kdd-2027-organizing-committee/",
-        "https://kdd2027.kdd.org/frequently-asked-questions/"
+        "https://kdd2027.kdd.org/"
       ],
-      "deferredUntil": "2026-12-13T20:05:41.000Z",
+      "deferredUntil": null,
       "proposals": [
         {
           "action": "update",
           "year": 2027,
           "sources": [
-            "https://kdd2027.kdd.org/research-track-call-for-papers/",
-            "https://kdd2027.kdd.org/acm-kdd-2027-organizing-committee/"
+            "https://kdd2027.kdd.org/research-track-call-for-papers/"
           ]
         }
       ]
@@ -1822,19 +1822,19 @@
       "proposals": []
     },
     "ICDT": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
-      "outcome": "complete",
-      "summary": "ICDT 2027 page confirms Lille, Apr 6-9 2027 and both cycles (abstract/paper/notification). Matches data.",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
+      "outcome": "incomplete",
+      "summary": "databasetheory.org/node/154 returned HTTP 503 on two attempts (Chromium unavailable); nothing re-verified, data unchanged.",
       "checkedUrls": [
         "https://databasetheory.org/node/154"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2026-12-22T20:05:00.000Z",
       "proposals": []
     },
     "ICFP": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
       "outcome": "complete",
-      "summary": "ICFP 2027 site confirms Nijmegen, Sep 26-Oct 1 2027, deadline Feb 25 2027, final notification Jun 11 2027. Matches data.",
+      "summary": "ICFP 2027 page confirms Sep 26-Oct 1 2027 Nijmegen, paper deadline Feb 25 2027, author response Apr 19-22, notification Jun 11; matches data.",
       "checkedUrls": [
         "https://icfp27.sigplan.org/"
       ],
@@ -1842,9 +1842,9 @@
       "proposals": []
     },
     "ICLR": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
       "outcome": "complete",
-      "summary": "ICLR 2027 site confirms Apr 26-30 2027, San Francisco, abstract Sep 18, paper Sep 25, decisions Dec 16 2026. Matches data.",
+      "summary": "ICLR 2027 page confirms Apr 26-30 2027, abstract Sep 18 and paper Sep 25 2026 (AoE), final decisions Dec 16 2026; page does not name the city (San Francisco only from an image caption), data unchanged.",
       "checkedUrls": [
         "https://iclr.cc/Conferences/2027"
       ],
@@ -1852,35 +1852,42 @@
       "proposals": []
     },
     "ICSA": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
-      "outcome": "complete",
-      "summary": "ICSA 2027 pages confirm Sydney, Mar 8-12 2027, abstract Oct 30, paper Nov 4, notification Dec 15 2026. Matches data.",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
+      "outcome": "incomplete",
+      "summary": "ICSA 2027 page confirms Sydney, Mar 8-12 2027 and research notification Dec 15 2026; the page no longer lists the research abstract/paper deadlines (already passed) and names no chairs, so those values were left as is.",
       "checkedUrls": [
-        "https://conf.researchr.org/home/icsa-2027",
-        "https://conf.researchr.org/dates/icsa-2027"
+        "https://conf.researchr.org/home/icsa-2027"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2026-12-22T20:05:00.000Z",
       "proposals": []
     },
     "IEEE S&P": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
       "outcome": "complete",
-      "summary": "S&P 2027 CFP confirms Montreal, May 17-20 2027 and both cycles. Matches data.",
+      "summary": "sp2027.ieee-security.org states Symposium May 17-19 2027 (workshops May 20) in Montreal; chairs match data. Home page lists no cycle deadlines, so those are unverified here. Date corrected to May 17-19.",
       "checkedUrls": [
-        "https://sp2027.ieee-security.org/cfpapers.html"
+        "https://sp2027.ieee-security.org/"
       ],
       "deferredUntil": null,
-      "proposals": []
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://sp2027.ieee-security.org/"
+          ]
+        }
+      ]
     },
     "INFOCOM": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
+      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
       "outcome": "incomplete",
-      "summary": "infocom2027.ieee-infocom.org returned HTTP 503 on two pages; nothing verified. No change.",
+      "summary": "infocom2027.ieee-infocom.org returned HTTP 418 (bot block) on both pages and Chromium is unavailable; nothing re-verified, data unchanged.",
       "checkedUrls": [
         "https://infocom2027.ieee-infocom.org/",
         "https://infocom2027.ieee-infocom.org/authors/call-papers"
       ],
-      "deferredUntil": "2026-11-17T20:05:19.265Z",
+      "deferredUntil": "2026-12-22T20:05:00.000Z",
       "proposals": []
     },
     "Interspeech": {
