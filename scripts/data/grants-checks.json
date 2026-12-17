@@ -229,13 +229,13 @@
       "deferredUntil": null
     },
     "jpmorgan-ai-awards": {
-      "lastCheckedAt": "2026-11-07T12:00:00.000Z",
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
       "outcome": "not_found",
-      "summary": "AI Research page lists no faculty award program, deadline, or amount.",
+      "summary": "JPMorgan AI page lists research agenda and initiatives but no academic awards program or application.",
       "checkedUrls": [
         "https://www.jpmorgan.com/US/en/technology/artificial-intelligence"
       ],
-      "deferredUntil": "2026-12-07T12:00:00.000Z"
+      "deferredUntil": "2027-01-15T23:30:00.000Z"
     },
     "lbnl-alvarez-hopper-fellowship": {
       "lastCheckedAt": "2026-12-12T23:30:00.000Z",
@@ -1183,6 +1183,249 @@
         "https://nigms.nih.gov/Research/DRCB/IDeA/Pages/COBRE"
       ],
       "deferredUntil": "2027-01-11T23:30:00.000Z"
+    },
+    "ieee-fellow": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 CloudFront block for WebFetch and headless Chromium.",
+      "checkedUrls": [
+        "https://www.computer.org/volunteering/awards/fellows"
+      ],
+      "deferredUntil": "2027-02-14T23:30:00.000Z"
+    },
+    "bell-labs-prize": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 for WebFetch.",
+      "checkedUrls": [
+        "https://www.nokia.com/bell-labs/collaboration-opportunities/prize/"
+      ],
+      "deferredUntil": "2027-02-14T23:30:00.000Z"
+    },
+    "qualcomm-faculty-awards": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "University Relations page names a Faculty Award but gives no call, process, or amount.",
+      "checkedUrls": [
+        "https://www.qualcomm.com/research/university-relations"
+      ],
+      "deferredUntil": "2027-01-15T23:30:00.000Z"
+    },
+    "consumer-reports-digital-lab": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 for WebFetch.",
+      "checkedUrls": [
+        "https://innovation.consumerreports.org/faqs"
+      ],
+      "deferredUntil": "2027-02-14T23:30:00.000Z"
+    },
+    "aro-early-career": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "ARL BAA page gives the TPOC/whitepaper/proposal steps but no end date or ECP amount.",
+      "checkedUrls": [
+        "https://arl.devcom.army.mil/collaborate-with-us/opportunity/arl-baa/"
+      ],
+      "deferredUntil": "2027-01-15T23:30:00.000Z"
+    },
+    "google-tpu-research-cloud": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "TRC page has an express-interest form but does not state rolling review or per-researcher quota.",
+      "checkedUrls": [
+        "https://sites.research.google/trc/about/"
+      ],
+      "deferredUntil": "2027-01-15T23:30:00.000Z"
+    },
+    "cohere-labs-catalyst-grants": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "Grants page does not state rolling applications or credit amounts.",
+      "checkedUrls": [
+        "https://cohere.com/research/grants"
+      ],
+      "deferredUntil": "2027-01-15T23:30:00.000Z"
+    },
+    "acm-sigcomm-dissertation": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.sigcomm.org/awards/doctoral-dissertation-award-nominations"
+      ],
+      "deferredUntil": null
+    },
+    "informs-senior-member": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.informs.org/Recognizing-Excellence/Senior-Membership"
+      ],
+      "deferredUntil": null
+    },
+    "dod-muri": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.onr.navy.mil/education-outreach/sponsored-research/university-research-initiatives/muri"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigplan-reynolds-dissertation": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.sigplan.org/Awards/Dissertation/"
+      ],
+      "deferredUntil": null
+    },
+    "acm-siggraph-doctoral-dissertation": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.siggraph.org/awards/outstanding-doctoral-dissertation-award/"
+      ],
+      "deferredUntil": null
+    },
+    "dod-depscor-research-collaboration-2026": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://simpler.grants.gov/opportunity/b1489614-88c5-4534-a1ef-ffafdd1ba9d0"
+      ],
+      "deferredUntil": null
+    },
+    "nih-r01-r21-cs": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://grants.nih.gov/grants-process/write-application/how-to-apply-application-guide"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-cyber-physical-systems": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-mri": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Updated to NSF 27-500 (windows Jan 4-29 and Oct 18-Nov 19, 2027).",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-ai-institutes": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/national-artificial-intelligence-research-institutes"
+      ],
+      "deferredUntil": null
+    },
+    "amazon-phd-fellowship": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.amazon.science/news/amazon-launches-68-million-ai-phd-fellowship-program"
+      ],
+      "deferredUntil": null
+    },
+    "cisco-research-rfps": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://research.cisco.com/open-rfps"
+      ],
+      "deferredUntil": null
+    },
+    "latticex-foundation-grants": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://latticex.foundation/grants"
+      ],
+      "deferredUntil": null
+    },
+    "comcast-innovative-research": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://innovationfund.comcast.com/"
+      ],
+      "deferredUntil": null
+    },
+    "apple-phd-fellowship": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://machinelearning.apple.com/work-with-us"
+      ],
+      "deferredUntil": null
+    },
+    "intel-faculty-awards": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.intel.com/content/www/us/en/research/academic-collaborations.html"
+      ],
+      "deferredUntil": null
+    },
+    "vmware-academic-program": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://www.vmware.com/resources/research/faculty-programs"
+      ],
+      "deferredUntil": null
+    },
+    "anthropic-external-researcher-access": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program"
+      ],
+      "deferredUntil": null
+    },
+    "google-cloud-research-credits": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://cloud.google.com/edu/researchers"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-nairr-resource-access": {
+      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Confirmed against official page.",
+      "checkedUrls": [
+        "https://nairrpilot.org/"
+      ],
+      "deferredUntil": null
     }
   }
 }
