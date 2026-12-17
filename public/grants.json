@@ -6501,7 +6501,12 @@
       {
         "stage": "Full proposal window closes",
         "date": "2027-01-29",
-        "note": "Window opens January 4, 2027; next window October 18–November 19, 2027"
+        "note": "Window opens January 4, 2027"
+      },
+      {
+        "stage": "Full proposal window closes",
+        "date": "2027-11-19",
+        "note": "Window opens October 18, 2027"
       }
     ]
   },
