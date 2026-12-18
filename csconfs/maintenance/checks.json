@@ -48,13 +48,14 @@
       ]
     },
     "CHES": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "complete",
-      "summary": "ches.iacr.org/2027 confirms Cancún Sep 6-9, 2027 and four TCHES rounds (Jul 15 2026, Oct 15 2026, Jan 15 2027, Apr 15 2027, AoE); no single deadline by design; chairs not listed on page.",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "outcome": "not_found",
+      "summary": "ches.iacr.org returned 403 via proxy; nothing verified.",
       "checkedUrls": [
-        "https://ches.iacr.org/2027/"
+        "https://ches.iacr.org/2027/",
+        "https://ches.iacr.org/"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2027-01-07T20:04:44.585Z",
       "proposals": []
     },
     "COLT": {
@@ -264,14 +265,14 @@
       "proposals": []
     },
     "USENIX ATC": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
       "outcome": "not_found",
-      "summary": "USENIX upcoming list has no ATC 2026/2027 entry (earlier check: series continues as ACM SIGOPS ATC at atc.sigops.org; not verified this run). No change.",
+      "summary": "usenix.org ATC page shows only ATC 25; upcoming-events list (page 1) has no ATC 2026/2027.",
       "checkedUrls": [
-        "https://www.usenix.org/conferences/upcoming",
-        "https://atc.sigops.org/"
+        "https://www.usenix.org/conference/atc26",
+        "https://www.usenix.org/conferences/upcoming"
       ],
-      "deferredUntil": "2026-12-15T20:30:00.000Z",
+      "deferredUntil": "2027-01-07T20:04:44.585Z",
       "proposals": []
     },
     "WACV": {
@@ -667,13 +668,13 @@
       "proposals": []
     },
     "ESOP": {
-      "lastCheckedAt": "2026-12-08T20:05:00.000Z",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
       "outcome": "incomplete",
-      "summary": "etaps.org/2028: ETAPS Apr 2-7 2028 Karlsruhe; no ESOP schedule on that page. No change.",
+      "summary": "ETAPS 2028 page: Apr 2-7, 2028, Karlsruhe; ESOP is a constituent but no ESOP deadlines/chairs on page.",
       "checkedUrls": [
         "https://etaps.org/2028/"
       ],
-      "deferredUntil": "2026-12-15T20:05:00.000Z",
+      "deferredUntil": "2026-12-24T20:04:44.585Z",
       "proposals": []
     },
     "TACAS": {
@@ -749,23 +750,24 @@
       "proposals": []
     },
     "HPDC": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
       "outcome": "not_found",
-      "summary": "HPDC 2026 page confirms July 13-16, Cleveland; no deadlines listed on the page and no HPDC 2027 announced. No change.",
+      "summary": "HPDC 2026 page confirms dates/place (Jul 13-16, Cleveland); deadlines/chairs not on the page (papers page 404); no HPDC 2027 announced.",
       "checkedUrls": [
-        "https://hpdc.sci.utah.edu/2026/"
+        "https://hpdc.sci.utah.edu/2026/",
+        "https://hpdc.sci.utah.edu/2026/papers.html"
       ],
-      "deferredUntil": "2026-12-15T20:30:00.000Z",
+      "deferredUntil": "2027-01-07T20:04:44.585Z",
       "proposals": []
     },
     "ISMB": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
       "outcome": "not_found",
-      "summary": "ISMB 2026 page confirms July 12-16 Washington DC; proceedings deadlines not on page; no ISMB 2027 info. No change.",
+      "summary": "ISMB 2026 page confirms dates/place; deadlines and chairs not on the fetched page; no ISMB 2027 mention.",
       "checkedUrls": [
         "https://www.iscb.org/ismb2026"
       ],
-      "deferredUntil": "2026-12-15T20:30:00.000Z",
+      "deferredUntil": "2027-01-07T20:04:44.585Z",
       "proposals": []
     },
     "RECOMB": {
@@ -870,14 +872,23 @@
       "proposals": []
     },
     "ACSAC": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
-      "outcome": "not_found",
-      "summary": "acsac.org shows only 2026 (Dec 7-11, Los Angeles); no 2027 information.",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "outcome": "incomplete",
+      "summary": "ACSAC home page announces ACSAC 43: Dec 6-10, 2027, Los Angeles; no deadlines yet. Added estimated/unverified 2027 record.",
       "checkedUrls": [
-        "https://www.acsac.org/"
+        "https://www.acsac.org/",
+        "https://www.acsac.org/2027/"
       ],
-      "deferredUntil": "2026-12-15T20:30:00.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-24T20:04:44.585Z",
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            "https://www.acsac.org/"
+          ]
+        }
+      ]
     },
     "AIED": {
       "lastCheckedAt": "2026-11-24T20:30:00.000Z",
@@ -909,13 +920,13 @@
       "proposals": []
     },
     "ASSETS": {
-      "lastCheckedAt": "2026-12-08T20:05:00.000Z",
-      "outcome": "incomplete",
-      "summary": "assets27.sigaccess.org: Tokyo Oct 24-27 2027 only; deadlines and chairs not posted. No change.",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "outcome": "not_found",
+      "summary": "assets27.sigaccess.org served a bot-check page; nothing verified.",
       "checkedUrls": [
         "https://assets27.sigaccess.org/"
       ],
-      "deferredUntil": "2026-12-15T20:05:00.000Z",
+      "deferredUntil": "2027-01-07T20:04:44.585Z",
       "proposals": []
     },
     "BMVC": {
@@ -949,13 +960,13 @@
       "proposals": []
     },
     "CIKM": {
-      "lastCheckedAt": "2026-12-08T20:05:00.000Z",
-      "outcome": "incomplete",
-      "summary": "cikmconference.org returned HTTP 503 again; nothing verified. Retry later.",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "outcome": "not_found",
+      "summary": "cikmconference.org returned 503; nothing verified.",
       "checkedUrls": [
         "https://www.cikmconference.org/"
       ],
-      "deferredUntil": "2026-12-15T20:05:00.000Z",
+      "deferredUntil": "2027-01-07T20:04:44.585Z",
       "proposals": []
     },
     "CP": {
@@ -969,13 +980,14 @@
       "proposals": []
     },
     "Crypto": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
       "outcome": "not_found",
-      "summary": "Crypto 2027 site: Santa Barbara; dates and deadline 'to be announced'. No change.",
+      "summary": "crypto.iacr.org and iacr.org/meetings/crypto returned 403 via proxy; nothing verified.",
       "checkedUrls": [
-        "https://crypto.iacr.org/2027/"
+        "https://crypto.iacr.org/2027/",
+        "https://www.iacr.org/meetings/crypto/"
       ],
-      "deferredUntil": "2026-12-15T20:30:00.000Z",
+      "deferredUntil": "2027-01-07T20:04:44.585Z",
       "proposals": []
     },
     "CSCW": {
@@ -1088,13 +1100,13 @@
       "proposals": []
     },
     "GD": {
-      "lastCheckedAt": "2026-12-08T20:05:00.000Z",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
       "outcome": "incomplete",
-      "summary": "graphdrawing.github.io/gd2027: Sep 15-17 2027 Budapest; deadlines/chairs not posted. No change.",
+      "summary": "GD 2027 page confirms Sep 15-17, 2027, Budapest (PhD school Sep 13-14); no deadlines, notification or chairs yet.",
       "checkedUrls": [
         "https://graphdrawing.github.io/gd2027/"
       ],
-      "deferredUntil": "2026-12-15T20:05:00.000Z",
+      "deferredUntil": "2026-12-24T20:04:44.585Z",
       "proposals": []
     },
     "ICCAD": {
@@ -1212,14 +1224,22 @@
       "proposals": []
     },
     "ISMAR": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
-      "outcome": "not_found",
-      "summary": "ISMAR 2027 site: Kobe; dates and paper deadlines to be announced. No change.",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "outcome": "incomplete",
+      "summary": "ISMAR 2027 page: Oct 11-15, 2027, Kobe, Japan; paper deadlines TBA; no chairs named.",
       "checkedUrls": [
         "https://www.ieeeismar.net/2027/"
       ],
-      "deferredUntil": "2026-12-15T20:30:00.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-24T20:04:44.585Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://www.ieeeismar.net/2027/"
+          ]
+        }
+      ]
     },
     "ISSRE": {
       "lastCheckedAt": "2026-12-03T20:10:00.000Z",
@@ -1467,13 +1487,13 @@
       "proposals": []
     },
     "UbiComp / ISWC": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
-      "outcome": "not_found",
-      "summary": "ubicomp.org shows only the 2026 edition; no 2027 information. No change.",
+      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "outcome": "incomplete",
+      "summary": "ubicomp.org confirms Oct 3-7, 2027, Seoul; no submission deadlines or chairs on the page.",
       "checkedUrls": [
         "https://www.ubicomp.org/"
       ],
-      "deferredUntil": "2026-12-15T20:30:00.000Z",
+      "deferredUntil": "2026-12-24T20:04:44.585Z",
       "proposals": []
     },
     "SAT": {
