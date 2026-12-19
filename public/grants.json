@@ -66,7 +66,7 @@
     "url": "https://www.nsf.gov/funding/opportunities/crii-computer-information-science-engineering-research-initiation/504952",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "nsf-future-core",
@@ -817,7 +817,7 @@
     "featured": false,
     "status": "historical",
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "amazon-research-awards",
@@ -918,7 +918,7 @@
     "status": "historical",
     "addedAt": "2026-08-26",
     "citizenship": "open",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "meta-research-awards",
@@ -982,7 +982,7 @@
     "featured": false,
     "status": "historical",
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "microsoft-faculty-fellowship",
@@ -1016,7 +1016,7 @@
     "status": "historical",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "apple-phd-fellowship",
@@ -1218,7 +1218,7 @@
     "featured": false,
     "status": "historical",
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "hertz-fellowship",
@@ -1440,7 +1440,7 @@
     "featured": false,
     "addedAt": "2026-08-26",
     "status": "historical",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "adobe-women-in-tech",
@@ -1711,7 +1711,7 @@
     "featured": false,
     "addedAt": "2026-08-26",
     "status": "historical",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "symantec-norton-fellowship",
@@ -2266,7 +2266,7 @@
     "url": "https://ai2050.schmidtsciences.org/fellows/",
     "featured": true,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "openai-academic-researcher-grants",
@@ -2360,7 +2360,7 @@
     "url": "https://www.anthropic.com/news/expanding-support-for-scientists",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-05"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "anthropic-fellows-program",
@@ -2975,7 +2975,7 @@
     "url": "https://www.scidac.gov/",
     "featured": true,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "doe-qis-centers",
@@ -3279,7 +3279,7 @@
     "status": "historical",
     "addedAt": "2026-08-26",
     "citizenship": "other",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "acm-senior-member",
@@ -5034,7 +5034,7 @@
     "url": "https://www.nsf.gov/funding/initiatives/epscor/state-websites",
     "featured": true,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "nsf-epscor-graduate-fellowship",
@@ -5163,7 +5163,7 @@
     "url": "https://www.nsf.gov/funding/opportunities/epscor-research-infrastructure-improvement-epscor-research",
     "featured": true,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "nsf-epscor-focused-collaborations",
@@ -5362,7 +5362,7 @@
     "url": "https://www.nsf.gov/funding/opportunities/e-core-epscor-research-infrastructure-improvement-program-epscor",
     "featured": false,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "nasa-epscor-research-r3",
@@ -6332,7 +6332,7 @@
     "url": "https://www.mathunion.org/imu-awards/imu-abacus-medal",
     "featured": true,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "ieee-john-von-neumann-medal",
@@ -7045,7 +7045,7 @@
     "url": "https://antigravity.google/use-cases/science",
     "featured": false,
     "addedAt": "2026-10-21",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "anthropic-external-researcher-access",
@@ -7107,7 +7107,7 @@
     "url": "https://nebius.com/nebius-research-grants",
     "featured": false,
     "addedAt": "2026-10-22",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-19"
   },
   {
     "id": "doe-scgsr",
@@ -7167,7 +7167,7 @@
     ],
     "url": "https://www.sighpc.org/opportunities/fellowships",
     "featured": false,
-    "lastVerifiedAt": "2026-11-02",
+    "lastVerifiedAt": "2026-12-19",
     "addedAt": "2026-11-02"
   },
   {
@@ -7266,7 +7266,7 @@
     ],
     "url": "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/",
     "featured": false,
-    "lastVerifiedAt": "2026-11-02",
+    "lastVerifiedAt": "2026-12-19",
     "addedAt": "2026-11-02"
   },
   {

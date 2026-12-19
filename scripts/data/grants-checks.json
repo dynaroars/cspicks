@@ -1426,6 +1426,249 @@
         "https://nairrpilot.org/"
       ],
       "deferredUntil": null
+    },
+    "nsf-crii": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF page says program 23-576 archived; no open deadline.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/crii-computer-information-science-engineering-research-initiation/504952"
+      ],
+      "deferredUntil": null
+    },
+    "google-research-scholar": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page lists 2021-2025 cohorts only; no open call stated.",
+      "checkedUrls": [
+        "https://research.google/programs-and-events/research-scholar-program/recipients/"
+      ],
+      "deferredUntil": null
+    },
+    "meta-phd-fellowship": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page: not accepting new applications; fellows 2013-2023.",
+      "checkedUrls": [
+        "https://research.facebook.com/fellows/"
+      ],
+      "deferredUntil": null
+    },
+    "microsoft-phd-fellowship": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page: call paused for 2023; latest cycle 2022.",
+      "checkedUrls": [
+        "https://www.microsoft.com/en-us/research/academic-program/phd-fellowship/"
+      ],
+      "deferredUntil": null
+    },
+    "microsoft-faculty-fellowship": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page documents only the 2021 cycle.",
+      "checkedUrls": [
+        "https://www.microsoft.com/en-us/research/academic-program/faculty-fellowship/"
+      ],
+      "deferredUntil": null
+    },
+    "simons-investigators-cs": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page: last class of Investigators awarded in 2023.",
+      "checkedUrls": [
+        "https://www.simonsfoundation.org/mathematics-physical-sciences/simons-investigators/"
+      ],
+      "deferredUntil": null
+    },
+    "adobe-data-science-awards": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Latest listed cycle Feb/Aug 2023; no open call stated.",
+      "checkedUrls": [
+        "https://research.adobe.com/data-science-research-awards/"
+      ],
+      "deferredUntil": null
+    },
+    "schmidt-sciences-ai2050": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Closed nomination, no application; 2026 cohort listed.",
+      "checkedUrls": [
+        "https://ai2050.schmidtsciences.org/fellows/"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-epscor-research-fellows": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 24-528; next deadline April 13, 2027.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/epscor-research-infrastructure-improvement-epscor-research"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-epscor-e-core": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "NSF 25-523; next deadline July 20, 2027.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/e-core-epscor-research-infrastructure-improvement-program-epscor"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sighpc-computational-data-science-fellowships": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Nominations March 15-April 30, 2027; notification by July 31, 2027.",
+      "checkedUrls": [
+        "https://www.sighpc.org/opportunities/fellowships"
+      ],
+      "deferredUntil": null
+    },
+    "nebius-research-grants": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Rolling monthly review cycle confirmed.",
+      "checkedUrls": [
+        "https://nebius.com/nebius-research-grants"
+      ],
+      "deferredUntil": null
+    },
+    "doe-scidac": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "No open call on scidac.gov.",
+      "checkedUrls": [
+        "https://www.scidac.gov/"
+      ],
+      "deferredUntil": null
+    },
+    "imu-abacus-medal": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Quadrennial at ICM; next 2030.",
+      "checkedUrls": [
+        "https://www.mathunion.org/imu-awards/imu-abacus-medal"
+      ],
+      "deferredUntil": null
+    },
+    "snap-research-fellowship": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page lists 2018-2020 and 2022 only; no open call.",
+      "checkedUrls": [
+        "https://research.snap.com/event_programs/fellowships-2022.html"
+      ],
+      "deferredUntil": null
+    },
+    "anthropic-ai-for-science": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Up to $50,000 credits; no deadline stated.",
+      "checkedUrls": [
+        "https://www.anthropic.com/news/expanding-support-for-scientists"
+      ],
+      "deferredUntil": null
+    },
+    "google-antigravity-scientists": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Waitlist form; six months access; no deadline stated.",
+      "checkedUrls": [
+        "https://antigravity.google/use-cases/science"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-epscor-jurisdiction-opportunities": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Directory of 28 jurisdiction sites, updated 2026-09-11.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/initiatives/epscor/state-websites"
+      ],
+      "deferredUntil": null
+    },
+    "ncwit-collegiate-award": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Page: not currently offered; last cycle 2026 award.",
+      "checkedUrls": [
+        "https://www.aspirations.org/award-programs/aic-collegiate-award"
+      ],
+      "deferredUntil": null
+    },
+    "aws-cloud-credit-for-research": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "verified",
+      "summary": "Rolling; 90-120 day review; student cap $5,000.",
+      "checkedUrls": [
+        "https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/"
+      ],
+      "deferredUntil": null
+    },
+    "darpa-open-baa": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "DARPA opportunities page lists no BAA text via fetch; unverified.",
+      "checkedUrls": [
+        "https://www.darpa.mil/work-with-us/opportunities"
+      ],
+      "deferredUntil": "2027-01-18T23:30:00.000Z"
+    },
+    "meta-research-awards": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page names no open call or years; unverified.",
+      "checkedUrls": [
+        "https://research.facebook.com/research-awards/"
+      ],
+      "deferredUntil": "2027-01-18T23:30:00.000Z"
+    },
+    "acm-ieee-ken-kennedy-award": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 from computer.org.",
+      "checkedUrls": [
+        "https://www.computer.org/volunteering/awards/kennedy"
+      ],
+      "deferredUntil": "2027-02-17T23:30:00.000Z"
+    },
+    "ieee-cs-fernbach-award": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 from computer.org.",
+      "checkedUrls": [
+        "https://www.computer.org/volunteering/awards/fernbach"
+      ],
+      "deferredUntil": "2027-02-17T23:30:00.000Z"
+    },
+    "ieee-cs-seymour-cray-award": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 from computer.org.",
+      "checkedUrls": [
+        "https://www.computer.org/volunteering/awards/cray"
+      ],
+      "deferredUntil": "2027-02-17T23:30:00.000Z"
+    },
+    "macarthur-fellowship": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page does not state nomination rules or class year; unverified.",
+      "checkedUrls": [
+        "https://www.macfound.org/programs/awards/fellows/"
+      ],
+      "deferredUntil": "2027-01-18T23:30:00.000Z"
+    },
+    "doe-qis-centers": {
+      "lastCheckedAt": "2026-12-19T23:30:00.000Z",
+      "outcome": "not_found",
+      "summary": "Page does not cover center renewal status; unverified.",
+      "checkedUrls": [
+        "https://science.osti.gov/Initiatives/QIS"
+      ],
+      "deferredUntil": "2027-01-18T23:30:00.000Z"
     }
   }
 }
