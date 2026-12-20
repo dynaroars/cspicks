@@ -1,7 +1,6 @@
 import { resultActions } from '../result-actions.js';
 import { countryFlag, escapeHtml, safeExternalUrl } from '../shared.js';
-import { calendarDateStatus, conferenceAreas, conferenceTags, deadlineStatus, formatCalendarDate, formatDeadlineTime, isUpcoming } from './schedule-data.js';
-import { areaLabels } from '../shared.js';
+import { areaLabels, calendarDateStatus, conferenceAreas, conferenceTags, deadlineStatus, formatCalendarDate, formatDeadlineTime, isUpcoming } from './schedule-data.js';
 import { parsePlace } from './place.js';
 import { favoriteToggleButton } from '../favorites.js';
 import type { ConferenceGroup, ConferenceRecord } from '../types.js';

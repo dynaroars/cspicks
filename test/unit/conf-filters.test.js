@@ -49,6 +49,15 @@ test('keyword parser accepts whitespace after the colon', () => {
   assert.deepEqual(parseKeywordQuery('loc:"new york" pldi', specs), { filters: { loc: ['new york'] }, rest: 'pldi' });
 });
 
+test('CS Confs finds algorithms venues by theory, including titles without that word', () => {
+  const venues = ['stoc', 'focs', 'soda', 'pldi'].map(key =>
+    ({ ...conferences[0], name: key.toUpperCase(), venueKeys: [key] }));
+  for (const query of ['area: theory', 'area: algorithms', 'area: act', 'topic: Theory']) {
+    const matches = filterSchedule(venues, { ...base, query });
+    assert.deepEqual(matches.map(group => group[0].name).sort(), ['FOCS', 'SODA', 'STOC'], query);
+  }
+});
+
 test('other venues appear only under All (Union) and use their manual area', () => {
   const withOther = [...conferences, { name: 'NFM', year: 2027, venueKeys: [], other: true, area: 'soft', deadline: '2026-11-10', date: 'May 2027', place: 'Houston, TX, US' }];
   const run = options => filterSchedule(withOther, { ...base, deadline: 'all', ...options }).map(group => group[0].name);
