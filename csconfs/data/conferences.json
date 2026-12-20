@@ -14427,7 +14427,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": "Hyesoon Kim, Prashant Nair"
+    "generalChair": "Hyesoon Kim, Prashant Nair",
+    "deadlineTime": "AoE"
   },
   {
     "name": "ISCA",
@@ -38981,6 +38982,29 @@
     "venueKeys": [
       "disc"
     ],
+    "year": 2027,
+    "description": "International Symposium on Distributed Computing",
+    "link": "https://www.disc-conference.org/wp/",
+    "seriesLink": "https://www.disc-conference.org/wp/",
+    "date": null,
+    "place": "Lisbon, Portugal",
+    "abstractDeadline": null,
+    "deadline": null,
+    "rebuttalDate": null,
+    "notificationDate": null,
+    "note": "Official site states only that DISC 2027 will be held in Lisbon, Portugal; dates and deadlines not yet announced.",
+    "programChair": null,
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": true,
+    "verified": false,
+    "generalChair": null
+  },
+  {
+    "name": "DISC",
+    "venueKeys": [
+      "disc"
+    ],
     "year": 2026,
     "description": "International Symposium on Distributed Computing",
     "link": "https://www.disc-conference.org/wp/",
@@ -47280,7 +47304,7 @@
     "rebuttalDate": null,
     "notificationDate": "2027-06-02",
     "note": null,
-    "generalChair": null,
+    "generalChair": "Plinio A. Barbosa, Sandra Madureira, Christopher Shulby",
     "programChair": null,
     "acceptanceRate": null,
     "submissions": null,

@@ -2,14 +2,22 @@
   "version": 1,
   "series": {
     "DISC": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
-      "outcome": "not_found",
-      "summary": "disc-conference.org shows only DISC 2026 (Rome, Nov 9-13); no 2027 info.",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
+      "outcome": "incomplete",
+      "summary": "DISC site states 2027 will be in Lisbon, Portugal; dates/deadlines not announced. Added 2027 placeholder (estimated, unverified).",
       "checkedUrls": [
         "https://www.disc-conference.org/wp/"
       ],
-      "deferredUntil": "2026-12-17T20:05:00.239Z",
-      "proposals": []
+      "deferredUntil": "2026-12-26T20:04:26.194Z",
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            "https://www.disc-conference.org/wp/"
+          ]
+        }
+      ]
     },
     "ACL": {
       "lastCheckedAt": "2026-12-10T20:04:18.000Z",
@@ -59,13 +67,13 @@
       "proposals": []
     },
     "COLT": {
-      "lastCheckedAt": "2026-11-17T20:05:07.864Z",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
       "outcome": "incomplete",
-      "summary": "COLT 2027 page: submission deadline Jan 29 2027 AoE, notification May 3 2027, PCs Ruth Urner and Wouter Koolen. General chair not listed.",
+      "summary": "COLT 2027 page matches record; general chair listed as TBD, no deadline time given. No change.",
       "checkedUrls": [
         "https://learningtheory.org/colt2027/"
       ],
-      "deferredUntil": "2026-11-24T20:05:07.865Z",
+      "deferredUntil": "2026-12-26T20:04:26.194Z",
       "proposals": []
     },
     "EMNLP": {
@@ -152,13 +160,13 @@
       ]
     },
     "IPSN": {
-      "lastCheckedAt": "2026-12-08T20:05:00.000Z",
-      "outcome": "complete",
-      "summary": "sensys.acm.org/2027 confirms IPSN merged into SenSys (May 17-20, 2027, Boulder); no standalone IPSN edition. Record note stands.",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
+      "outcome": "incomplete",
+      "summary": "SenSys site blocked by bot check (verification page); could not confirm. Existing note unchanged.",
       "checkedUrls": [
-        "https://sensys.acm.org/2027/"
+        "https://sensys.acm.org/"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2026-12-26T20:04:26.194Z",
       "proposals": []
     },
     "LAK": {
@@ -376,13 +384,13 @@
       ]
     },
     "FAST": {
-      "lastCheckedAt": "2026-12-10T20:04:18.000Z",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
       "outcome": "incomplete",
-      "summary": "FAST '28 page confirms dates, venue, chairs and spring deadline 2027-03-16; no time, fall cycle or notifications.",
+      "summary": "FAST '28 page confirms dates, Seattle, chairs, Mar 16 2027 deadline (no time); notification not listed. No change.",
       "checkedUrls": [
         "https://www.usenix.org/conference/fast28"
       ],
-      "deferredUntil": "2026-12-17T20:04:18.000Z",
+      "deferredUntil": "2026-12-26T20:04:26.194Z",
       "proposals": []
     },
     "ICML": {
@@ -851,13 +859,13 @@
       ]
     },
     "FAccT": {
-      "lastCheckedAt": "2026-11-15T20:05:57.000Z",
-      "outcome": "complete",
-      "summary": "FAccT 2027 CFP confirms dates, deadlines, rebuttal, notification and program chairs; venue and general chair not stated. No change.",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
+      "outcome": "incomplete",
+      "summary": "FAccT 2027 CFP matches record; venue not named on page. No change.",
       "checkedUrls": [
         "https://facctconference.org/2027/cfp.html"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2026-12-26T20:04:26.194Z",
       "proposals": []
     },
     "COLM": {
@@ -1012,31 +1020,23 @@
       "proposals": []
     },
     "EC": {
-      "lastCheckedAt": "2026-12-08T20:05:00.000Z",
-      "outcome": "complete",
-      "summary": "ec27.sigecom.org: Chicago Jul 12-16 2027, paper+summary deadline Feb 4 2027 11:59pm AoE, decisions May 3 2027. Added deadlineTime AoE.",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
+      "outcome": "incomplete",
+      "summary": "EC 2027 page confirms dates, Chicago, Feb 4 2027 11:59pm AoE deadline, May 3 2027 notification; chairs not listed. No change.",
       "checkedUrls": [
         "https://ec27.sigecom.org/"
       ],
-      "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            "https://ec27.sigecom.org/"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-26T20:04:26.194Z",
+      "proposals": []
     },
     "ECCV": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
       "outcome": "not_found",
-      "summary": "eccv.ecva.net/Conferences/2028 returns 404; biennial, 2028 not announced.",
+      "summary": "No ECCV 2028 announcement on eccv.ecva.net (lists 2026, 2024, 2022).",
       "checkedUrls": [
-        "https://eccv.ecva.net/Conferences/2028"
+        "https://eccv.ecva.net/"
       ],
-      "deferredUntil": "2026-12-17T20:05:00.239Z",
+      "deferredUntil": "2027-01-09T20:04:26.194Z",
       "proposals": []
     },
     "EMSOFT": {
@@ -1060,13 +1060,13 @@
       "proposals": []
     },
     "ESA": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
       "outcome": "not_found",
-      "summary": "algo-conference.org/2027/esa/ exists but is a placeholder blog with no dates, place, or deadlines.",
+      "summary": "ALGO site covers only 2026; no ESA 2027 announcement.",
       "checkedUrls": [
-        "https://algo-conference.org/2027/esa/"
+        "http://algo-conference.org/2026"
       ],
-      "deferredUntil": "2026-12-17T20:05:00.239Z",
+      "deferredUntil": "2027-01-09T20:04:26.194Z",
       "proposals": []
     },
     "ESEM": {
@@ -1090,13 +1090,14 @@
       "proposals": []
     },
     "FOCS": {
-      "lastCheckedAt": "2026-11-26T20:05:00.239Z",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
       "outcome": "not_found",
-      "summary": "focs.computer.org/2027/ returns 404; 2027 not announced.",
+      "summary": "focs.computer.org covers only FOCS 2026; /2027/ returned 404.",
       "checkedUrls": [
+        "https://focs.computer.org/",
         "https://focs.computer.org/2027/"
       ],
-      "deferredUntil": "2026-12-17T20:05:00.239Z",
+      "deferredUntil": "2027-01-09T20:04:26.194Z",
       "proposals": []
     },
     "GD": {
@@ -1911,46 +1912,50 @@
       "proposals": []
     },
     "Interspeech": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
-      "outcome": "complete",
-      "summary": "Interspeech 2027 site confirms São Paulo, Aug 29-Sep 2 2027, paper deadline Feb 9 2027, notification Jun 2 2027. Matches data (venue name not stated on the page).",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
+      "outcome": "incomplete",
+      "summary": "Dates, São Paulo, Feb 9 2027 deadline, Jun 2 2027 notification match; home page lists general chairs (added). No deadline time given; PCs not listed.",
       "checkedUrls": [
         "https://interspeech2027.org/"
       ],
-      "deferredUntil": null,
-      "proposals": []
-    },
-    "IPDPS": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
-      "outcome": "incomplete",
-      "summary": "IPDPS 2027 site confirms Jun 1-5 2027, Seattle, abstract Oct 1, paper Oct 8 2026; notification date not stated. Place trimmed to city per playbook.",
-      "checkedUrls": [
-        "https://www.ipdps.org/"
-      ],
-      "deferredUntil": "2026-11-17T20:05:19.265Z",
+      "deferredUntil": "2026-12-26T20:04:26.194Z",
       "proposals": [
         {
           "action": "update",
           "year": 2027,
           "sources": [
-            {
-              "field": "place",
-              "url": "https://www.ipdps.org/",
-              "evidence": "Seattle, USA; venue hotel Hyatt Regency Bellevue (venue name removed from place field)."
-            }
+            "https://interspeech2027.org/"
           ]
         }
       ]
     },
+    "IPDPS": {
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
+      "outcome": "incomplete",
+      "summary": "Dates/Seattle match. Page lists first-round decisions Dec 18 2026 and revisions Jan 18 2027; abstract/deadline times and chairs not on fetched page. No change.",
+      "checkedUrls": [
+        "https://www.ipdps.org/"
+      ],
+      "deferredUntil": "2026-12-26T20:04:26.194Z",
+      "proposals": []
+    },
     "ISCA": {
-      "lastCheckedAt": "2026-11-10T20:05:19.265Z",
+      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
       "outcome": "complete",
-      "summary": "ISCA 2027 site confirms Atlanta, Jun 5-9 2027, abstract Nov 9, paper Nov 16 2026, rebuttal Feb 16-Mar 8, notification Mar 26 2027. Matches data.",
+      "summary": "ISCA 2027 page confirms dates, Atlanta, abstract Nov 9/paper Nov 16 2026, notification Mar 26 2027, all 11:59pm AoE. Added deadlineTime AoE.",
       "checkedUrls": [
         "https://iscaconf.org/isca2027/"
       ],
       "deferredUntil": null,
-      "proposals": []
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://iscaconf.org/isca2027/"
+          ]
+        }
+      ]
     },
     "ITCS": {
       "lastCheckedAt": "2026-11-12T20:10:00.000Z",
