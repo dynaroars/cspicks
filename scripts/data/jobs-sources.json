@@ -1792,9 +1792,9 @@
     "facultyCount": 77,
     "jobsUrl": "https://www1.cs.ucr.edu/cse-employment",
     "state": "CA",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CSE page says faculty searches filled; lecturer listed. Recorded postdoc JPF02353 rendered live. Checked 2026-11-13.",
+    "summary": "CSE page: faculty listings filled, recruitments closing; only the FY26-27 postdoc (JPF02353) is live (seen 2026-12-21). UC AP Recruit portal and related units (ECE, Statistics) not searched. Recheck for the 2026-27 cycle.",
     "checkedUrls": [
       "https://www1.cs.ucr.edu/cse-employment",
       "https://ece.ucr.edu/employment",
@@ -1952,9 +1952,9 @@
     "facultyCount": 71,
     "jobsUrl": "https://eecs.utk.edu/resources/employment-opportunities",
     "state": "TN",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "EECS board: 2 CS, 2 EE, 2 CE assistant TT posts and Dongarra HPC chair; recorded CS, CE and Dongarra posts live. EE not CS-targeted. Checked 2026-11-13.",
+    "summary": "EECS job board lists TT searches in CS (2), CE (2), EE (2) and the Dongarra HPC chair; the three CS/CE/HPC records are live (seen 2026-12-21). EE search not added (not computing); university faculty portal not searched.",
     "checkedUrls": [
       "https://eecs.utk.edu/resources/employment-opportunities",
       "https://apply.interfolio.com/192692",
@@ -3021,9 +3021,9 @@
     "facultyCount": 43,
     "jobsUrl": "https://careers.rpi.edu",
     "state": "NY",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "ECSE lecturer posting URL now 404; closedAt set. Search page shows a 'Research: Future of Computation' item that was not read; recheck.",
+    "summary": "Careers portal rendered only a few titles (e.g. finance chair); CS/ECE search not run.",
     "checkedUrls": [
       "https://compsci.rpi.edu/",
       "https://careers.rpi.edu/jobs/search",
@@ -3080,9 +3080,9 @@
     "facultyCount": 42,
     "jobsUrl": "https://cs.byu.edu/department/faculty-and-staff-positions",
     "state": "UT",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "ECE CFS professorial posting live. CS dept page lists 2 CFS professional (teaching) openings with deadline 2026-10-04 (passed; no posting URL on page), not added.",
+    "summary": "CS department page lists only 2 teaching-track CFS Professional openings (deadline 2026-10-04, passed; not added). ECE CFS professorial posting JR-11361 no longer exists (closedAt).",
     "checkedUrls": [
       "https://cs.byu.edu/department/faculty-and-staff-positions",
       "https://yjobs.byu.edu/",
@@ -3400,9 +3400,9 @@
     "facultyCount": 37,
     "jobsUrl": "https://careers.drexel.edu/en-us/listing/",
     "state": "PA",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "ECE wireless research associate posting 404; closedAt set. Search lists CCI/College of Engineering filters; no CS faculty ad read this run.",
+    "summary": "Careers portal shows clinical and teaching professor listings (non-CS in visible text); computing search not run.",
     "checkedUrls": [
       "https://drexel.edu/cci/about/jobs-at-cci/",
       "https://careers.drexel.edu/en-us/listing/",
@@ -3429,9 +3429,9 @@
     "facultyCount": 37,
     "jobsUrl": "https://www.cs.fsu.edu/recruit/",
     "state": "FL",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CS recruit page lists open-rank and assistant TT searches (both recorded, live); CS teaching-faculty page now 404, closed. FAMU-FSU ECE TT live. Other units not read. Checked 2026-11-13.",
+    "summary": "CS recruit page lists an open-rank and an assistant professor search (Data Science & AI, start Aug 2027); both, the Thinking Machines page and the FAMU-FSU CE posting are live (seen 2026-12-21). Related units and university portal not searched.",
     "checkedUrls": [
       "https://www.cs.fsu.edu/",
       "https://www.cs.fsu.edu/recruit/",
@@ -3442,7 +3442,8 @@
       "https://news.cci.fsu.edu/category/cci-job-board/",
       "https://www.cs.fsu.edu/teaching-i-faculty-position/",
       "https://jobs.omni.fsu.edu/psc/sprdhr_er/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Action=U&FOCUS=Applicant&JobOpeningId=63490&Page=HRS_APP_JBPST_FL&PostingSeq=1&SiteId=1",
-      "https://jobs.omni.fsu.edu/psc/sprdhr_er/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Action=U&FOCUS=Applicant&JobOpeningId=63491&Page=HRS_APP_JBPST_FL&PostingSeq=1&SiteId=1"
+      "https://jobs.omni.fsu.edu/psc/sprdhr_er/EMPLOYEE/HRMS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Action=U&FOCUS=Applicant&JobOpeningId=63491&Page=HRS_APP_JBPST_FL&PostingSeq=1&SiteId=1",
+      "https://eng.famu.fsu.edu/jobs/tenure-track-faculty-positions-computer-engineering"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -3488,9 +3489,9 @@
     "facultyCount": 35,
     "jobsUrl": "https://eng.auburn.edu/csse/hiring/",
     "state": "AL",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CSSE department page now lists multiple tenure-track AI positions (added). jobs.auburn.edu returned 403 to the browser, so the ECE and postdoc postings were not reconfirmed (lastSeenAt unchanged).",
+    "summary": "CSSE AI tenure-track page live (seen 2026-12-21). jobs.auburn.edu returned HTTP 502 for the two ECE postings and the postdoc pool, so lastSeenAt was not updated for them.",
     "checkedUrls": [
       "https://www.eng.auburn.edu/comp/",
       "https://eng.auburn.edu/csse/hiring/",
@@ -3546,9 +3547,9 @@
     "facultyCount": 35,
     "jobsUrl": "https://computing.unl.edu/employment-opportunities/",
     "state": "NE",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Three School of Computing/ECE postings live and refreshed (open until filled). Other units not read. Checked 2026-11-13.",
+    "summary": "School of Computing page lists open positions (SE, robotics); three recorded postings live on employment.unl.edu (seen 2026-12-21). Other units not searched.",
     "checkedUrls": [
       "https://cse.unl.edu/",
       "https://jobs.nebraska.edu/UniversityNebraskaSystem/job/AssistantAssociate-Professor-Robotics/1856-en_US",
@@ -3818,9 +3819,9 @@
     "facultyCount": 31,
     "jobsUrl": "https://nps.edu/web/cs/openings",
     "state": "CA",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CS openings page still lists 2 Assistant/Associate Professor and a Lecturer opening; the PDF announcements could not be rendered (download), so lastSeenAt left unchanged.",
+    "summary": "CS openings page lists two Assistant/Associate Professor positions and a Lecturer/Senior Lecturer position; both recorded postings seen 2026-12-21.",
     "checkedUrls": [
       "https://nps.edu/web/cs",
       "https://nps.edu/web/cs/openings",
@@ -3876,9 +3877,9 @@
     "facultyCount": 31,
     "jobsUrl": "https://www.utep.edu/cs/Hiring",
     "state": "TX",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
-    "outcome": "blocked",
-    "summary": "CS hiring page returned HTTP 502 (upstream failure) this run; not verified.",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "CS hiring page rendered with no position text found 2026-12-21; UTEP HR portal not searched.",
     "checkedUrls": [
       "https://www.utep.edu/cs/Hiring",
       "https://www.utep.edu/cs/hiring/ai_software.html",
@@ -3886,9 +3887,10 @@
       "https://www.utep.edu/engineering/ece/",
       "https://www.utep.edu/engineering/ece/about/jobs.html",
       "https://utep.interviewexchange.com/jobofferdetails.jsp?JOBID=204629",
-      "https://utep.interviewexchange.com/jobofferdetails.jsp?JOBID=199381"
+      "https://utep.interviewexchange.com/jobofferdetails.jsp?JOBID=199381",
+      "https://www.utep.edu/cs/hiring/"
     ],
-    "deferredUntil": "2026-11-16",
+    "deferredUntil": null,
     "relatedUnits": [
       {
         "name": "Electrical & Computer Engineering (Open Faculty Positions)",
@@ -4323,9 +4325,9 @@
     "facultyCount": 26,
     "jobsUrl": "https://engineering.lehigh.edu/cse/contact/job-openings",
     "state": "PA",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Faculty-openings page lists TT AI faculty; two recorded posts live. Checked 2026-11-13.",
+    "summary": "CSE faculty-openings page lists the TT AI search (review began 2026-12-07); both recorded Lehigh postings live (seen 2026-12-21). ECE page and faculty portal not rechecked this run.",
     "checkedUrls": [
       "https://engineering.lehigh.edu/cse",
       "https://engineering.lehigh.edu/cse/contact/job-openings",
@@ -4854,9 +4856,9 @@
     "facultyCount": 21,
     "jobsUrl": "https://hr.mst.edu/careers/",
     "state": "MO",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Rechecked CS NTT teaching, CE TT and ECE postdoc postings: live; CS TT posting URL redirected to the search page and was not reconfirmed. HR careers page lists faculty careers via eRecruit; no new ads reviewed.",
+    "summary": "Recorded CS teaching, ECE assistant professor and ECE postdoc postings live (seen 2026-12-21); the CS asst/assoc professor posting 60984 redirects to the search page (closedAt).",
     "checkedUrls": [
       "https://cs.mst.edu/",
       "https://hr.mst.edu/careers/",
@@ -4908,9 +4910,9 @@
     "facultyCount": 21,
     "jobsUrl": "https://vcujobs.com/jobs/search",
     "state": "VA",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Six recorded postings rendered live; senior-faculty vcujobs page returned a generic page, left unchanged. Search list has more units unread. Checked 2026-11-13.",
+    "summary": "All seven recorded VCU postings still live on vcujobs/PageUp (seen 2026-12-21). Portal keyword search rendered only filters without results, so new CS postings were not confirmed; recheck.",
     "checkedUrls": [
       "https://careers.pageuppeople.com/1212/cw/en-us/job/45002098/associate-professorprofessor",
       "https://careers.pageuppeople.com/1212/cw/en-us/job/45002257/postdoctoral-research-associate-ai-for-cybersecurity",
@@ -4921,7 +4923,8 @@
       "https://careers.pageuppeople.com/1212/cw/en-us/Search/",
       "https://egr.vcu.edu/departments/computer-science/",
       "https://egr.vcu.edu/departments/electrical-computer-engineering/",
-      "https://business.vcu.edu/academics/departments/information-systems/"
+      "https://business.vcu.edu/academics/departments/information-systems/",
+      "https://vcujobs.com/jobs/search"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -5390,16 +5393,17 @@
     "facultyCount": 17,
     "jobsUrl": "https://lcsee.statler.wvu.edu/",
     "state": "WV",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "blocked",
-    "summary": "LCSEE site returned HTTP 403; not bypassed.",
+    "summary": "lcsee.statler.wvu.edu returned HTTP 403 (bot protection) on 2026-12-21; not bypassed.",
     "checkedUrls": [
       "https://careers.wvu.edu/career-opportunities",
       "https://wvu.taleo.net/careersection/faculty/moresearch.ftl",
       "https://careers.wvu.edu/career-opportunities/internal-and-external-faculty-portal",
-      "https://lcsee.statler.wvu.edu/faculty-staff/computer-sciences-faculty"
+      "https://lcsee.statler.wvu.edu/faculty-staff/computer-sciences-faculty",
+      "https://lcsee.statler.wvu.edu/"
     ],
-    "deferredUntil": "2026-11-16",
+    "deferredUntil": "2027-01-11",
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-12T00:00:00Z",
     "country": "US",
@@ -5676,9 +5680,9 @@
     "facultyCount": 13,
     "jobsUrl": "https://umiami.wd1.myworkdayjobs.com/UMFaculty",
     "state": "FL",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Hiring page rendered (331 postings). Refreshed 2 recorded ECE posts; added CS Quantum Computing TT (R100103062). Other CS-adjacent units not read; recheck. Checked 2026-11-13.",
+    "summary": "Workday keyword search \"computer\": added CS Assistant Professor AI (R100103034) and ECE Assistant Professor (R100103700); quantum CS and part-time ECE lecturer still live; old ECE open-rank posting gone (closedAt). DTI ECE faculty search (Workday) and CS lecturer pool not added.",
     "checkedUrls": [
       "https://careers.miami.edu/us/en/search-results",
       "https://careers.miami.edu/us/en",
@@ -5686,7 +5690,9 @@
       "https://umiami.wd1.myworkdayjobs.com/en-US/UMFaculty/job/Open-Rank-Faculty-Positions-in-Electrical-and-Computer-Engineering_R100091402",
       "https://umiami.wd1.myworkdayjobs.com/umfaculty/job/Part-Time-Lecturer-ECE_R100092920",
       "https://idsc.miami.edu/about/careers/",
-      "https://idsc.miami.edu/category/jobs/"
+      "https://idsc.miami.edu/category/jobs/",
+      "https://umiami.wd1.myworkdayjobs.com/UMFaculty?q=computer",
+      "https://umiami.wd1.myworkdayjobs.com/en-US/UMFaculty/job/Coral-Gables-FL/Assistant-Professor-in-Computer-Science---Artificial-Intelligence_R100103034"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -5791,9 +5797,9 @@
     "facultyCount": 11,
     "jobsUrl": "https://www.ohsu.edu/human-resources/faculty-and-physician-jobs-ohsu",
     "state": "OR",
-    "lastCheckedAt": "2026-11-02T20:00:00Z",
-    "outcome": "blocked",
-    "summary": "Faculty jobs page returned HTTP 502 (upstream failure) this run; not verified.",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
+    "outcome": "incomplete",
+    "summary": "Faculty-jobs landing page only links to a School of Medicine search; informatics postings not checked.",
     "checkedUrls": [
       "https://www.ohsu.edu/school-of-medicine/medical-informatics-and-clinical-epidemiology/job-descriptions",
       "https://ohsu.wd5.myworkdayjobs.com/en-US/External",
@@ -5802,7 +5808,7 @@
       "https://www.ohsu.edu/human-resources/faculty-and-physician-jobs-ohsu",
       "https://careersat-ohsu.icims.com/jobs/search"
     ],
-    "deferredUntil": "2026-11-16",
+    "deferredUntil": null,
     "relatedUnits": [
       {
         "name": "DICE (Medical Informatics and Clinical Epidemiology)",
@@ -5819,9 +5825,9 @@
     "facultyCount": 11,
     "jobsUrl": "https://cu.taleo.net/careersection/2/moresearch.ftl?lang=en",
     "state": "CO",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Three recorded Taleo postings rendered; CU careers search not fully read. Checked 2026-11-13.",
+    "summary": "Both recorded CU Denver CSE Taleo postings live (seen 2026-12-21); CU Anschutz biomedical informatics posting 41057 no longer available (closedAt). Taleo keyword search not run.",
     "checkedUrls": [
       "https://cu.taleo.net/careersection/2/jobdetail.ftl?job=41101",
       "https://cu.taleo.net/careersection/2/jobdetail.ftl?job=39732",
@@ -5926,9 +5932,9 @@
     "facultyCount": 9,
     "jobsUrl": "https://uab.peopleadmin.com/postings/search",
     "state": "AL",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Two health-professions AI postdocs live; biomedical informatics postdoc and open-rank faculty posts now unavailable, closed. Search list not fully read. Checked 2026-11-13.",
+    "summary": "PeopleAdmin keyword \"computer\": only an ECE postdoc, STEM librarian and non-CS roles; the two recorded health-professions AI postdocs live (seen 2026-12-21). ECE postdoc PF1112P not added.",
     "checkedUrls": [
       "https://www.uab.edu/cas/computerscience/",
       "https://uab.peopleadmin.com/postings/search?query=computer",
@@ -6135,15 +6141,17 @@
     "facultyCount": 6,
     "jobsUrl": "https://olemiss.wd12.myworkdayjobs.com/External__Faculty",
     "state": "MS",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Recorded visiting ECE post gone, closed. Lead not added: Associate Dean and Open Rank Faculty, School of Engineering (JR103540); ECE instructional assistant professor JR103471. Checked 2026-11-13.",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
+    "outcome": "complete",
+    "summary": "Workday faculty site keyword \"computer\" 2026-12-21: only an instructional ECE assistant professor and a postdoc (neither a CS-department search). No open CS faculty search; recheck in January.",
     "checkedUrls": [
       "https://olemiss.edu/hr/um-careers/",
       "https://olemiss.wd12.myworkdayjobs.com/External__Faculty",
       "https://olemiss.wd12.myworkdayjobs.com/en-US/External__Faculty/job/University-MS/Assistant-Professor_JR103346",
       "https://olemiss.wd12.myworkdayjobs.com/External__Faculty/job/University-MS/Visiting-Instructional-Assistant-Professor---Electrical-and-Computer-Engineering_JR102524",
-      "https://ece.olemiss.edu/"
+      "https://ece.olemiss.edu/",
+      "https://olemiss.wd12.myworkdayjobs.com/External__Faculty?q=computer",
+      "https://cs.olemiss.edu/"
     ],
     "deferredUntil": null,
     "relatedUnits": [
@@ -6444,9 +6452,9 @@
     "facultyCount": 0,
     "jobsUrl": "https://jobs.tcu.edu/jobs/search/faculty-jobs",
     "state": "TX",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Two CS postings live and refreshed. Lead not added: Assistant/Associate/Full Professor in Electrical Engineering listed on jobs.tcu.edu. Checked 2026-11-13.",
+    "summary": "Assistant Professor of CS posting live (seen 2026-12-21); professional-practice CS posting now 404 (closedAt). Faculty job list shows no other computing search in the visible text.",
     "checkedUrls": [
       "https://cs.tcu.edu/",
       "https://jobs.tcu.edu/jobs/assistant-professor-of-computer-science-tcu-main-campus-texas-united-states",
@@ -17835,9 +17843,9 @@
     "region": "northamerica",
     "jobsUrl": "https://tamus.wd1.myworkdayjobs.com/en-US/TAMIU_External/job/Laredo-TX/Assistant-Professor-of-Computer-Science--Artificial-Intelligence-_R-097632-1",
     "state": "TX",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "CS AI assistant professor posting live (review from 2026-10-31). Other units not read. Checked 2026-11-13.",
+    "summary": "Recorded CS (AI) assistant professor posting live (seen 2026-12-21; review began 2026-10-31). Other units not searched.",
     "checkedUrls": [
       "https://www.tamiu.edu/adminis/ohr/employment/",
       "https://tamus.wd1.myworkdayjobs.com/en-US/TAMIU_External/job/Laredo-TX/Assistant-Professor-of-Computer-Science--Artificial-Intelligence-_R-097632-1",
@@ -17856,9 +17864,9 @@
     "region": "northamerica",
     "jobsUrl": "https://employment.davidson.edu/",
     "state": "NC",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Oracle careers site shows 5 faculty roles; none identified as CS this run. Not fully read; recheck. Checked 2026-11-13.",
+    "summary": "Employment site redirects to an Oracle candidate portal that rendered no job list in text; no CS posting confirmed 2026-12-21.",
     "checkedUrls": [
       "https://employment.davidson.edu/"
     ],
@@ -17944,9 +17952,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.pugetsound.edu/employment",
     "state": "WA",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Employment page rendered; no CS faculty post identified; not read in depth. Checked 2026-11-13.",
+    "summary": "Employment page links to a separate faculty-positions page that was not opened this run.",
     "checkedUrls": [
       "https://www.pugetsound.edu/human-resources/work-puget-sound/employment-opportunities",
       "https://www.pugetsound.edu/employment",
@@ -18111,9 +18119,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.pomona.edu/administration/academic-dean/general/faculty-jobs",
     "state": "CA",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Faculty jobs page lists Assistant Professor of Computer Science (TT); posting URL not captured, so no record added. Recheck. Checked 2026-11-13.",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
+    "outcome": "complete",
+    "summary": "Faculty-jobs page lists TT searches (biology, dance, English, ...) and none in computer science on 2026-12-21; recheck in January.",
     "checkedUrls": [
       "https://www.pomona.edu/administration/academic-dean/general/faculty-jobs",
       "https://www.pomona.edu/academics/departments/computer-science",
@@ -18666,9 +18674,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.carleton.edu/human-resources/employment-opportunities/",
     "state": "MN",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "HR page points to a separate faculty opportunities page; that page was not read this run.",
+    "summary": "HR employment page rendered with no faculty listing visible in text; not confirmed.",
     "checkedUrls": [
       "https://www.carleton.edu/human-resources/employment-opportunities/"
     ],
@@ -18809,9 +18817,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.furman.edu/offices-services/human-resources/careers/",
     "state": "SC",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "HR careers page has no faculty listings; faculty searches are announced elsewhere. No CS opening confirmed.",
+    "summary": "HR careers page rendered with no faculty listing visible in text; not confirmed.",
     "checkedUrls": [
       "https://www.furman.edu/offices-services/human-resources/careers/"
     ],
@@ -19948,9 +19956,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.chapman.edu/faculty-staff/human-resources/jobs/",
     "state": "CA",
-    "lastCheckedAt": "2026-11-16T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "HR jobs page has a 'Faculty and Post Doc Positions' link not followed this run; no CS opening confirmed.",
+    "summary": "HR jobs page rendered with no faculty listing visible in text; not confirmed.",
     "checkedUrls": [
       "https://www.chapman.edu/faculty-staff/human-resources/jobs/"
     ],
@@ -20288,9 +20296,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.bhcc.edu/hr/availablepositions/",
     "state": "MA",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
-    "outcome": "incomplete",
-    "summary": "HR page returned 502; retry. Checked 2026-11-13.",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
+    "outcome": "complete",
+    "summary": "Available-positions page lists only adjunct pools in Computer Science and Computer Media Technology (not searches); no open full-time CS post on 2026-12-21.",
     "checkedUrls": [
       "https://www.bhcc.edu/hr/availablepositions/",
       "https://www.bhcc.edu/hr/",
@@ -20356,9 +20364,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.cscc.edu/about/faculty-recruitment/",
     "state": "OH",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Faculty recruitment page returned 502; retry. Checked 2026-11-13.",
+    "summary": "Faculty-recruitment page rendered 2026-12-21 with no computing posting visible in the text; the job list behind it was not read.",
     "checkedUrls": [
       "https://www.cscc.edu/about/faculty-recruitment/",
       "https://cscc.csod.com/ux/ats/careersite/3/home/requisition/3498?c=cscc",
@@ -20921,9 +20929,9 @@
     "region": "northamerica",
     "jobsUrl": "https://jobs.weber.edu/postings/search",
     "state": "UT",
-    "lastCheckedAt": "2026-11-13T23:00:00Z",
+    "lastCheckedAt": "2026-12-21T22:30:00Z",
     "outcome": "incomplete",
-    "summary": "Two postings unavailable, closed; microbiology bioinformatics, social media and data analytics, and CS adjunct pool live. Not all units read. Checked 2026-11-13.",
+    "summary": "Bioinformatics assistant professor and CS adjunct pool live (seen 2026-12-21); communication data-analytics posting no longer available (closedAt). Keyword search not run.",
     "checkedUrls": [
       "https://jobs.weber.edu/postings/search",
       "https://jobs.weber.edu/postings/29412",
