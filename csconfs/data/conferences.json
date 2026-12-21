@@ -23691,6 +23691,29 @@
     "venueKeys": [
       "rtss"
     ],
+    "year": 2027,
+    "description": "IEEE Real-Time Systems Symposium",
+    "link": "https://2027.rtss.org/",
+    "seriesLink": null,
+    "date": "December 1–3, 2027",
+    "place": "Naples, Italy",
+    "abstractDeadline": "2027-05-24",
+    "deadline": "2027-05-27",
+    "rebuttalDate": null,
+    "notificationDate": "2027-07-30",
+    "note": "Hot Topic Day is November 30, 2027; symposium dates are December 1–3. Author response period July 19–22, 2027.",
+    "programChair": null,
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": false,
+    "verified": true,
+    "generalChair": null
+  },
+  {
+    "name": "RTSS",
+    "venueKeys": [
+      "rtss"
+    ],
     "year": 2026,
     "description": "IEEE Real-Time Systems Symposium",
     "link": "https://2026.rtss.org/",
@@ -36098,7 +36121,8 @@
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": true
+    "verified": true,
+    "deadlineTime": "AoE"
   },
   {
     "name": "CAiSE",
