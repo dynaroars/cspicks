@@ -180,30 +180,47 @@ function termsInOrder(words: readonly string[], terms: readonly string[], exact:
 const WORD_SPLIT_RE = /[^\p{L}\p{N}]+/u;
 const VALUE_COLLATOR = new Intl.Collator(undefined, { sensitivity: 'base' });
 
+interface NormalizedEntry {
+  value: string;
+  text: string;
+  words: string[];
+}
+
+const normalizedCache = new WeakMap<readonly string[], NormalizedEntry[]>();
+
+function normalizedEntries(values: readonly string[]): NormalizedEntry[] {
+  const cached = normalizedCache.get(values);
+  if (cached && cached.length === values.length) return cached;
+  const entries = values
+    .map((value) => {
+      const text = normalizeText(value);
+      return { value, text, words: text.split(WORD_SPLIT_RE).filter(Boolean) };
+    })
+    .sort((a, b) => VALUE_COLLATOR.compare(a.value, b.value));
+  normalizedCache.set(values, entries);
+  return entries;
+}
+
 // Every value containing the query, best first: values that start with it, then values with a
 // word that starts with it (words split on spaces and hyphens, so "phung" ranks "Tuan Phung-Duc"
 // with "Dinh Phung"), then other substring matches; alphabetical within each tier. A multi-word
 // query also matches words that are not adjacent ("minh ta" finds "Minh Cao Ta"): values whose
 // words equal the query words in order rank first, and in-order word-prefix matches come last.
 export function rankMatches(values: readonly string[], rawQuery: string): string[] {
+  const entries = normalizedEntries(values);
   const query = normalizeText(rawQuery);
-  if (!query) return values.slice().sort(VALUE_COLLATOR.compare);
+  if (!query) return entries.map((entry) => entry.value);
   const terms = query.split(/\s+/).filter(Boolean);
   const multi = terms.length > 1;
-  const tier = (value: string): number | null => {
-    const text = normalizeText(value);
-    const words = text.split(WORD_SPLIT_RE).filter(Boolean);
-    if (multi && termsInOrder(words, terms, true)) return 0;
-    if (text.startsWith(query)) return 1;
-    if (words.some((word) => word.startsWith(query))) return 2;
-    if (text.includes(query)) return 3;
-    return multi && termsInOrder(words, terms, false) ? 4 : null;
-  };
-  return values
-    .map((value) => ({ value, tier: tier(value) }))
-    .filter((m): m is { value: string; tier: number } => m.tier !== null)
-    .sort((a, b) => a.tier - b.tier || VALUE_COLLATOR.compare(a.value, b.value))
-    .map(({ value }) => value);
+  const buckets: [string[], string[], string[], string[], string[]] = [[], [], [], [], []];
+  for (const { value, text, words } of entries) {
+    if (multi && termsInOrder(words, terms, true)) buckets[0].push(value);
+    else if (text.startsWith(query)) buckets[1].push(value);
+    else if (words.some((word) => word.startsWith(query))) buckets[2].push(value);
+    else if (text.includes(query)) buckets[3].push(value);
+    else if (multi && termsInOrder(words, terms, false)) buckets[4].push(value);
+  }
+  return buckets.flat();
 }
 
 // Focus the search box without opening its suggestion list (e.g. autofocus on page load).
