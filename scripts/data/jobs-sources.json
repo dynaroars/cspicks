@@ -10342,14 +10342,13 @@
     "region": "northamerica",
     "jobsUrl": "https://hr.mcmaster.ca/careers/current-opportunities/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T18:15:00Z",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Reviewed central career page and Computing and Software department postings. No current public CS faculty/research vacancy was verified; department list showed only a Fall 2026 student TA call, restricted to student applicants. External Faculty Search redirected to a PeopleSoft sign-in/error page, so private/portal-only postings could not be checked; revisit.",
+    "summary": "Board lead (CRA, not official): Assistant Professor, Cybersecurity, Computing and Software, posted 2026-12-17. Not confirmed on an official McMaster page 2026-12-22 (CAS postings page lists none; engineering recruitment page shows only nuclear and CERC-adjacent posts; hr.mcmaster.ca returned 502). Retry.",
     "checkedUrls": [
-      "https://hr.mcmaster.ca/careers/current-opportunities/",
       "https://www.cas.mcmaster.ca/job_postings/",
-      "https://www.cas.mcmaster.ca/job_postings/0jobs/stud-20261130-001.pdf",
-      "https://careers.mcmaster.ca/psp/prcsprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL?Action=U&FOCUS=Applicant&IgnoreParamTempl=customTab&Page=HRS_APP_SCHJOB&Rnode=HRMS&SiteId=1000&cmd=uninav&customTab=MCM_TAB_FACULTY_POS"
+      "https://www.eng.mcmaster.ca/faculty-staff/faculty-recruitment/",
+      "https://hr.mcmaster.ca/careers/current-opportunities/"
     ],
     "relatedUnits": [
       {
@@ -15453,18 +15452,15 @@
     "region": "europe",
     "jobsUrl": "https://careers.unic.ac.cy/jobs",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official Nicosia career listing and the indexed Athens campus career listing. The live Cyprus listing currently shows no Department of Computer Science role; the official career search has an indexed Full-Time Faculty in Computer Science role for UNIC Athens, but the portal redirects to an inaccessible PeopleForce page and its Fall 2026 start date has passed. Not counted as a verified lead. Recheck both campus listings.",
+    "lastCheckedAt": "2026-12-22",
+    "outcome": "not_found",
+    "summary": "Official careers page (careers.unic.ac.cy/jobs) redirected to a PeopleForce 'Closed vacancy' 404 on 2026-12-22; no listing readable. Find the working vacancy URL next time.",
     "checkedUrls": [
-      "https://careers.unic.ac.cy/jobs",
-      "https://careers.unic.ac.cy/?location_id=103198",
-      "https://unic.ac.cy/careers-at-unic",
-      "https://unicac.peopleforce.io/careers/v/jobs"
+      "https://careers.unic.ac.cy/jobs"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
-    "deferredUntil": null
+    "deferredUntil": "2027-01-12"
   },
   {
     "school": "University of Szeged",
@@ -15474,13 +15470,11 @@
     "region": "europe",
     "jobsUrl": "https://u-szeged.hu/hr-portal/szte-karrier/allaspalyazatok/szellemi",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official HR careers page lists a full-time professor position in the Department of Software Engineering, Faculty of Science and Informatics. The Hungarian posting specifies software engineering, software quality assurance and testing, Informatics PhD supervision, and a 2026-10-19 deadline; added to Batch 58. Recheck after the deadline.",
+    "summary": "HR page for intellectual (non-manual) roles lists only clinic/administrative posts on 2026-12-22; no informatics post seen. Faculty of Science and Informatics (TTIK) own pages not reviewed.",
     "checkedUrls": [
-      "https://u-szeged.hu/hr-portal/szte-karrier/allaspalyazatok/szellemi",
-      "https://u-szeged.hu/hr-portal/allaspalyazatok/szellemi/4-101-2026-ttik",
-      "https://u-szeged.hu/egyetemi-faliujsag/palyazatok-egyetemi"
+      "https://u-szeged.hu/hr-portal/szte-karrier/allaspalyazatok/szellemi"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15494,12 +15488,11 @@
     "region": "asia",
     "jobsUrl": "https://ai.bnu.edu.cn/En/Study/Openpositions/index.htm",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official College of Artificial Intelligence page actively recruits faculty and postdoctoral talent across AI, data science, systems, graphics, NLP, networks and HCI for Beijing and Zhuhai campuses; application by email, no closing date stated. Added open-rank AI/computing faculty opportunity to Batch 58; recheck later.",
+    "summary": "College of AI page is a standing global talent call (leading/young talent programmes, no deadline or specific post) on 2026-12-22; no dated posting to record.",
     "checkedUrls": [
-      "https://ai.bnu.edu.cn/En/Study/Openpositions/index.htm",
-      "https://hr.bnu.edu.cn/rcgzbgs/xxgg/tzgg/"
+      "https://ai.bnu.edu.cn/En/Study/Openpositions/index.htm"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15513,12 +15506,11 @@
     "region": "asia",
     "jobsUrl": "https://www.cmi.ac.in/positions/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official positions page invites full-time and part-time tenure-track/tenured faculty applications at all levels in Mathematics and Computer Science, and accepts Computer Science postdoctoral fellowship applications throughout the year. Added both calls to Batch 58; revisit next cycle.",
+    "summary": "Positions page is a standing invitation for tenured/tenure-track faculty at all levels in mathematics and computer science, no deadline or specific post stated (checked 2026-12-22); postdoc section not read.",
     "checkedUrls": [
-      "https://www.cmi.ac.in/positions/",
-      "https://wsgi.cmi.ac.in/applications/"
+      "https://www.cmi.ac.in/positions/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15532,13 +15524,11 @@
     "region": "asia",
     "jobsUrl": "https://www.iitjammu.ac.in/faculty-search-cum-selection",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Reviewed the official faculty search page and 2026 advertisement. The rolling faculty call includes Professor, Associate Professor, Assistant Professor, Visiting Professor and retired faculty across academic programs; Computer Science and Engineering is an IIT Jammu department. No closing date; applications are processed in Jan–Jun and Jul–Dec cycles.",
+    "summary": "Faculty Search Cum Selection page shows rolling advertisement IITJMU/Faculty/01/2026 (all disciplines, Assistant to Professor) on 2026-12-22; advertisement PDF and CSE-specific vacancies not read, so no record added.",
     "checkedUrls": [
-      "https://www.iitjammu.ac.in/faculty-search-cum-selection",
-      "https://iitjammu.ac.in/Advertisements/Faculty/2026/IITJMUFaculty012026.pdf",
-      "https://apply.iitjammu.ac.in"
+      "https://www.iitjammu.ac.in/faculty-search-cum-selection"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -15552,16 +15542,15 @@
     "region": "asia",
     "jobsUrl": "https://iittp.ac.in/facultyrecruitment",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official current 2026 faculty campaign is closed (extended deadline 2026-05-29). A 2025 CSE rolling advertisement was found, but current applicability is unclear; not counted. Recheck if the institute posts a new CSE campaign.",
+    "lastCheckedAt": "2026-12-22",
+    "outcome": "blocked",
+    "summary": "Faculty recruitment page returned HTTP 502 (upstream request failed) on 2026-12-22; retry later.",
     "checkedUrls": [
-      "https://iittp.ac.in/facultyrecruitment",
-      "https://files.iittp.ac.in/pdfs/recruitment/faculty/2025/Faculty_Rolling_Advertisement_No_IITTFACREC012025_CSE.pdf"
+      "https://iittp.ac.in/facultyrecruitment"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
-    "deferredUntil": null
+    "deferredUntil": "2027-01-12"
   },
   {
     "school": "Lebanese American University",
@@ -15610,18 +15599,15 @@
     "region": "asia",
     "jobsUrl": "https://www.monash.edu.my/it/welcome/job-opportunities",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official School of Information Technology page and Monash jobs portal. The portal currently lists full-time Lecturer and Associate Professor roles in Computer Science/Data Science/Software Engineering/AI/Cybersecurity/Quantum Computing at the Malaysia campus, both closing 2026-10-30; added both to Batch 58. Recheck after deadline.",
+    "lastCheckedAt": "2026-12-22",
+    "outcome": "blocked",
+    "summary": "Cloudflare bot check (HTTP 403) on the job-opportunities page on 2026-12-22; not bypassed.",
     "checkedUrls": [
-      "https://www.monash.edu.my/about/career",
-      "https://www.monash.edu.my/it/welcome/job-opportunities",
-      "https://careers.pageuppeople.com/1071/cw/en/job/492728/associate-professor-computer-sciencedata-sciencesoftware-engineeringaicybersecurityquantum-computing",
-      "https://careers.pageuppeople.com/1071/cw/en/job/495044/lecturer-computer-sciencedata-sciencesoftware-engineeringaicybersecurityquantum-computing"
+      "https://www.monash.edu.my/it/welcome/job-opportunities"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
-    "deferredUntil": null
+    "deferredUntil": "2027-01-12"
   },
   {
     "school": "Royal Military College of Canada",
@@ -15631,9 +15617,9 @@
     "region": "northamerica",
     "jobsUrl": "https://www.rmc-cmr.ca/en/faculty-services/employment-opportunities-royal-military-college-canada",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official RMC employment page links to an active Government of Canada inventory for Lecturer through Professor (closing 2027-11-02). It accepts applicants for current/future vacancies including Mathematics and Computer Science (AI, data analytics, operations research); the immediate-vacancy deadline passed 2026-01-05, but the continuing inventory is open. Added with this caveat to Batch 58.",
+    "summary": "Employment page links one generic GC Jobs pool (Lecturer to Professor, closing 2027-11-02, residents of Canada/citizens/PRs, all faculties); no computing-specific search seen on 2026-12-22, so no record added. Math & CS and ECE term postings not read.",
     "checkedUrls": [
       "https://www.rmc-cmr.ca/en/faculty-services/employment-opportunities-royal-military-college-canada",
       "https://psjobs-emploisfp.psc-cfp.gc.ca/psrs-srfp/applicant/page1800?poster=2369109"
@@ -15671,9 +15657,9 @@
     "region": "europe",
     "jobsUrl": "https://www.b-tu.de/en/universitaet/karriere-engagement/career/job-vacancies",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official vacancy list includes a W1 Junior Professorship (with tenure-track option to W3) in Probabilistic Methods in Machine Learning, deadline 2026-10-14, in the Faculty of Mathematics, Computer Science, Physics, Electrical Engineering and Information Technology. Added to Batch 58; urgent recheck after deadline.",
+    "summary": "Vacancy list on 2026-12-22 showed first-page items only: W1 marketing, W3 product quality, W3 transport systems, postdoc stem cell biology, communications-engineering staff post; no computer-science professorship seen. 'More vacancies' and the informatics institute not read.",
     "checkedUrls": [
       "https://www.b-tu.de/en/universitaet/karriere-engagement/career/job-vacancies"
     ],
@@ -15710,13 +15696,11 @@
     "region": "europe",
     "jobsUrl": "https://personel.gsu.edu.tr/tr",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official university and personnel pages show a faculty recruitment announcement with assistant professor posts in Computer Software (AI/computational methods) and Computer Hardware (security/cryptology, cybersecurity, computer architecture). The notice requires applications within 15 days of publication, but the official posting page does not expose its publication date; whether it remains open could not be verified, so not counted. Recheck the current Personnel Department notices.",
+    "summary": "Personnel office page has no vacancy list (announcements link only) on 2026-12-22; faculty vacancies are presumably announced elsewhere. Find the real posting page.",
     "checkedUrls": [
-      "https://personel.gsu.edu.tr/tr",
-      "https://gsu.edu.tr/tr/guncel/duyuru/ogretim-uyesi-alim-ilani/f1366733",
-      "https://bm.gsu.edu.tr/tr/duyurular/etiket/akademik%20personel%20al%C4%B1m%C4%B1"
+      "https://personel.gsu.edu.tr/tr"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15730,17 +15714,15 @@
     "region": "asia",
     "jobsUrl": "https://recruitment.iitp.ac.in/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official Recruitment–2026 page, the CSE department’s rolling faculty-search note, and the older faculty advertisement. The public page says faculty recruitment 2026 is open but its advertisement/application links did not resolve to readable details in this pass; the older 2024 faculty notice does not establish an active window. Revisit to verify status.",
+    "lastCheckedAt": "2026-12-22",
+    "outcome": "blocked",
+    "summary": "Recruitment portal returned HTTP 502 on 2026-12-22; retry later.",
     "checkedUrls": [
-      "https://recruitment.iitp.ac.in/",
-      "https://www.iitp.ac.in/departments/computer-science-engineering",
-      "https://www.iitp.ac.in/images/pdf/Fac-Recruit-Adv-R0018-IITPatna-16-Oct-2024.pdf"
+      "https://recruitment.iitp.ac.in/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": null
+    "deferredUntil": "2027-01-12"
   },
   {
     "school": "IIT Roorkee",
@@ -15750,13 +15732,11 @@
     "region": "asia",
     "jobsUrl": "https://www.iitr.ac.in/Careers/Project%20Jobs.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official CSE project-jobs list reviewed. Current postdoctoral fellowship under the Visvesvaraya PhD Scheme in IT/ITES focuses on information/network security and cryptography; deadline 2026-10-14 17:00 IST. Institute faculty recruitment page also reviewed; no current CSE faculty call identified in the materials checked.",
+    "summary": "The recorded Careers page is the Project Jobs listing, not faculty recruitment; no faculty advertisement read on 2026-12-22. Find the faculty recruitment page.",
     "checkedUrls": [
-      "https://www.iitr.ac.in/Careers/Project%20Jobs.html",
-      "https://iitr.ac.in/Careers/static/Project_Jobs/CSE/2026/adv08102026.pdf",
-      "https://www.iitr.ac.in/Careers/Faculty%20Positions.html"
+      "https://www.iitr.ac.in/Careers/Project%20Jobs.html"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -15770,16 +15750,15 @@
     "region": "asia",
     "jobsUrl": "https://www.monash.edu/indonesia-recruitment/cyber-security",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed Monash Indonesia recruitment pages. The official Cyber Security academic opportunities page currently invites Professor, Associate Professor, and Assistant Professor applications for the Jakarta campus; position descriptions are downloadable and no closing date is stated. Added these three rank-specific opportunities to Batch 58; recheck after hiring cycle.",
+    "lastCheckedAt": "2026-12-22",
+    "outcome": "blocked",
+    "summary": "Cloudflare bot check (HTTP 403) on the recruitment page on 2026-12-22; not bypassed.",
     "checkedUrls": [
-      "https://www.monash.edu/jobs/jobs-at-monash",
       "https://www.monash.edu/indonesia-recruitment/cyber-security"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
-    "deferredUntil": null
+    "deferredUntil": "2027-01-12"
   },
   {
     "school": "PTIT",
@@ -15789,14 +15768,11 @@
     "region": "asia",
     "jobsUrl": "https://ptit.edu.vn/tuyen-dung/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official PTIT June 22 2026 full-time lecturer recruitment notice invites applications until quotas are filled, including 3 IT faculty roles, 3 AI faculty roles, and 3 information-security faculty roles at the Hanoi campus (minimum master’s in listed related fields). Added the grouped lecturer call to the next batch; recheck whether quotas remain open.",
+    "summary": "Recruitment page lists a 2026-10-30 notice seeking PhD lecturers with strong research (Vietnamese); the notice itself was not opened, so no record added. Lead for a revisit.",
     "checkedUrls": [
-      "https://ptit.edu.vn/tuyen-dung/",
-      "https://ptit.edu.vn/hoc-vien-cong-nghe-buu-chinh-vien-thong-tuyen-dung-giang-vien-co-huu-lam-viec-tai-ha-noi-nam-2026/",
-      "https://ptit.edu.vn/wp-content/uploads/2026/06/TB.985.TUYEN_.DUNG_.GV_.DOT2_.2026.pdf",
-      "https://tuyendung.ptit.edu.vn/"
+      "https://ptit.edu.vn/tuyen-dung/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15874,13 +15850,11 @@
     "region": "europe",
     "jobsUrl": "https://karriere.hhu.de/index.php?ac=start",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Reviewed HHU careers portal and official job links. The general portal is dynamic and does not expose the current vacancy list in the indexed page; the professorship appointment portal requires login to see calls. Revisit both portals, especially for computer science professorships.",
+    "summary": "Karriereportal reports 18 current vacancies on 2026-12-22 but the filtered list was not read (CS/HeiCAD roles unchecked); revisit.",
     "checkedUrls": [
-      "https://karriere.hhu.de/index.php?ac=start",
-      "https://www.hhu.de/en/job-offers",
-      "https://berufungsportal.hhu.de/"
+      "https://karriere.hhu.de/index.php?ac=start"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15894,13 +15868,11 @@
     "region": "europe",
     "jobsUrl": "https://www.unifr.ch/sp/en/open-positions.html",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official HR page confirms job listings are available only in French or German, and the English view does not expose current vacancies. Search surfaced an old 2023 Computer Science professor ad, not current. Recheck the French/German postings pages; no lead counted.",
+    "summary": "HR open-positions list on 2026-12-22 shows professorships in education, Hispanic literature, microbiology and women's health; no informatics post seen in the part read.",
     "checkedUrls": [
-      "https://www.unifr.ch/sp/en/open-positions.html",
-      "https://www.unifr.ch/sp/fr/open-positions.html",
-      "https://www.unifr.ch/sp/de/open-positions.html"
+      "https://www.unifr.ch/sp/en/open-positions.html"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15914,14 +15886,11 @@
     "region": "asia",
     "jobsUrl": "https://jgrsc.bjtu.edu.cn/rczp/index.htm",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Reviewed official Human Resources recruitment listings. The Computer Science and Technology School pre-tenure/tenure-track recruitment is explicitly effective year-round and cycles in March, June, September, December, across assistant professor, associate professor and professor/researcher ranks; the Cybersecurity School recruitment is also year-round, across assistant professor through professor, in systems/network/application security. Added both evergreen calls to Batch 59. A separate Software School admin-secretary call closed 2026-09-25 and was not counted.",
+    "summary": "Talent recruitment list shows a 2026-12-17 School of Software notice (Chinese) that was not opened, so no record added. Lead for a revisit.",
     "checkedUrls": [
-      "https://jgrsc.bjtu.edu.cn/rczp/index.htm",
-      "https://jgrsc.bjtu.edu.cn/rczp/d42acdaae91543348dde10455bf7ad74.htm",
-      "https://jgrsc.bjtu.edu.cn/rczp/e96a33892ff2445b830e7b28ba0e541f.htm",
-      "https://jgrsc.bjtu.edu.cn/rczp/9f6bbceed261444ba1dc7e0e0c06f01f.htm"
+      "https://jgrsc.bjtu.edu.cn/rczp/index.htm"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -15975,9 +15944,9 @@
     "region": "africa",
     "jobsUrl": "https://www.aucegypt.edu/about/jobs/faculty-vacancies",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official faculty vacancies index currently lists Computer Security Assistant/Associate Professor (CSE) and open-rank AI and Data Science faculty (Onsi Sawiris School of Business). The index does not show deadlines; confirm availability before applying.",
+    "summary": "Faculty vacancies page loaded but its vacancy list did not render in the text (external applicant system); no postings read on 2026-12-22.",
     "checkedUrls": [
       "https://www.aucegypt.edu/about/jobs/faculty-vacancies"
     ],
@@ -15993,15 +15962,15 @@
     "region": "europe",
     "jobsUrl": "https://www.uni-weimar.de/de/universitaet/aktuell/stellenangebote/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official vacancies list a W3 Professor, Algorithmisches Imaginieren, deadline 2026-10-15 and expected start 2027-10-01. Cross-disciplinary algorithmic systems role with links to Media Informatics/HCI; check original German posting for fit.",
+    "lastCheckedAt": "2026-12-22",
+    "outcome": "not_found",
+    "summary": "Recorded stellenangebote URL returns 404 on 2026-12-22; the vacancy page has moved. Find the new official URL.",
     "checkedUrls": [
       "https://www.uni-weimar.de/de/universitaet/aktuell/stellenangebote/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
-    "deferredUntil": null
+    "deferredUntil": "2027-01-12"
   },
   {
     "school": "IGDTUW",
@@ -16030,17 +15999,15 @@
     "region": "asia",
     "jobsUrl": "https://www.iitsystem.ac.in/facultyrecruitment",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Official IIT system faculty recruitment page and IIT Indore CSE recruitment page reviewed; the CSE page describes ongoing faculty applications, but the current status/deadline could not be independently confirmed. Revisit and verify before counting.",
+    "lastCheckedAt": "2026-12-22",
+    "outcome": "blocked",
+    "summary": "iitsystem.ac.in faculty recruitment page returned a WAF 'Web Page Blocked' (HTTP 500) on 2026-12-22; not bypassed. The IIT Indore site itself was not tried.",
     "checkedUrls": [
-      "https://www.iitsystem.ac.in/facultyrecruitment",
-      "https://cse.iiti.ac.in/pros_faculty_19.php",
-      "https://www3.iiti.ac.in/recruitments/walk-in-interview"
+      "https://www.iitsystem.ac.in/facultyrecruitment"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
-    "deferredUntil": null
+    "deferredUntil": "2027-01-12"
   },
   {
     "school": "Northwest University",
@@ -16050,9 +16017,9 @@
     "region": "asia",
     "jobsUrl": "https://cs.nwu.edu.cn/szdw/rczp.htm",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Official School of Computer Science recruitment archive lists a 2026 young-talent program (2026-03-09) and earlier 2025 calls. The detail page needs review to verify whether applications remain open; revisit the Chinese-language posting.",
+    "summary": "School of Computer Science talent page lists 3 notices, newest 2026-03-09 (elite talent programme), none read; nothing newer on 2026-12-22.",
     "checkedUrls": [
       "https://cs.nwu.edu.cn/szdw/rczp.htm"
     ],
@@ -17119,25 +17086,15 @@
     "region": "europe",
     "jobsUrl": "https://emploi.cnrs.fr/Offres/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
-    "outcome": "incomplete",
-    "summary": "Reviewed CNRS central hiring portal and official job offers from IRIF, INPHYNI/I3S, LIMOS, LIX, IRIT, Maison de la Simulation, CRIL, and IGDR. Nine current CS or computational research openings identified; central portal and multiple units remain to be screened on future visits.",
+    "lastCheckedAt": "2026-12-22",
+    "outcome": "blocked",
+    "summary": "emploi.cnrs.fr returned HTTP 403 on 2026-12-22; not bypassed.",
     "checkedUrls": [
-      "https://emploi.cnrs.fr/Offres/",
-      "https://emploi.cnrs.fr/Unites/UMR8243/Offres.aspx?lang=EN",
-      "https://emploi.cnrs.fr/Offres/Doctorant/UMR8243-LAUPIN-005/Default.aspx?lang=EN",
-      "https://emploi.cnrs.fr/Offres/CDD/UMR8243-LAUPIN-003/Default.aspx?lang=EN",
-      "https://emploi.cnrs.fr/Offres/Doctorant/UMR7010-OLIALI-004/Default.aspx?lang=EN",
-      "https://emploi.cnrs.fr/Offres/CDD/UMR6158-FARTOU-003/Default.aspx?lang=EN",
-      "https://emploi.cnrs.fr/Offres/CDD/UMR7161-CONENE-003/Default.aspx?lang=EN",
-      "https://emploi.cnrs.fr/Offres/Doctorant/UMR5505-CHLBOU-112/Default.aspx?lang=EN",
-      "https://emploi.cnrs.fr/Offres/CDD/UAR3441-JERCHA-008/Default.aspx",
-      "https://emploi.cnrs.fr/Offres/CDD/UMR8188-MARHEC-007/Default.aspx?lang=EN",
-      "https://emploi.cnrs.fr/Offres/Doctorant/UMR6290-YUNBLU-001/Default.aspx?lang=EN"
+      "https://emploi.cnrs.fr/Offres/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": null
+    "deferredUntil": "2027-01-12"
   },
   {
     "school": "Guangzhou University",
@@ -17348,12 +17305,11 @@
     "region": "asia",
     "jobsUrl": "https://en.nagoya-u.ac.jp/news/jobs/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Reviewed the official university-wide jobs index, which currently has no Computer Science Department posting. It does list a Professor in Philosophy of Information with AI/robotics ethics duties (deadline 2026-10-31); this adjacent role was not counted as a CS posting because the stated field is philosophy of information/digital humanities and Japanese-language work is required. Recheck the university jobs index later.",
+    "summary": "English jobs page on 2026-12-22 lists four posts (two designated assistant professors in space-earth research, an aerospace professor, a partnerships specialist); none computing. Informatics school and JREC-IN not checked.",
     "checkedUrls": [
-      "https://en.nagoya-u.ac.jp/news/jobs/",
-      "https://www.jobs.ac.uk/categories/computer-science?sort-order=closing-date"
+      "https://en.nagoya-u.ac.jp/news/jobs/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": "2026-10-13",
@@ -20613,14 +20569,11 @@
     "region": "asia",
     "jobsUrl": "https://www.nitrkl.ac.in/SRICCE/Career/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Reviewed the official faculty openings and project fellowship pages. Found an active CSE-linked JRF project role for CHAAYANKAN, AI-based geospatial analytics for tea plantation monitoring; posted 2026-10-09, application deadline 2026-10-25, interview 2026-10-28. Direct PDF was inaccessible through the browser; listing and job-specific reference retained for recheck.",
+    "summary": "Recorded page is the SRICCE project-fellowship list (contract project posts, e.g. an edge-AI robotics project fellow closing 2026-12-23), not faculty recruitment; no faculty post read on 2026-12-22.",
     "checkedUrls": [
-      "https://www.nitrkl.ac.in/Career/Faculty/",
-      "https://www.nitrkl.ac.in/Career/ClosedAdvt_Faculty/",
-      "https://www.nitrkl.ac.in/SRICCE/Career/",
-      "https://www.nitrkl.ac.in/docs/Career/ProjectFelow/2026/09102026123411171.pdf"
+      "https://www.nitrkl.ac.in/SRICCE/Career/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -20716,13 +20669,11 @@
     "region": "europe",
     "jobsUrl": "https://www.uio.no/english/about/vacancies/",
     "state": null,
-    "lastCheckedAt": "2026-10-13",
+    "lastCheckedAt": "2026-12-22",
     "outcome": "incomplete",
-    "summary": "Reviewed the official university vacancies page and Jobbnorge employer listings; verified two current Informatics / machine-learning research openings. Other faculties and adjacent units were not exhaustively screened; revisit the hiring pages.",
+    "summary": "Vacancies landing page is only a link hub on 2026-12-22 (listings live on Jobbnorge); no list read.",
     "checkedUrls": [
-      "https://www.uio.no/english/about/vacancies/",
-      "https://www.jobbnorge.no/ledige-stillinger/stilling/308211/phd-research-fellow-in-machine-learning-and-statistics",
-      "https://www.jobbnorge.no/en/available-jobs/job/309157/postdoctoral-research-fellow-at-the-interaction-between-information-systems-and-machine-learning"
+      "https://www.uio.no/english/about/vacancies/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
