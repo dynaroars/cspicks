@@ -41,7 +41,7 @@
     "leads:boards": "node scripts/board-leads.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.66.1",
     "@types/he": "^1.2.3",
     "@types/papaparse": "^5.5.2",
     "sax": "^1.6.1",
