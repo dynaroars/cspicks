@@ -7611,5 +7611,63 @@
     "featured": true,
     "addedAt": "2026-12-12",
     "lastVerifiedAt": "2026-12-12"
+  },
+  {
+    "id": "cra-wp-nsf-dreu",
+    "name": "NSF Distributed Research Experiences for Undergraduates (DREU)",
+    "shortName": "CRA-WP DREU",
+    "sponsor": "NSF, run by CRA-WP (Computing Research Association)",
+    "sponsorCategory": "Government",
+    "targetAudience": [
+      "Undergraduate Students"
+    ],
+    "whoFor": "Undergraduates at U.S. institutions who join a faculty mentor's research group for a 10-week summer; no prior research experience required",
+    "deadline": "March 1, 2027 (2027 cycle; program dates June 7 to August 13, 2027)",
+    "deadlineMonth": 3,
+    "amount": "$9,000 stipend for 10 weeks of full-time research, plus up to $1,000 for eligible relocation travel (depends on anticipated NSF funding)",
+    "summary": "Places undergraduates in a faculty mentor's computing research group for a summer research experience, run by CRA-WP with NSF funding.",
+    "eligibility": [
+      "Pursuing an undergraduate degree at a U.S. institution or U.S. territory, in any undergraduate year",
+      "U.S. citizens, permanent residents, or nationals; international students on temporary student visas are not eligible",
+      "No prior research experience required"
+    ],
+    "topics": [
+      "General CS",
+      "CS Education"
+    ],
+    "url": "https://cra.org/cra-wp/dreu/",
+    "featured": false,
+    "addedAt": "2026-12-22",
+    "lastVerifiedAt": "2026-12-22",
+    "citizenship": "us-citizen-or-pr",
+    "sourcePost": "https://bsky.app/profile/did:plc:x2v3m4eordb6w764s5eu54as/post/3n4fxwa2ah32p"
+  },
+  {
+    "id": "schmidt-ai-in-science-postdoc",
+    "name": "Eric and Wendy Schmidt AI in Science Postdoctoral Fellowship",
+    "shortName": "Schmidt AI in Science Postdocs",
+    "sponsor": "Schmidt Sciences",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "Postdocs"
+    ],
+    "whoFor": "Recent PhDs applying AI across the sciences, hosted at nine partner universities (apply through each host)",
+    "deadline": "Host-run calls. 2027 cohort at UC San Diego closed October 5, 2026 (11:59 p.m. PST); no later date announced on the official page",
+    "deadlineMonth": 10,
+    "amount": "Salary starts at $85,000/yr at UC San Diego (two-year, non-renewable term) plus benefits, AI training, and travel funds; terms vary by host",
+    "summary": "Schmidt Sciences supports about 160 postdoctoral fellows (plus about 20 faculty fellows) who bring AI methods to science, through programs at Chicago, Cornell, Imperial, Michigan, NTU, NUS, Oxford, UC San Diego, and Toronto.",
+    "eligibility": [
+      "Apply through a partner university's program; each host sets its own process and dates",
+      "UC San Diego: PhD complete by September 1 of the cohort year; fewer than four years of postdoc experience; a UCSD faculty sponsor; does not support core AI research in computer science",
+      "UC San Diego accepts non-U.S. citizens but selectees need U.S. work authorization"
+    ],
+    "topics": [
+      "AI/ML",
+      "Interdisciplinary"
+    ],
+    "url": "https://www.schmidtsciences.org/schmidt-ai-in-science-postdocs/",
+    "featured": false,
+    "addedAt": "2026-12-22",
+    "lastVerifiedAt": "2026-12-22"
   }
 ]
