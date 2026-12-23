@@ -54,7 +54,12 @@ export function updatePageMeta({ title, description, path }: { title?: string, d
   setName('twitter:title', title || document.title);
   setName('twitter:description', safeDescription);
 
-  const url = new URL(path ?? (window.location.pathname + window.location.search), SITE_ORIGIN).href;
+  // Keep canonical URLs free of query parameters and normalize /index.html -> / so default filter
+  // params (e.g. csconfs.html?start=2026&end=2027) or search queries never split canonicals.
+  const rawPath = path ?? window.location.pathname;
+  const parsed = new URL(rawPath, SITE_ORIGIN);
+  const cleanPathname = parsed.pathname === '/index.html' ? '/' : parsed.pathname;
+  const url = new URL(cleanPathname, SITE_ORIGIN).href;
   setCanonical(url);
   setProperty('og:url', url);
 }

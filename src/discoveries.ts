@@ -76,7 +76,7 @@ export function scrollToHashDiscovery() {
 function schoolLink(name: string) {
   const shortName = getInstitutionShortName(name);
   const target = encodeURIComponent(name);
-  return `<a class="discovery-school" href="index.html?q=${target}" title="${escapeHtml(name)}" aria-label="Explore ${escapeHtml(name)}">${escapeHtml(shortName)}</a>`;
+  return `<a class="discovery-school" href="/?q=${target}" rel="nofollow" title="${escapeHtml(name)}" aria-label="Explore ${escapeHtml(name)}">${escapeHtml(shortName)}</a>`;
 }
 
 function fundingSchoolLink(name: string) {
@@ -85,7 +85,7 @@ function fundingSchoolLink(name: string) {
 
 function areaLink(area: string) {
   const label = areaLabels[area] || area;
-  return `<a class="discovery-school" href="index.html?q=${encodeURIComponent(label)}" title="Explore ${escapeHtml(label)}">${escapeHtml(label)}</a>`;
+  return `<a class="discovery-school" href="/?q=${encodeURIComponent(label)}" rel="nofollow" title="Explore ${escapeHtml(label)}">${escapeHtml(label)}</a>`;
 }
 
 export function renderDiscoveries(rawData: RawData, filters: FilterController, nsfData: NsfDataset) {

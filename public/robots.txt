@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /index.html?
+Disallow: /submit.html?
+Disallow: /csconfs-submit.html?
+Disallow: /grants-submit.html?
+Disallow: /jobs-submit.html?
 
 Sitemap: https://cspicks.roars.dev/sitemap.xml

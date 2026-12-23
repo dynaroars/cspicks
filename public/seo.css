@@ -98,7 +98,8 @@ header {
   color: inherit;
 }
 
-.site-title-link h1 {
+.site-title-link h1,
+.site-title-link .site-title-text {
   font-family: var(--font-heading);
   font-size: 1.75rem;
   font-weight: 800;

@@ -5,7 +5,8 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    # Daily rebuild so the same-origin /csrankings/ CSV mirror stays fresh.
+    # Daily rebuild so the same-origin /csrankings/ CSV mirror stays fresh and data-only commits
+    # batch into one daily deploy instead of churning ETag/Last-Modified multiple times a day.
     - cron: '0 6 * * *'
   workflow_dispatch:
 
@@ -21,6 +22,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.deploy_gate.outputs.should_deploy }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,16 +41,35 @@ jobs:
       # e2e serves fixtures for the data files routines edit (test/fixtures/), so data PRs can't break it.
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - id: deploy_gate
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" || "${{ github.event_name }}" == "schedule" ]]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.event_name }}" == "push" && "${{ github.ref }}" == "refs/heads/main" ]]; then
+            before="${{ github.event.before }}"
+            if [[ -z "$before" || "$before" == "0000000000000000000000000000000000000000" ]] || \
+               git diff --name-only "$before" HEAD -- \
+                 src/ scripts/generate-seo-pages.mjs scripts/generate-sitemap.mjs \
+                 index.html simulator.html csconfs.html grants.html jobs.html nsf.html stats.html \
+                 submit.html csconfs-submit.html grants-submit.html jobs-submit.html \
+                 public/robots.txt public/sitemap.xml public/seo.css public/404.html \
+                 vite.config.js package.json .github/workflows/deploy.yml | grep -q .; then
+              echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.deploy_gate.outputs.should_deploy == 'true'
         run: npm run sync:csrankings-mirror
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - if: steps.deploy_gate.outputs.should_deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    # Only main deploys; PR and branch dispatch runs (automation PRs) just build.
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: needs.build.outputs.should_deploy == 'true'
     needs: build
     runs-on: ubuntu-latest
     environment:

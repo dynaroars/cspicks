@@ -15,26 +15,32 @@ describe('SEO static landing pages', () => {
     assert.equal(slugify('AI & Machine Learning'), 'ai-machine-learning');
   });
 
-  it('sitemap includes static school and area routes alongside canonical pages', () => {
+  it('sitemap focuses on core pages and research area hubs (excluding noindex school pages)', () => {
     const sitemapPath = path.join(ROOT_DIR, 'public/sitemap.xml');
     assert.ok(fs.existsSync(sitemapPath), 'sitemap.xml must exist');
     const content = fs.readFileSync(sitemapPath, 'utf8');
 
     // Canonical root pages
-    assert.ok(content.includes('https://cspicks.roars.dev/'));
-    assert.ok(content.includes('https://cspicks.roars.dev/simulator.html'));
-    assert.ok(content.includes('https://cspicks.roars.dev/csconfs.html'));
-    assert.ok(content.includes('https://cspicks.roars.dev/grants.html'));
-    assert.ok(content.includes('https://cspicks.roars.dev/nsf.html'));
-
-    // School landing pages
-    assert.ok(content.includes('https://cspicks.roars.dev/schools/carnegie-mellon-university/'));
-    assert.ok(content.includes('https://cspicks.roars.dev/schools/massachusetts-inst-of-technology/'));
-    assert.ok(content.includes('https://cspicks.roars.dev/schools/stanford-university/'));
+    assert.ok(content.includes('https://cspicks.roars.dev/</loc>'));
+    assert.ok(content.includes('https://cspicks.roars.dev/simulator.html</loc>'));
+    assert.ok(content.includes('https://cspicks.roars.dev/csconfs.html</loc>'));
+    assert.ok(content.includes('https://cspicks.roars.dev/grants.html</loc>'));
+    assert.ok(content.includes('https://cspicks.roars.dev/jobs.html</loc>'));
+    assert.ok(content.includes('https://cspicks.roars.dev/nsf.html</loc>'));
 
     // Area landing pages
-    assert.ok(content.includes('https://cspicks.roars.dev/areas/programming-languages/'));
-    assert.ok(content.includes('https://cspicks.roars.dev/areas/computer-vision/'));
+    assert.ok(content.includes('https://cspicks.roars.dev/areas/programming-languages/</loc>'));
+    assert.ok(content.includes('https://cspicks.roars.dev/areas/computer-vision/</loc>'));
+
+    // School pages remain live for users with noindex, follow and stay out of sitemap.xml
+    assert.ok(!content.includes('https://cspicks.roars.dev/schools/'));
+  });
+
+  it('robots.txt blocks legacy parameterized submit and index.html query crawl leaks', () => {
+    const robots = fs.readFileSync(path.join(ROOT_DIR, 'public/robots.txt'), 'utf8');
+    assert.match(robots, /^Disallow: \/index\.html\?$/m);
+    assert.match(robots, /^Disallow: \/submit\.html\?$/m);
+    assert.match(robots, /^Disallow: \/grants-submit\.html\?$/m);
   });
 
   it('seo.css exists and provides dark/light theme variables and layout rules', () => {

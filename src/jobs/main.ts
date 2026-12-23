@@ -112,7 +112,7 @@ function render() {
             ? `No active openings match, but ${closedCount} closed posting${closedCount === 1 ? '' : 's'} match.`
             : 'Try broadening your search, searching “status: all”, or clearing some filters.'
         : 'Postings are added as department hiring pages are crawled and as people submit them.'}
-        You can also <a href="submit.html?type=job">submit a posting</a>.</p>
+        You can also <a href="submit.html?type=job" rel="nofollow">submit a posting</a>.</p>
       ${rescueActions ? `<div class="empty-state-actions">${rescueActions}</div>` : ''}
     </div>`;
   } else if (current.view === 'school') {

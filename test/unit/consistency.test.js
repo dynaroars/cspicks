@@ -59,17 +59,32 @@ describe('site-wide navigation and markup consistency', () => {
     }
   });
 
-  it('sitemap contains all static HTML pages and canonical origins', () => {
+  it('sitemap contains the core indexable pages and omits noindex forms and stats', () => {
     const sitemapPath = path.join(ROOT_DIR, 'public/sitemap.xml');
     assert.ok(fs.existsSync(sitemapPath), 'public/sitemap.xml must exist');
     const sitemapContent = fs.readFileSync(sitemapPath, 'utf-8');
 
-    for (const file of HTML_PAGES) {
+    const INDEXED_PAGES = [
+      'index.html',
+      'simulator.html',
+      'csconfs.html',
+      'grants.html',
+      'jobs.html',
+      'nsf.html'
+    ];
+    for (const file of INDEXED_PAGES) {
       if (file === 'index.html') {
-        assert.ok(sitemapContent.includes('https://cspicks.roars.dev/'), 'Sitemap missing root URL');
+        assert.ok(sitemapContent.includes('https://cspicks.roars.dev/</loc>'), 'Sitemap missing root URL');
       } else {
-        assert.ok(sitemapContent.includes(`https://cspicks.roars.dev/${file}`), `Sitemap missing ${file}`);
+        assert.ok(sitemapContent.includes(`https://cspicks.roars.dev/${file}</loc>`), `Sitemap missing ${file}`);
       }
     }
+    const NOINDEX_PAGES = ['submit.html', 'csconfs-submit.html', 'grants-submit.html', 'jobs-submit.html', 'stats.html'];
+    for (const file of NOINDEX_PAGES) {
+      assert.ok(!sitemapContent.includes(`https://cspicks.roars.dev/${file}</loc>`), `Sitemap should omit noindex ${file}`);
+      const html = fs.readFileSync(path.join(ROOT_DIR, file), 'utf-8');
+      assert.match(html, /meta name="robots" content="noindex, follow"/i, `${file} should be noindex, follow`);
+    }
+    assert.ok(!sitemapContent.includes('?view=discoveries'), 'Sitemap should omit parameterized ?view=discoveries');
   });
 });

@@ -179,7 +179,7 @@ test('by-school view groups postings and links into Search and Simulator, withou
   await expect(page.locator('.job-school-card')).toHaveCount(2);
   const gmu = page.locator('.job-school-card', { hasText: 'George Mason University' });
   await expect(gmu).toContainText('2 positions');
-  await expect(gmu.getByRole('link', { name: /Faculty in Search/ })).toHaveAttribute('href', /index\.html\?q=George/);
+  await expect(gmu.getByRole('link', { name: /Faculty in Search/ })).toHaveAttribute('href', /\/\?q=George/);
   await expect(gmu.getByRole('link', { name: /Simulate a hire/ })).toHaveAttribute('href', /simulator\.html\?univ=George/);
   await expect(page.locator('#jobs-results')).not.toContainText('CSRankings');
   await expect(page.locator('#sort-select option[value="rank"]')).toHaveCount(0);

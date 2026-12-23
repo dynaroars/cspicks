@@ -248,11 +248,11 @@ export function getResearcherPatterns() {
 }
 
 function nameLink(name: string) {
-    return `<a class="inline-link" href="index.html?q=${encodeURIComponent(name)}">${escapeHtml(cleanName(name))}</a>`;
+    return `<a class="inline-link" href="/?q=${encodeURIComponent(name)}" rel="nofollow">${escapeHtml(cleanName(name))}</a>`;
 }
 
 function schoolLink(name: string) {
-    return `<a class="inline-link" href="index.html?q=${encodeURIComponent(name)}" title="${escapeHtml(name)}">${escapeHtml(getInstitutionShortName(name))}</a>`;
+    return `<a class="inline-link" href="/?q=${encodeURIComponent(name)}" rel="nofollow" title="${escapeHtml(name)}">${escapeHtml(getInstitutionShortName(name))}</a>`;
 }
 
 const peerNames = (peers: ResearcherPatterns['similarPeers']) => peers

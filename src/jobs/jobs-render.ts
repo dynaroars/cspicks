@@ -30,8 +30,8 @@ function visaChip(job: Job) {
 
 function schoolLinks(school: string) {
   const name = encodeURIComponent(school);
-  return `<a href="index.html?q=${name}" title="Faculty at ${escapeHtml(school)}">Faculty in Search</a>
-    <a href="simulator.html?univ=${name}" title="Simulate adding a hire at ${escapeHtml(school)}">Simulate a hire</a>`;
+  return `<a href="/?q=${name}" rel="nofollow" title="Faculty at ${escapeHtml(school)}">Faculty in Search</a>
+    <a href="simulator.html?univ=${name}" rel="nofollow" title="Simulate adding a hire at ${escapeHtml(school)}">Simulate a hire</a>`;
 }
 
 export function renderJobCard(job: Job, isFavorite: IsFavorite = () => false, now = Date.now(), showSchool = true, getProgress: GetProgress = () => undefined) {
@@ -71,7 +71,7 @@ export function renderJobCard(job: Job, isFavorite: IsFavorite = () => false, no
     ${opportunityTopics(areaChips)}
     ${isActive(job, now) ? opportunityFreshness({ checkedAt: job.lastSeenAt, checkedLabel: 'Confirmed live on the official page', staleAfterDays: JOB_STALE_AFTER_DAYS, addedAt: job.addedAt, sourcePost: job.sourcePost, now }) : ''}
     ${opportunityFooter({ kind: 'job', title: job.title, startHtml: footerParts,
-      actionsHtml: `${calendarAction}<a class="job-edit" href="submit.html?type=job&id=${encodeURIComponent(job.id)}">Suggest update</a>`,
+      actionsHtml: `${calendarAction}<a class="job-edit" href="submit.html?type=job&id=${encodeURIComponent(job.id)}" rel="nofollow">Suggest update</a>`,
       pageLink: `jobs.html?q=${encodeURIComponent(job.id)}&status=all#${encodeURIComponent(job.id)}` })}
   </article>`;
 }

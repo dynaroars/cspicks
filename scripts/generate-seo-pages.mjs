@@ -30,13 +30,13 @@ const ORIGIN = 'https://cspicks.roars.dev';
 function renderHeader() {
   return `<header>
     <div class="title-row">
-      <a class="site-title-link" href="/index.html" aria-label="Reset CS Picks"><h1>CS Picks</h1></a>
+      <a class="site-title-link" href="/" aria-label="Reset CS Picks"><span class="site-title-text">CS Picks</span></a>
       <a class="icon-link roars-link" href="https://roars.dev" target="_blank" rel="noopener noreferrer" aria-label="ROARS Lab" title="ROARS Lab"></a>
-      <a class="icon-link health-link" href="/stats.html" aria-label="Stats and data health" title="Stats &amp; data health"></a>
+      <a class="icon-link health-link" href="/stats.html" rel="nofollow" aria-label="Stats and data health" title="Stats &amp; data health"></a>
       <a class="icon-link github-link" href="https://github.com/dynaroars/cspicks" target="_blank" rel="noopener noreferrer" aria-label="View CS Picks on GitHub" title="View source on GitHub"></a>
     </div>
     <nav class="top-nav" aria-label="Primary navigation">
-      <a href="/index.html" id="nav-search">🔎 Search</a>
+      <a href="/" id="nav-search">🔎 Search</a>
       <a href="/simulator.html">☠️ Simulator</a>
       <a href="/csconfs.html">📅 CS Confs</a>
       <a href="/grants.html">💰 Awards &amp; Grants</a>
@@ -70,7 +70,7 @@ function renderSchoolPage(school, faculty) {
   const title = `${school.name} - Computer Science Faculty & Research | CS Picks`;
   const description = `Explore computer science research at ${school.name}: ${facultyCount} active faculty, ${totalPubs} publications across ${topAreaNames || 'key areas'}, rankings, and advisor profiles.`;
 
-  const interactiveUrl = `/index.html?q=${encodeURIComponent(school.name)}&target=${encodeURIComponent(school.name)}&targetType=school`;
+  const interactiveUrl = `/?q=${encodeURIComponent(school.name)}&target=${encodeURIComponent(school.name)}&targetType=school`;
 
   const schemaJson = JSON.stringify({
     '@context': 'https://schema.org',
@@ -99,8 +99,7 @@ function renderSchoolPage(school, faculty) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: 'Universities', item: `${ORIGIN}/index.html?region=${school.region || 'world'}` },
-      { '@type': 'ListItem', position: 3, name: school.name, item: canonicalUrl }
+      { '@type': 'ListItem', position: 2, name: school.name, item: canonicalUrl }
     ]
   });
 
@@ -112,6 +111,7 @@ function renderSchoolPage(school, faculty) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
+  <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="${canonicalUrl}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CS Picks">
@@ -137,7 +137,7 @@ function renderSchoolPage(school, faculty) {
     <main>
       <div class="hero-card">
         <div class="breadcrumbs">
-          <a href="/index.html">Home</a> &gt; <a href="/index.html?region=${school.region || 'world'}">Universities</a> &gt; <span>${escapeHtml(school.name)}</span>
+          <a href="/">Home</a> &gt; <span>Universities</span> &gt; <span>${escapeHtml(school.name)}</span>
         </div>
         <h1 class="hero-title">${escapeHtml(school.name)}</h1>
         <p class="hero-subtitle">Computer Science Faculty, Research Strengths &amp; Publication Trends</p>
@@ -162,7 +162,7 @@ function renderSchoolPage(school, faculty) {
         </div>
 
         <div>
-          <a class="cta-button" href="${interactiveUrl}">⚡ Open Interactive Analysis &amp; Filters</a>
+          <a class="cta-button" href="${interactiveUrl}" rel="nofollow">⚡ Open Interactive Analysis &amp; Filters</a>
         </div>
       </div>
 
@@ -182,7 +182,7 @@ function renderSchoolPage(school, faculty) {
               <td><strong><a href="/areas/${slugify(a.name)}/" style="color:inherit;text-decoration:none;">${escapeHtml(a.name)}</a></strong></td>
               <td>${a.facultyCount}</td>
               <td>${a.pubs.toFixed(1)}</td>
-              <td><a href="/index.html?q=${encodeURIComponent(school.name + ' ' + a.name)}" style="color:var(--accent-blue);">Explore ${escapeHtml(a.name)} &rarr;</a></td>
+              <td><a href="/?q=${encodeURIComponent(school.name + ' ' + a.name)}" rel="nofollow" style="color:var(--accent-blue);">Explore ${escapeHtml(a.name)} &rarr;</a></td>
             </tr>`).join('\n')}
           </tbody>
         </table>
@@ -210,7 +210,7 @@ function renderSchoolPage(school, faculty) {
               <div class="faculty-links">
                 ${safeExternalUrl(f.homepage) !== '#' ? `<a href="${escapeHtml(safeExternalUrl(f.homepage))}" target="_blank" rel="noopener noreferrer">Homepage</a>` : ''}
                 ${f.scholarid ? `<a href="https://scholar.google.com/citations?user=${escapeHtml(f.scholarid)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>` : ''}
-                <a href="/index.html?q=${encodeURIComponent(f.name)}">Analysis &rarr;</a>
+                <a href="/?q=${encodeURIComponent(f.name)}" rel="nofollow">Analysis &rarr;</a>
               </div>
             </div>`;
           }).join('\n')}
@@ -231,7 +231,7 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
   const canonicalUrl = `${ORIGIN}/areas/${slug}/`;
   const title = `Top Computer Science Programs in ${areaName} | CS Picks`;
   const description = `Discover leading computer science universities and top faculty in ${areaName}. Rankings, publication volumes, active researchers, and conference tracks on CS Picks.`;
-  const interactiveUrl = `/index.html?q=${encodeURIComponent(areaName)}`;
+  const interactiveUrl = `/?q=${encodeURIComponent(areaName)}`;
 
   // Find tracked conferences for this area
   const trackedConfs = Object.entries(parentMap)
@@ -266,8 +266,7 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: 'Research Areas', item: `${ORIGIN}/index.html?view=discoveries` },
-      { '@type': 'ListItem', position: 3, name: areaName, item: canonicalUrl }
+      { '@type': 'ListItem', position: 2, name: areaName, item: canonicalUrl }
     ]
   });
 
@@ -279,6 +278,7 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="${canonicalUrl}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CS Picks">
@@ -304,7 +304,7 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
     <main>
       <div class="hero-card">
         <div class="breadcrumbs">
-          <a href="/index.html">Home</a> &gt; <span>Research Areas</span> &gt; <span>${escapeHtml(areaName)}</span>
+          <a href="/">Home</a> &gt; <span>Research Areas</span> &gt; <span>${escapeHtml(areaName)}</span>
         </div>
         <h1 class="hero-title">${escapeHtml(areaName)} Research &amp; Rankings</h1>
         <p class="hero-subtitle">Leading Institutions, Faculty, and Publication Trends (${DEFAULT_START_YEAR}–${DEFAULT_END_YEAR})</p>
@@ -325,7 +325,7 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
         </div>
 
         <div>
-          <a class="cta-button" href="${interactiveUrl}">⚡ Explore ${escapeHtml(areaName)} in Interactive Search</a>
+          <a class="cta-button" href="${interactiveUrl}" rel="nofollow">⚡ Explore ${escapeHtml(areaName)} in Interactive Search</a>
         </div>
       </div>
 
@@ -344,10 +344,10 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
           <tbody>
             ${topSchools.slice(0, 30).map((s, idx) => `<tr>
               <td><strong>#${idx + 1}</strong></td>
-              <td><a href="/schools/${slugify(s.name)}/" style="color:var(--text-primary);font-weight:600;text-decoration:none;">${escapeHtml(s.name)}</a></td>
+              <td><a href="/schools/${slugify(s.name)}/" rel="nofollow" style="color:var(--text-primary);font-weight:600;text-decoration:none;">${escapeHtml(s.name)}</a></td>
               <td>${s.facultyCount}</td>
               <td>${s.pubs.toFixed(1)}</td>
-              <td><a href="/schools/${slugify(s.name)}/" style="color:var(--accent-blue);">View School &rarr;</a></td>
+              <td><a href="/schools/${slugify(s.name)}/" rel="nofollow" style="color:var(--accent-blue);">View School &rarr;</a></td>
             </tr>`).join('\n')}
           </tbody>
         </table>
@@ -370,7 +370,7 @@ function renderAreaPage(areaKey, areaName, topSchools, topProfessors) {
             <div class="faculty-links">
               ${safeExternalUrl(f.homepage) !== '#' ? `<a href="${escapeHtml(safeExternalUrl(f.homepage))}" target="_blank" rel="noopener noreferrer">Homepage</a>` : ''}
               ${f.scholarid ? `<a href="https://scholar.google.com/citations?user=${escapeHtml(f.scholarid)}" target="_blank" rel="noopener noreferrer">Google Scholar</a>` : ''}
-              <a href="/schools/${slugify(f.affiliation)}/">${escapeHtml(f.affiliation)} &rarr;</a>
+              <a href="/schools/${slugify(f.affiliation)}/" rel="nofollow">${escapeHtml(f.affiliation)} &rarr;</a>
             </div>
           </div>`).join('\n')}
         </div>
@@ -460,6 +460,38 @@ export async function generateSeoPages() {
     areaPageCount++;
   }
   console.log(`Generated ${areaPageCount} research area SEO pages.`);
+
+  // 3. Prerender compact overview + all 27 research-area hub links into dist/index.html so
+  // crawlers (like Googlebot Smartphone) never see an empty "Loading data..." shell while the
+  // multi-megabyte CSRankings CSVs download and parse.
+  if (!isDev) {
+    const indexPath = path.join(outDir, 'index.html');
+    const builtIndex = await fs.readFile(indexPath, 'utf8');
+    const usFiltered = filterByYears(rawData, DEFAULT_START_YEAR, DEFAULT_END_YEAR, 'us', null, null, 'all-union');
+    const usFacultyBySchool = new Map();
+    for (const prof of Object.values(usFiltered.professors)) {
+      usFacultyBySchool.set(prof.affiliation, (usFacultyBySchool.get(prof.affiliation) || 0) + 1);
+    }
+    const topUsSchools = Object.values(usFiltered.schools)
+      .filter(s => s.rank && s.totalAdjusted > 0)
+      .sort((a, b) => a.rank - b.rank)
+      .slice(0, 20);
+    const totalProfs = Object.keys(filtered.professors).length;
+    const totalSchools = schoolPageCount;
+    const prerenderedSchools = `<div class="prerendered-overview">
+      <h2>Top U.S. Computer Science Departments (${DEFAULT_START_YEAR}–${DEFAULT_END_YEAR})</h2>
+      <p>Tracking ${totalProfs.toLocaleString('en-US')} active CS faculty across ${totalSchools.toLocaleString('en-US')} universities worldwide alongside <a href="/csconfs.html">CS conference deadlines</a>, <a href="/grants.html">research awards &amp; grants</a>, <a href="/jobs.html">academic &amp; lab jobs</a>, <a href="/nsf.html">NSF funding</a>, and a <a href="/simulator.html">ranking simulator</a>.</p>
+      <ol class="prerendered-school-list">${topUsSchools.map(s => `<li><strong>#${s.rank} ${escapeHtml(s.name)}</strong> — ${usFacultyBySchool.get(s.name) || 0} faculty, ${s.totalAdjusted.toFixed(1)} adjusted publications</li>`).join('')}</ol>
+    </div>`;
+    const areaHubLinks = Object.values(areaLabels)
+      .map(name => `<a href="/areas/${slugify(name)}/">${escapeHtml(name)}</a>`)
+      .join('');
+    const areasNavHtml = `<nav id="area-hubs-nav" class="area-hubs-nav" aria-label="Browse by CS research area"><span class="area-hubs-label">Research Areas</span><span class="area-hubs-links">${areaHubLinks}</span></nav>`;
+    const enriched = builtIndex
+      .replace('<section id="school-results" class="results-grid"></section>', `<section id="school-results" class="results-grid">${prerenderedSchools}</section>`)
+      .replace('<nav id="area-hubs-nav" class="area-hubs-nav" aria-label="Browse by CS research area"></nav>', areasNavHtml);
+    await fs.writeFile(indexPath, enriched);
+  }
 
   // The Stats page's generated-pages inventory reads these counts.
   await fs.writeFile(path.join(outDir, 'seo-pages.json'), `${JSON.stringify({ schools: schoolPageCount, areas: areaPageCount })}\n`);

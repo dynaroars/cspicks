@@ -195,7 +195,7 @@ test('rendering escapes content, links into Search and Simulator, and shows no C
   assert.ok(!renderJobCard(jobs[0], () => false, NOW).includes('CSRankings'));
   const school = renderSchoolCard(groupBySchool([jobs[0]])[0], () => false, NOW);
   assert.ok(!school.includes('CSRankings'));
-  assert.match(school, /index\.html\?q=Georgia/);
+  assert.match(school, /\/\?q=Georgia/);
   assert.match(school, /simulator\.html\?univ=Georgia/);
   const map = renderStateMap(STATE_TILE_ROWS, { GA: 3 }, 'GA');
   assert.equal((map.match(/<button type="button" class="job-map-tile/g) || []).length, 51);

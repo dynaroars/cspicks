@@ -3186,3 +3186,70 @@ button.opportunity-chip:hover { color: var(--accent-color); border-color: var(--
   text-underline-offset: 2px;
 }
 .filter-rescue-btn:hover, .filter-rescue-btn:focus-visible { opacity: 0.85; }
+
+.prerendered-overview {
+  grid-column: 1 / -1;
+  padding: 0.5rem 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+.prerendered-overview h2 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+.prerendered-overview p {
+  margin-bottom: 0.65rem;
+  color: var(--text-muted);
+}
+.prerendered-overview a {
+  color: var(--accent-color);
+  text-underline-offset: 2px;
+}
+.prerendered-school-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.prerendered-school-list strong {
+  color: var(--text-primary);
+}
+
+.area-hubs-nav {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.area-hubs-nav:empty { display: none; }
+.area-hubs-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.area-hubs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.7rem;
+  overflow-wrap: anywhere;
+}
+.area-hubs-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.area-hubs-links a:hover, .area-hubs-links a:focus-visible {
+  color: var(--accent-color);
+  text-decoration: underline;
+}
+@media (max-width: 560px) {
+  .area-hubs-nav { grid-template-columns: 1fr; }
+}

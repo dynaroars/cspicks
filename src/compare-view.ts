@@ -279,7 +279,7 @@ function nameList(names: string[], emptyText: string) {
   if (!names.length) return `<p class="summary-note">${escapeHtml(emptyText)}</p>`;
   // The query keeps CSRankings' disambiguated name so the link resolves, but
   // the label drops the trailing digits the way every other view does.
-  const link = (name: string) => `<a href="index.html?q=${encodeURIComponent(name)}">${escapeHtml(cleanName(name))}</a>`;
+  const link = (name: string) => `<a href="/?q=${encodeURIComponent(name)}" rel="nofollow">${escapeHtml(cleanName(name))}</a>`;
   const shown = names.slice(0, 12);
   const rest = names.slice(12);
   const shownHtml = shown.map(link).join(', ');
@@ -292,7 +292,7 @@ function schoolList(rows: AreaComparison['bothSchools'], emptyText: string, labe
   const shown = rows.slice(0, 9);
   const html = `<div class="rank-gap-list">${shown.map(row => `
     <div class="rank-gap-item">
-      <strong><a href="index.html?q=${encodeURIComponent(row.name)}" title="${escapeHtml(row.name)}">${escapeHtml(row.name)}</a></strong>
+      <strong><a href="/?q=${encodeURIComponent(row.name)}" rel="nofollow" title="${escapeHtml(row.name)}">${escapeHtml(row.name)}</a></strong>
       <small>${escapeHtml(labelA)}: ${compareNumber(row.creditA)} · ${escapeHtml(labelB)}: ${compareNumber(row.creditB)}</small>
     </div>`).join('')}</div>`;
   return rows.length > shown.length ? `${html}<p class="summary-note">+${rows.length - shown.length} more</p>` : html;

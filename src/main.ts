@@ -493,7 +493,7 @@ function discoveryExampleItems() {
   const discoveryHref = (cardId: string) => {
     const params = filters.toParams();
     params.set('view', 'discoveries');
-    return `index.html?${params.toString()}#${cardId}`;
+    return `/?${params.toString()}#${cardId}`;
   };
   const add = (label: string, cardId: string, title: string) => examples.push({ label, href: discoveryHref(cardId), title });
 
