@@ -247,13 +247,13 @@
       "deferredUntil": null
     },
     "yahoo-frep": {
-      "lastCheckedAt": "2026-11-14T23:00:00Z",
-      "outcome": "verified",
-      "summary": "Official 2019 FREP recipients post still loads and confirms awards through 2019; no later call found; entry stays historical.",
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "blocked",
+      "summary": "HTTP 403 human-verification page on the Yahoo Research Tumblr post.",
       "checkedUrls": [
         "https://yahooresearch.tumblr.com/post/187608558221/congratulations-2019-faculty-and-research"
       ],
-      "deferredUntil": null
+      "deferredUntil": "2027-02-21T23:08:12.000Z"
     },
     "mozilla-technology-fund": {
       "lastCheckedAt": "2026-11-14T23:00:00Z",
@@ -1669,6 +1669,199 @@
         "https://science.osti.gov/Initiatives/QIS"
       ],
       "deferredUntil": "2027-01-18T23:30:00.000Z"
+    },
+    "symantec-norton-fellowship": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://www.nortonlifelock.com/gb/en/careers/graduate-fellowship/"
+      ],
+      "deferredUntil": null
+    },
+    "nsf-robotics-frr": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Proposals accepted anytime confirmed; amount, summary and eligibility updated from NSF 27-501.",
+      "checkedUrls": [
+        "https://www.nsf.gov/funding/opportunities/frr-foundational-research-robotics",
+        "https://www.nsf.gov/funding/opportunities/frr-foundational-research-robotics/nsf27-501/solicitation"
+      ],
+      "deferredUntil": null
+    },
+    "microsoft-dissertation-grant": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://www.microsoft.com/en-us/research/academic-program/dissertation-grant/"
+      ],
+      "deferredUntil": null
+    },
+    "facebook-emerging-scholar-award": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://research.facebook.com/fellows/"
+      ],
+      "deferredUntil": null
+    },
+    "ford-foundation-fellowship": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://www.fordfoundation.org/news-and-stories/stories/winding-down-ford-fellowships-at-the-national-academies/"
+      ],
+      "deferredUntil": null
+    },
+    "adobe-women-in-tech": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://research.adobe.com/"
+      ],
+      "deferredUntil": null
+    },
+    "doe-arpa-e-open": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "OPEN 2027 teaming list (TPL-0000082) found; NOFO only under consideration.",
+      "checkedUrls": [
+        "https://exchange.energy.gov/Default.aspx?Org=ARPA-E"
+      ],
+      "deferredUntil": null
+    },
+    "msr-ada-lovelace-fellowship": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://www.microsoft.com/en-us/research/academic-program/phd-fellowship/past-fellows/"
+      ],
+      "deferredUntil": null
+    },
+    "acm-sigcomm-rising-star": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "July 15 deadline, eligibility and materials confirmed.",
+      "checkedUrls": [
+        "https://www.sigcomm.org/awards",
+        "https://www.sigcomm.org/awards/sigcomm-rising-star-award-nominations"
+      ],
+      "deferredUntil": null
+    },
+    "cci-tech-transfer-support-fund": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://cyberinitiative.org/proposals/ongoing-calls/cci-tech-transfer-support-fund.html"
+      ],
+      "deferredUntil": null
+    },
+    "cci-cyber-as-a-service": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://cyberinitiative.org/proposals/ongoing-calls/cfp-cyber-as-a-service.html"
+      ],
+      "deferredUntil": null
+    },
+    "nasa-space-grant-consortia": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://www.nasa.gov/learning-resources/national-space-grant-college-and-fellowship-project/consortium-directors/"
+      ],
+      "deferredUntil": null
+    },
+    "usda-afri-fase-epscor": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://www.nifa.usda.gov/grants/programs/agriculture-food-research-initiative/afri-fase-epscor-program"
+      ],
+      "deferredUntil": null
+    },
+    "nih-idea-inbre": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://nigms.nih.gov/Research/DRCB/IDeA/Pages/INBRE"
+      ],
+      "deferredUntil": null
+    },
+    "google-faculty-research-awards": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://research.google/programs-and-events/past-programs/faculty-research-awards/"
+      ],
+      "deferredUntil": null
+    },
+    "ieee-john-von-neumann-medal": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Scope on award page; June 15 / July 1 dates on the nomination portal.",
+      "checkedUrls": [
+        "https://corporate-awards.ieee.org/award/ieee-john-von-neumann-medal/",
+        "https://ieee.secure-platform.com/a/page/ieeemedals_recognitions_techfieldawards/ieee_medals"
+      ],
+      "deferredUntil": null
+    },
+    "microsoft-accelerating-foundation-models": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/"
+      ],
+      "deferredUntil": null
+    },
+    "amazon-ai-phd-fellowship": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://www.amazon.science/news/amazon-launches-68-million-ai-phd-fellowship-program"
+      ],
+      "deferredUntil": null
+    },
+    "adobe-global-research-fellowship-historical": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "Official page rechecked; entry unchanged.",
+      "checkedUrls": [
+        "https://research.adobe.com/news/nurturing-the-next-generation-of-computer-scientists-the-adobe-research-fellowship/"
+      ],
+      "deferredUntil": null
+    },
+    "anthropic-claude-scientists-plan": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "verified",
+      "summary": "10,000 seats and pricing confirmed.",
+      "checkedUrls": [
+        "https://www.anthropic.com/news/expanding-support-for-scientists",
+        "https://claude.com/programs/team-plan-for-scientists"
+      ],
+      "deferredUntil": null
+    },
+    "hp-labs-innovation-research-program": {
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
+      "outcome": "blocked",
+      "summary": "web.archive.org connection reset (Chromium) and refused by WebFetch.",
+      "checkedUrls": [
+        "https://web.archive.org/web/20130126171953/http://www.hpl.hp.com/news/2012/jan-mar/pdf/HPL_AR_2011_web.pdf"
+      ],
+      "deferredUntil": "2027-02-21T23:08:12.000Z"
     }
   }
 }
