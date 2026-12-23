@@ -3344,9 +3344,9 @@
     ],
     "year": 2028,
     "description": "ACM Conference on Human Factors in Computing Systems",
-    "link": null,
+    "link": "https://chi2028.acm.org/",
     "seriesLink": "https://chi.acm.org/",
-    "date": null,
+    "date": "May 8-12, 2028",
     "place": "Cape Town, South Africa",
     "abstractDeadline": null,
     "deadline": null,
@@ -45299,10 +45299,10 @@
     "date": "July 13-17, 2027",
     "place": "Xiamen, China",
     "abstractDeadline": null,
-    "deadline": "2026-12-30",
+    "deadline": "2027-01-10",
     "rebuttalDate": "2027-02-26–2027-03-04",
     "notificationDate": "2027-03-24",
-    "note": "Regular paper deadline includes Special Sessions; workshop papers due 2027-04-09. Abstract deadline not listed.",
+    "note": "Regular paper deadline includes Special Sessions; workshop papers due 2027-04-09. Abstract deadline not listed. The site gives no cutoff time for the regular paper deadline.",
     "generalChair": "Nicu Sebe, Rongrong Ji",
     "programChair": "Chia-Wen Lin, Guoying Zhao, Liujuan Cao, William Puech, Tian Gan, Shu Hu, Yue Gao",
     "acceptanceRate": null,
@@ -49310,7 +49310,8 @@
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": true
+    "verified": true,
+    "deadlineTime": "16:59-07:00"
   },
   {
     "name": "ITCS",
@@ -49580,13 +49581,14 @@
     "deadline": "2026-08-20",
     "rebuttalDate": null,
     "notificationDate": "2026-11-23",
-    "note": null,
+    "note": "Initial paper notifications October 29, 2026; final decisions November 23, 2026.",
     "generalChair": null,
     "programChair": null,
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": true
+    "verified": true,
+    "deadlineTime": "AoE"
   },
   {
     "name": "IUI",
@@ -50362,7 +50364,7 @@
     "deadline": "2027-02-25",
     "deadlineTime": "23:59-08:00",
     "rebuttalDate": null,
-    "notificationDate": null,
+    "notificationDate": "2027-06-11",
     "note": null,
     "generalChair": "Jichao Zhao, Gabor Fichtinger, Stamatia (Matina) Giannarou",
     "programChair": null,
@@ -58977,5 +58979,52 @@
       "emsoft"
     ],
     "year": 2027
+  },
+  {
+    "name": "UAI",
+    "venueKeys": [
+      "uai"
+    ],
+    "year": 2027,
+    "description": "Conference on Uncertainty in Artificial Intelligence",
+    "link": "https://www.auai.org/uai2027/",
+    "seriesLink": "https://www.auai.org/",
+    "date": "August 17-19, 2027 (tutorials Aug 16, workshops Aug 20)",
+    "place": "Toronto, Canada",
+    "abstractDeadline": null,
+    "deadline": "2027-02-26",
+    "rebuttalDate": "2027-04-23–2027-05-07",
+    "notificationDate": "2027-06-01",
+    "note": null,
+    "programChair": "Tom Claassen, Jiji Zhang",
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": false,
+    "verified": true,
+    "generalChair": null,
+    "deadlineTime": "AoE"
+  },
+  {
+    "name": "VIS",
+    "venueKeys": [
+      "vis"
+    ],
+    "year": 2027,
+    "description": "IEEE Visualization Conference",
+    "link": "https://ieeevis.org/year/2027/welcome",
+    "seriesLink": "https://ieeevis.org/",
+    "date": "November 7-12, 2027",
+    "place": "Chicago, IL, US",
+    "abstractDeadline": null,
+    "deadline": null,
+    "rebuttalDate": null,
+    "notificationDate": null,
+    "note": "Submission deadlines not yet announced on the official site.",
+    "programChair": null,
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": true,
+    "verified": false,
+    "generalChair": "Khairi Reda, Victor Mateevitsi, Fabio Miranda, Michael Papka, India Gordon"
   }
 ]

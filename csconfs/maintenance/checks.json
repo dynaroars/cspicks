@@ -118,11 +118,10 @@
       "proposals": []
     },
     "ICME": {
-      "lastCheckedAt": "2026-11-21T20:04:39.142Z",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
       "outcome": "complete",
-      "summary": "ICME 2027 re-audited: dates, Xiamen, regular deadline 2026-12-30, notification 2027-03-24 confirmed; added author rebuttal window Feb 26-Mar 4, 2027. Abstract deadline not listed.",
+      "summary": "ICME 2027 important-dates page now lists regular paper deadline Jan 10, 2027 (was 2026-12-30); rebuttal Feb 26-Mar 4 and notification Mar 24 unchanged. No cutoff time stated.",
       "checkedUrls": [
-        "https://2027.ieeeicme.org/",
         "https://2027.ieeeicme.org/about/important-dates"
       ],
       "deferredUntil": null,
@@ -132,9 +131,9 @@
           "year": 2027,
           "sources": [
             {
-              "field": "rebuttalDate",
+              "field": "deadline",
               "url": "https://2027.ieeeicme.org/about/important-dates",
-              "evidence": "Author Rebuttal: Feb 26 – Mar 04, 2027."
+              "evidence": "Regular Paper Submission Deadline: Jan 10, 2027 (including Special Sessions)."
             }
           ]
         }
@@ -170,32 +169,15 @@
       "proposals": []
     },
     "LAK": {
-      "lastCheckedAt": "2026-10-27T20:30:00.000Z",
-      "outcome": "complete",
-      "summary": "LAK27 General Call lists research-track deadline and notification.",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
+      "outcome": "incomplete",
+      "summary": "solaresearch.org returned 403 to the fetcher; stored LAK27 record left unchanged.",
       "checkedUrls": [
-        "https://www.solaresearch.org/events/lak/lak27/",
-        "https://www.solaresearch.org/events/lak/lak27/general-call/"
+        "https://www.solaresearch.org/events/lak/lak27/general-call/",
+        "https://www.solaresearch.org/events/lak/lak27/"
       ],
-      "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            {
-              "field": "deadline",
-              "url": "https://www.solaresearch.org/events/lak/lak27/general-call/",
-              "evidence": "Full/short paper submission deadline 28 Sept 2026 (AoE)."
-            },
-            {
-              "field": "notificationDate",
-              "url": "https://www.solaresearch.org/events/lak/lak27/general-call/",
-              "evidence": "Notification of acceptance 24 Nov 2026."
-            }
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-29T20:10:00.000Z",
+      "proposals": []
     },
     "LICS": {
       "lastCheckedAt": "2026-12-03T20:10:00.000Z",
@@ -335,14 +317,32 @@
       "proposals": []
     },
     "CHI": {
-      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
-      "outcome": "not_found",
-      "summary": "chi.acm.org returned HTTP 403 to the fetcher; CHI 2028 not verifiable this run.",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
+      "outcome": "incomplete",
+      "summary": "chi2028.acm.org states May 8-12, 2028, Cape Town; chairs and deadlines not listed. chi.acm.org returned 403. Added link and date.",
       "checkedUrls": [
+        "https://chi2028.acm.org/",
         "https://chi.acm.org/"
       ],
-      "deferredUntil": "2026-12-20T20:04:57.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-29T20:10:00.000Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2028,
+          "sources": [
+            {
+              "field": "link",
+              "url": "https://chi2028.acm.org/",
+              "evidence": "Official CHI 2028 site."
+            },
+            {
+              "field": "date",
+              "url": "https://chi2028.acm.org/",
+              "evidence": "May 8-12, 2028, Cape Town."
+            }
+          ]
+        }
+      ]
     },
     "CVPR": {
       "lastCheckedAt": "2026-12-12T20:04:39.000Z",
@@ -559,13 +559,13 @@
       "proposals": []
     },
     "FSE": {
-      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
       "outcome": "not_found",
-      "summary": "conf.researchr.org/series/fse lists nothing for FSE 2028 yet; stored estimates remain flagged unverified.",
+      "summary": "conf.researchr.org/series/fse lists nothing for FSE 2028; stored estimates remain flagged unverified.",
       "checkedUrls": [
         "https://conf.researchr.org/series/fse"
       ],
-      "deferredUntil": "2026-12-20T20:04:57.000Z",
+      "deferredUntil": "2027-01-12T20:10:00.000Z",
       "proposals": []
     },
     "ICSE": {
@@ -706,13 +706,14 @@
       "proposals": []
     },
     "ACM ATC": {
-      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
       "outcome": "not_found",
-      "summary": "ATC 2026 site (atc.sigops.org) has no mention of 2027; no change.",
+      "summary": "atc.sigops.org/2026 covers only ATC 2026; no mention of 2027.",
       "checkedUrls": [
+        "https://sigops.org/s/conferences/atc/2026/index.html",
         "https://atc.sigops.org/2026/index.html"
       ],
-      "deferredUntil": "2026-12-20T20:04:57.000Z",
+      "deferredUntil": "2027-01-12T20:10:00.000Z",
       "proposals": []
     },
     "ICRA": {
@@ -748,13 +749,13 @@
       "proposals": []
     },
     "WINE": {
-      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
       "outcome": "not_found",
-      "summary": "wine2026conf.github.io covers only WINE 2026; no 2027 edition announced.",
+      "summary": "wine2026conf.github.io covers only WINE 2026 (Dec 1-4, Hong Kong); no 2027 edition announced.",
       "checkedUrls": [
         "https://wine2026conf.github.io/"
       ],
-      "deferredUntil": "2026-12-20T20:04:57.000Z",
+      "deferredUntil": "2027-01-12T20:10:00.000Z",
       "proposals": []
     },
     "HPDC": {
@@ -841,22 +842,16 @@
       ]
     },
     "MLSys": {
-      "lastCheckedAt": "2026-11-15T20:05:57.000Z",
-      "outcome": "complete",
-      "summary": "MLSys 2027 page lists program chairs Rashmi Vinayak, Bilge Acun, Yawen Wang (Song Han no longer listed); dates, venue, deadlines confirmed.",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
+      "outcome": "incomplete",
+      "summary": "mlsys.org/Conferences/2027 and its CFP page returned only a title to the fetcher; stored record left unchanged, not re-verified.",
       "checkedUrls": [
-        "https://mlsys.org/Conferences/2027"
+        "https://mlsys.org/Conferences/2027",
+        "https://mlsys.org/Conferences/2027/CallForPapers",
+        "https://mlsys.org/"
       ],
-      "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            "https://mlsys.org/Conferences/2027"
-          ]
-        }
-      ]
+      "deferredUntil": "2026-12-29T20:10:00.000Z",
+      "proposals": []
     },
     "FAccT": {
       "lastCheckedAt": "2026-12-19T20:04:26.194Z",
@@ -1367,25 +1362,69 @@
       ]
     },
     "UAI": {
-      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
-      "outcome": "not_found",
-      "summary": "auai.org lists only UAI 2026 (site says details soon); no 2027 edition announced.",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
+      "outcome": "complete",
+      "summary": "UAI 2027 announced: Toronto, Aug 17-19 (tutorials Aug 16, workshops Aug 20); paper deadline 2027-02-26 23:59 AoE, notification 2027-06-01; PCs Tom Claassen, Jiji Zhang. Added edition.",
       "checkedUrls": [
-        "https://www.auai.org/"
+        "https://www.auai.org/",
+        "https://www.auai.org/uai2027/",
+        "https://www.auai.org/uai2027/important_dates",
+        "https://www.auai.org/uai2027/call_for_papers"
       ],
-      "deferredUntil": "2026-12-20T20:04:57.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            {
+              "field": "edition",
+              "url": "https://www.auai.org/uai2027/",
+              "evidence": "43rd UAI, Toronto, Aug 2027."
+            },
+            {
+              "field": "deadline",
+              "url": "https://www.auai.org/uai2027/important_dates",
+              "evidence": "Paper submission deadline Feb 26, 2027, 23:59 AoE."
+            },
+            {
+              "field": "notificationDate",
+              "url": "https://www.auai.org/uai2027/important_dates",
+              "evidence": "Author notification June 1, 2027."
+            },
+            {
+              "field": "programChair",
+              "url": "https://www.auai.org/uai2027/call_for_papers",
+              "evidence": "Program Chairs Tom Claassen and Jiji Zhang."
+            }
+          ]
+        }
+      ]
     },
     "VIS": {
-      "lastCheckedAt": "2026-11-29T20:04:57.000Z",
-      "outcome": "not_found",
-      "summary": "ieeevis.org/year/2027 returned 404 and homepage fetch was empty; no 2027 edition confirmed.",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
+      "outcome": "incomplete",
+      "summary": "IEEE VIS 2027 announced: Chicago, Nov 7-12, 2027, general chairs listed; deadlines not published (paper-guidelines page 404). Added estimated, unverified edition with no dates.",
       "checkedUrls": [
         "https://ieeevis.org/",
-        "https://ieeevis.org/year/2027/welcome"
+        "https://ieeevis.org/year/2027/welcome",
+        "https://ieeevis.org/year/2027/info/call-for-participation/paper-submission-guidelines",
+        "https://ieeevis.org/year/2027/info/papers-sessions"
       ],
-      "deferredUntil": "2026-12-20T20:04:57.000Z",
-      "proposals": []
+      "deferredUntil": "2026-12-29T20:10:00.000Z",
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            {
+              "field": "edition",
+              "url": "https://ieeevis.org/year/2027/welcome",
+              "evidence": "VIS 2027, Nov 7-12, 2027, Chicago, general chairs listed."
+            }
+          ]
+        }
+      ]
     },
     "Middleware": {
       "lastCheckedAt": "2026-12-03T20:10:00.000Z",
@@ -1970,34 +2009,77 @@
       ]
     },
     "ITCS": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
       "outcome": "complete",
-      "summary": "ITCS 2027 site confirms Berkeley, Jan 12-15 2027, abstract Sep 2, paper Sep 4, notification Nov 6 2026. Matches data. No ITCS 2028 info.",
+      "summary": "ITCS 2027 confirmed; abstract Sep 2 and paper Sep 4, 2026 close at 4:59pm PDT; added deadlineTime. No ITCS 2028 info.",
       "checkedUrls": [
         "https://itcs-conf.org/"
       ],
       "deferredUntil": null,
-      "proposals": []
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            {
+              "field": "deadlineTime",
+              "url": "https://itcs-conf.org/",
+              "evidence": "Submission deadline Sep 4, 2026, 4:59pm PDT."
+            }
+          ]
+        }
+      ]
     },
     "IUI": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
-      "outcome": "incomplete",
-      "summary": "IUI 2027 site confirms Helsinki, Feb 8-11 2027, abstract Aug 13, paper Aug 20 2026. Page does not state the paper notification date (data has 2026-11-23); left unchanged.",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
+      "outcome": "complete",
+      "summary": "IUI 2027 CFP: deadlines AoE; initial notifications Oct 29, final decisions Nov 23, 2026 (matches stored). Chairs not stated on page checked.",
       "checkedUrls": [
-        "https://iui.acm.org/2027/"
+        "https://iui.acm.org/2027/",
+        "https://iui.acm.org/2027/call-for-papers/"
       ],
-      "deferredUntil": "2026-11-19T20:10:00.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            {
+              "field": "deadlineTime",
+              "url": "https://iui.acm.org/2027/call-for-papers/",
+              "evidence": "Important Dates (AoE)."
+            },
+            {
+              "field": "note",
+              "url": "https://iui.acm.org/2027/call-for-papers/",
+              "evidence": "Initial Oct 29, final Nov 23, 2026."
+            }
+          ]
+        }
+      ]
     },
     "MICCAI": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
-      "outcome": "incomplete",
-      "summary": "miccai.org home has no MICCAI 2027 details; existing announcement-based record (Auckland) left unchanged, deadline 2027-02-26 not re-confirmed.",
+      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
+      "outcome": "complete",
+      "summary": "MICCAI 2027 important dates: abstract Feb 11, paper Feb 25 2027 23:59 PST (match); decisions EOD June 11, 2027 added. Rebuttal window (May 7-13) is printed with year 2026 on the page, so not recorded.",
       "checkedUrls": [
-        "https://miccai.org/"
+        "https://conferences.miccai.org/2027/en/",
+        "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
       ],
-      "deferredUntil": "2026-11-19T20:10:00.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            {
+              "field": "notificationDate",
+              "url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html",
+              "evidence": "Notification of paper decisions EOD June 11, 2027 PT."
+            }
+          ]
+        }
+      ]
     },
     "MMSys": {
       "lastCheckedAt": "2026-11-12T20:10:00.000Z",
