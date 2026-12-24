@@ -182,7 +182,7 @@
     "internshipsUrl": "https://www.amazon.science/careers?q=&f0=internship&expandedFilters=Job%2520type%2CCountry%2520%2F%2520region%2CJob%2520category%2C",
     "postdocsUrl": "https://www.amazon.science/postdoctoral-science-program",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "apple-mlr",
@@ -247,7 +247,7 @@
     "summary": "Intel’s research organization (computer architecture, AI, security, quantum and neuromorphic computing).",
     "careersUrl": "https://www.intel.com/content/www/us/en/research/overview.html",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "samsung-research-america",
@@ -449,7 +449,7 @@
     "summary": "Security research and engineering firm (program analysis, cryptography, blockchain and AI security).",
     "careersUrl": "https://trailofbits.com/careers/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "two-six-technologies",
@@ -466,7 +466,7 @@
     "summary": "Research and engineering company for national security (cyber, AI/ML, information operations).",
     "careersUrl": "https://twosixtech.com/careers/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "charles-river-analytics",
@@ -484,7 +484,7 @@
     "summary": "Applied AI research company (probabilistic modeling, autonomy, human-machine teaming) funded largely by government research contracts.",
     "careersUrl": "https://cra.com/careers/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "str",
@@ -549,7 +549,7 @@
     "summary": "Nonprofit research institute with long-running computer science, AI, and security laboratories.",
     "careersUrl": "https://www.sri.com/careers/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "draper",
@@ -569,7 +569,7 @@
     "careersUrl": "https://www.draper.com/careers",
     "internshipsUrl": "https://www.draper.com/education-programs/student-opportunities",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "llnl",
@@ -730,7 +730,7 @@
     "summary": "DOE national lab (HPC, AI, data science, computer architecture, cybersecurity).",
     "careersUrl": "https://careers.pnnl.gov/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "brookhaven",
@@ -819,7 +819,7 @@
     "careersUrl": "https://www.nist.gov/careers",
     "internshipsUrl": "https://www.nist.gov/careers/student-opportunities",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "arl",
@@ -909,7 +909,7 @@
     "careersUrl": "https://careers.mitre.org/us/en/recent-graduates",
     "internshipsUrl": "https://careers.mitre.org/us/en/student-programs",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-18"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "cmu-sei",
@@ -982,7 +982,7 @@
     "careersUrl": "https://www.nec-labs.com/careers/",
     "internshipsUrl": "https://www.nec-labs.com/careers/intern-program/",
     "checkedAt": "2026-11-02",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-23"
   },
   {
     "id": "honda-research-institute-usa",
@@ -1008,6 +1008,6 @@
     "careersUrl": "https://usa.honda-ri.com/careers",
     "internshipsUrl": "https://usa.honda-ri.com/intern-positions",
     "checkedAt": "2026-11-02",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-23"
   }
 ]
