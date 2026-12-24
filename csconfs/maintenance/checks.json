@@ -345,43 +345,36 @@
       ]
     },
     "CVPR": {
-      "lastCheckedAt": "2026-12-12T20:04:39.000Z",
-      "outcome": "complete",
-      "summary": "CFP page confirms 2027 deadlines (AoE); added deadlineTime AoE. Home page says June 20-24 but record says June 20-25: unresolved. No 2028 page.",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
+      "outcome": "incomplete",
+      "summary": "CVF conference list adds K. M. Lee (general) and R. Singh, D. Fouhey (program) for CVPR 2028; 2029 matches. No 2028/2029 dates or deadlines.",
       "checkedUrls": [
+        "https://www.thecvf.com/?page_id=100",
         "https://cvpr.thecvf.com/",
-        "https://cvpr.thecvf.com/Conferences/2027/CallForPapers",
         "https://cvpr.thecvf.com/Conferences/2028"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2026-12-31T20:08:16.983Z",
       "proposals": [
         {
           "action": "update",
-          "year": 2027,
+          "year": 2028,
           "sources": [
-            "https://cvpr.thecvf.com/Conferences/2027/CallForPapers"
+            "https://www.thecvf.com/?page_id=100"
           ]
         }
       ]
     },
     "EuroSys": {
-      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
-      "outcome": "incomplete",
-      "summary": "EuroSys 2027 page states Apr 19-22 2027 in Rabat (record said 19-23; corrected) and fall deadlines Sep 17/24 2026 AoE. No EuroSys 2028 announcement on eurosys.org.",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
+      "outcome": "not_found",
+      "summary": "eurosys.org lists only EuroSys 2027; 2027 CFP deadlines match stored data. No 2028 announcement (2028.eurosys.org unreachable).",
       "checkedUrls": [
-        "https://2027.eurosys.org/",
-        "https://www.eurosys.org/"
+        "https://www.eurosys.org/",
+        "https://2027.eurosys.org/cfp.html",
+        "https://2028.eurosys.org/"
       ],
-      "deferredUntil": "2026-12-22T20:05:00.000Z",
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            "https://2027.eurosys.org/"
-          ]
-        }
-      ]
+      "deferredUntil": "2027-01-14T20:08:16.983Z",
+      "proposals": []
     },
     "FAST": {
       "lastCheckedAt": "2026-12-19T20:04:26.194Z",
@@ -394,13 +387,14 @@
       "proposals": []
     },
     "ICML": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
       "outcome": "not_found",
-      "summary": "icml.cc has no ICML 2028 information; ICML 2027 data already matches the official page.",
+      "summary": "icml.cc has no ICML 2028 information (Conferences/2028 is 404).",
       "checkedUrls": [
-        "https://icml.cc/"
+        "https://icml.cc/",
+        "https://icml.cc/Conferences/2028"
       ],
-      "deferredUntil": "2026-12-22T20:04:58.806Z",
+      "deferredUntil": "2027-01-14T20:08:16.983Z",
       "proposals": []
     },
     "IJCAI": {
@@ -415,14 +409,14 @@
       "proposals": []
     },
     "ISSTA": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
       "outcome": "not_found",
-      "summary": "conf.researchr.org/home/issta-2028 returns 404; issta.org lists Shanghai and chairs only, no dates or deadlines.",
+      "summary": "issta.org lists 2028 Shanghai and chairs (matches stored data), no dates or deadlines; researchr issta-2028 is 404.",
       "checkedUrls": [
-        "https://conf.researchr.org/home/issta-2028",
-        "https://www.issta.org/"
+        "https://www.issta.org/",
+        "https://conf.researchr.org/home/issta-2028"
       ],
-      "deferredUntil": "2026-12-22T20:04:58.806Z",
+      "deferredUntil": "2027-01-14T20:08:16.983Z",
       "proposals": []
     },
     "NeurIPS": {
@@ -436,14 +430,27 @@
       "proposals": []
     },
     "SIGMOD": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
-      "outcome": "not_found",
-      "summary": "sigmod.org lists SIGMOD/PODS 2027 as next; no 2028 information.",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
+      "outcome": "complete",
+      "summary": "SIGMOD 2028 site is live (Seoul, June 17-23 2028): added all four research rounds (AoE) and general/program chairs; replaced the placeholder. Home and organizer pages confirm round 1 dates; full round table read from the Important Dates and call pages (bot check blocked curl/Chromium there, WebFetch returned them).",
       "checkedUrls": [
-        "https://sigmod.org/"
+        "https://2028.sigmod.org/",
+        "https://2028.sigmod.org/calls/dates/",
+        "https://2028.sigmod.org/calls/sigmod-research/",
+        "https://2028.sigmod.org/org/conference/"
       ],
-      "deferredUntil": "2026-12-22T20:04:58.806Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2028,
+          "sources": [
+            "https://2028.sigmod.org/",
+            "https://2028.sigmod.org/calls/dates/",
+            "https://2028.sigmod.org/org/conference/"
+          ]
+        }
+      ]
     },
     "SOSP": {
       "lastCheckedAt": "2026-12-06T20:05:41.000Z",
@@ -495,35 +502,26 @@
       "proposals": []
     },
     "USENIX Security": {
-      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
-      "outcome": "incomplete",
-      "summary": "USENIX Security '27 CFP confirms both cycles (Aug 25 2026 / Jan 26 2027 AoE, rebuttal and notification dates) matching data; the '28 page is an empty stub with no dates or deadlines.",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
+      "outcome": "not_found",
+      "summary": "The USENIX Security '28 page is still an empty stub (call-for-papers is 404).",
       "checkedUrls": [
-        "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
-        "https://www.usenix.org/conference/usenixsecurity28"
+        "https://www.usenix.org/conference/usenixsecurity28",
+        "https://www.usenix.org/conference/usenixsecurity28/call-for-papers"
       ],
-      "deferredUntil": "2026-12-22T20:05:00.000Z",
+      "deferredUntil": "2027-01-14T20:08:16.983Z",
       "proposals": []
     },
     "ASE": {
-      "lastCheckedAt": "2026-11-22T20:05:09.000Z",
-      "outcome": "incomplete",
-      "summary": "ASE 2027 confirms El Paso Oct 24-28, paper submission Mar 10, notifications, chairs. Abstract deadline and timezone not stated.",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
+      "outcome": "complete",
+      "summary": "ASE 2027 research track page confirms abstract Mar 4 and paper Mar 10 2027 AoE, author response and notification dates; stored data matches.",
       "checkedUrls": [
         "https://conf.researchr.org/home/ase-2027",
-        "https://conf.researchr.org/committee/ase-2027/ase-2027-organizing-committee"
+        "https://conf.researchr.org/track/ase-2027/ase-2027-research-track"
       ],
-      "deferredUntil": "2026-11-29T20:05:09.000Z",
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            "https://conf.researchr.org/home/ase-2027",
-            "https://conf.researchr.org/committee/ase-2027/ase-2027-organizing-committee"
-          ]
-        }
-      ]
+      "deferredUntil": null,
+      "proposals": []
     },
     "ICWSM": {
       "lastCheckedAt": "2026-12-10T20:04:18.000Z",
@@ -569,51 +567,60 @@
       "proposals": []
     },
     "ICSE": {
-      "lastCheckedAt": "2026-12-15T20:05:00.000Z",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
       "outcome": "incomplete",
-      "summary": "ICSE 2028 edition site confirms Apr 29-May 7 2028 (main May 3-5), Hilton Waikoloa Village, Hawaii; no research-track deadlines or chairs published. Record link now points to the edition site. ICSE 2029 not re-checked.",
+      "summary": "ICSE 2028 research track now publishes abstract Jun 23 / paper Jun 30 2027 AoE, author response, notification Oct 22 (record said Oct 20) and program chairs; marked verified. No ICSE 2029 edition site (researchr 404).",
       "checkedUrls": [
-        "https://conf.researchr.org/home/icse-2028"
+        "https://conf.researchr.org/track/icse-2028/icse-2028-papers",
+        "https://conf.researchr.org/committee/icse-2028/icse-2028-organizing-committee",
+        "https://conf.researchr.org/home/icse-2029",
+        "https://www.icse-conferences.org/"
       ],
-      "deferredUntil": "2026-12-22T20:05:00.000Z",
+      "deferredUntil": "2026-12-31T20:08:16.983Z",
       "proposals": [
         {
           "action": "update",
           "year": 2028,
           "sources": [
-            "https://conf.researchr.org/home/icse-2028"
+            "https://conf.researchr.org/track/icse-2028/icse-2028-papers",
+            "https://conf.researchr.org/committee/icse-2028/icse-2028-organizing-committee"
           ]
         }
       ]
     },
     "NDSS": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
       "outcome": "not_found",
-      "summary": "ndss-symposium.org has no NDSS 2028 information; 2027 (Seoul, Mar 22-26) matches stored data.",
+      "summary": "ndss-symposium.org has no NDSS 2028 information (ndss2028/ is 404).",
       "checkedUrls": [
-        "https://www.ndss-symposium.org/"
+        "https://www.ndss-symposium.org/",
+        "https://www.ndss-symposium.org/ndss2028/"
       ],
-      "deferredUntil": "2026-12-22T20:04:58.806Z",
+      "deferredUntil": "2027-01-14T20:08:16.983Z",
       "proposals": []
     },
     "PLDI": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
       "outcome": "not_found",
-      "summary": "sigplan.org PLDI page lists no PLDI 2028 details.",
+      "summary": "No PLDI 2028 site or details: sigplan.org lists none, researchr pldi-2028 is 404, pldi28.sigplan.org unreachable. Stored 2028 dates stay estimated.",
       "checkedUrls": [
-        "https://sigplan.org/Conferences/PLDI/"
+        "https://sigplan.org/Conferences/PLDI/",
+        "https://conf.researchr.org/series/pldi",
+        "https://conf.researchr.org/home/pldi-2028"
       ],
-      "deferredUntil": "2026-12-22T20:04:58.806Z",
+      "deferredUntil": "2027-01-14T20:08:16.983Z",
       "proposals": []
     },
     "POPL": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
       "outcome": "not_found",
-      "summary": "sigplan.org POPL page lists no POPL 2028 details.",
+      "summary": "No POPL 2028 site or details: sigplan.org lists none, researchr POPL-2028 is 404, popl28.sigplan.org unreachable. Stored 2028 dates stay estimated.",
       "checkedUrls": [
-        "https://sigplan.org/Conferences/POPL/"
+        "https://sigplan.org/Conferences/POPL/",
+        "https://conf.researchr.org/series/POPL",
+        "https://conf.researchr.org/home/POPL-2028"
       ],
-      "deferredUntil": "2026-12-22T20:04:58.806Z",
+      "deferredUntil": "2027-01-14T20:08:16.983Z",
       "proposals": []
     },
     "PODC": {
@@ -696,13 +703,14 @@
       "proposals": []
     },
     "WWW": {
-      "lastCheckedAt": "2026-12-01T20:04:58.806Z",
+      "lastCheckedAt": "2026-12-24T20:08:16.983Z",
       "outcome": "not_found",
-      "summary": "thewebconf.org lists 2028 Edmonton with date TBD; no deadlines or chairs.",
+      "summary": "thewebconf.org still lists 2028 Edmonton with date TBD; no deadlines or chairs.",
       "checkedUrls": [
-        "https://thewebconf.org/"
+        "https://thewebconf.org/",
+        "https://www2028.thewebconf.org/"
       ],
-      "deferredUntil": "2026-12-22T20:04:58.806Z",
+      "deferredUntil": "2027-01-14T20:08:16.983Z",
       "proposals": []
     },
     "ACM ATC": {
