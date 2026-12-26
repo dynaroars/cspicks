@@ -1001,7 +1001,7 @@
     "department": "Department of Computer Science (Faculty 100)",
     "title": "Tenured/Tenure-Track Assistant or Associate Professor in Quantum Computer Science",
     "track": "tenure-track",
-    "level": "assistant",
+    "level": "open",
     "areas": [
       "crypt",
       "act",
@@ -4067,7 +4067,7 @@
     "department": "Luddy School of Informatics, Computing, and Engineering, Department of Intelligent Systems Design",
     "title": "Multiple Tenured Associate or Full Professors in Microelectronics, Circuits, and Systems Design",
     "track": "tenure-track",
-    "level": "associate",
+    "level": "open",
     "areas": [
       "arch"
     ],
@@ -23993,7 +23993,8 @@
     "country": "US",
     "rolling": true,
     "reviewBegins": "2027-01-04",
-    "visaSponsorship": "not-stated"
+    "visaSponsorship": "not-stated",
+    "startDate": "2027-08-23"
   },
   {
     "id": "smu-ece-quantum-assistant-2027",
@@ -24049,7 +24050,13 @@
     "title": "Assistant/Associate/Full Professor of Electrical Engineering",
     "track": "tenure-track",
     "level": "open",
-    "areas": [],
+    "areas": [
+      "ai",
+      "mlmining",
+      "bed",
+      "comm",
+      "sec"
+    ],
     "state": "IL",
     "city": "Normal",
     "deadline": null,
@@ -24125,7 +24132,7 @@
     "city": "Tampa",
     "deadline": "2026-12-15",
     "url": "https://jobs.usf.edu/hcmUI/CandidateExperience/en/sites/USF/job/44550",
-    "summary": "Endowed tenured appointment at associate or full professor level at the intersection of AI and cybersecurity.",
+    "summary": "Endowed tenured appointment at associate or full professor level at the intersection of AI and cybersecurity. Full consideration by December 15, 2026, with review until filled; the portal lists an apply-before date of January 31, 2027.",
     "source": "crawl",
     "verified": true,
     "lastSeenAt": "2026-12-25",
@@ -24205,7 +24212,7 @@
     "id": "cuny-medicine-ai-biomedical-analytics-assistant-2026",
     "school": "CUNY",
     "department": "Molecular, Cellular & Biomedical Sciences, CUNY School of Medicine",
-    "title": "Artificial Intelligence / Biomedical Analytics - Medical Assistant Professor",
+    "title": "Artificial Intelligence/ Biomedical Analytics - Med Asst Professor Basic",
     "track": "tenure-track",
     "level": "assistant",
     "areas": [
@@ -24266,7 +24273,8 @@
     "verified": true,
     "lastSeenAt": "2026-12-25",
     "addedAt": "2026-12-25",
-    "country": "US"
+    "country": "US",
+    "rolling": true
   },
   {
     "id": "cmu-astrophysics-ml-assistant-2027",
@@ -24288,7 +24296,9 @@
     "verified": true,
     "lastSeenAt": "2026-12-25",
     "addedAt": "2026-12-25",
-    "country": "US"
+    "country": "US",
+    "rolling": true,
+    "reviewBegins": "2026-11-08"
   },
   {
     "id": "iu-ai-industrial-experiments-2026",
@@ -24379,26 +24389,40 @@
     "lastSeenAt": "2026-12-25",
     "addedAt": "2026-12-25",
     "country": "US",
-    "startDate": "2027"
+    "startDate": "2027-09",
+    "rolling": true,
+    "reviewBegins": "2027-01-04"
   },
   {
     "id": "nyu-tandon-cse-industry-faculty-2027",
     "school": "New York University",
     "department": "Computer Science and Engineering, Tandon School of Engineering",
-    "title": "Industry Assistant/Associate Professor (Contract Faculty), Computer Science & Engineering",
+    "title": "Contract Faculty, Department of Computer Science & Engineering",
     "track": "teaching",
     "level": "open",
-    "areas": [],
+    "areas": [
+      "act",
+      "soft",
+      "ai",
+      "mlmining",
+      "mod",
+      "ops",
+      "sec"
+    ],
     "state": "NY",
     "city": "Brooklyn",
     "deadline": null,
     "url": "https://apply.interfolio.com/196221",
-    "summary": "Full-time, renewable non-tenure-track instructional faculty positions in computer science.",
+    "summary": "Full-time, renewable non-tenure-track instructional positions in computer science at the Industry Assistant or Industry Associate Professor level.",
     "source": "crawl",
     "verified": true,
     "lastSeenAt": "2026-12-25",
     "addedAt": "2026-12-25",
-    "country": "US"
+    "country": "US",
+    "anyArea": true,
+    "rolling": true,
+    "reviewBegins": "2026-12-01",
+    "startDate": "2027-09"
   },
   {
     "id": "nyu-courant-cs-visiting-asst-assoc-2027",
@@ -24418,7 +24442,8 @@
     "lastSeenAt": "2026-12-25",
     "addedAt": "2026-12-25",
     "country": "US",
-    "rolling": true
+    "rolling": true,
+    "startDate": "2027-09"
   },
   {
     "id": "purdue-agri-computational-modeling-asst-2026",
@@ -24427,7 +24452,12 @@
     "title": "Assistant Professor of Computational Agricultural and Natural Systems Modeling",
     "track": "tenure-track",
     "level": "assistant",
-    "areas": [],
+    "areas": [
+      "ai",
+      "mlmining",
+      "bio",
+      "hpc"
+    ],
     "state": "IN",
     "city": "West Lafayette",
     "deadline": null,
@@ -24550,7 +24580,6 @@
     "lastSeenAt": "2026-12-25",
     "addedAt": "2026-12-25",
     "country": "US",
-    "rolling": true,
     "postedDate": "2026-12-04"
   },
   {
@@ -24584,7 +24613,14 @@
     "track": "tenure-track",
     "level": "open",
     "areas": [
-      "sec"
+      "sec",
+      "arch",
+      "bed",
+      "ops",
+      "mod",
+      "comm",
+      "crypt",
+      "ai"
     ],
     "state": "MD",
     "city": "Annapolis",
@@ -24608,7 +24644,10 @@
     "title": "Assistant Professor (Electrical and Computer Engineering)",
     "track": "tenure-track",
     "level": "assistant",
-    "areas": [],
+    "areas": [
+      "ai",
+      "mlmining"
+    ],
     "state": "MD",
     "city": "Annapolis",
     "deadline": null,
@@ -24632,7 +24671,10 @@
     "track": "tenure-track",
     "level": "assistant",
     "areas": [
-      "robotics"
+      "robotics",
+      "vision",
+      "mlmining",
+      "ai"
     ],
     "state": "MD",
     "city": "Annapolis",
