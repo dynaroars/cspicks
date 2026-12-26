@@ -28440,20 +28440,20 @@
     ],
     "year": 2027,
     "description": "ACM International Joint Conference on Pervasive and Ubiquitous Computing and International Symposium on Wearable Computers",
-    "link": null,
-    "seriesLink": null,
+    "link": "https://www.ubicomp.org/ubicomp-iswc-2027/",
+    "seriesLink": "https://www.ubicomp.org/",
     "date": "October 3-7, 2027",
     "place": "Seoul, South Korea",
     "abstractDeadline": null,
     "deadline": null,
     "rebuttalDate": null,
     "notificationDate": null,
-    "programChair": null,
+    "programChair": "Youngki Lee (Seoul National University), Alex Mariakakis (University of Toronto), Sang Ho Yoon (KAIST)",
     "acceptanceRate": null,
     "submissions": null,
     "estimated": true,
     "verified": false,
-    "generalChair": null
+    "generalChair": "Eun Kyoung Choe (University of Maryland), Uichin Lee (KAIST), Youngtae Noh (Hanyang University)"
   },
   {
     "name": "UbiComp / ISWC",
@@ -35070,6 +35070,29 @@
     "estimated": false,
     "verified": true,
     "generalChair": null
+  },
+  {
+    "name": "ASIACRYPT",
+    "venueKeys": [
+      "asiacrypt"
+    ],
+    "year": 2027,
+    "description": "International Conference on the Theory and Application of Cryptology and Information Security",
+    "link": null,
+    "seriesLink": "https://iacr.org/meetings/asiacrypt/",
+    "date": "December 13-17, 2027",
+    "place": "Nagoya, Japan",
+    "abstractDeadline": null,
+    "deadline": null,
+    "rebuttalDate": null,
+    "notificationDate": null,
+    "note": "Dates and place from the IACR events calendar; submission timeline not yet announced.",
+    "generalChair": null,
+    "programChair": null,
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": true,
+    "verified": false
   },
   {
     "name": "ASIACRYPT",
@@ -44250,12 +44273,12 @@
     "deadlineTime": "AoE",
     "rebuttalDate": null,
     "notificationDate": "2027-04-18",
-    "programChair": null,
+    "programChair": "Elena Ferrari (University of Insubria), Xingliang Yuan (University of Melbourne)",
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": null
+    "generalChair": "Carsten Rudolph (Monash University), Surya Nepal (CSIRO)"
   },
   {
     "name": "ICDCS",
@@ -48502,8 +48525,8 @@
     "seriesLink": "https://www.ismar.net/",
     "date": "October 11-15, 2027",
     "place": "Kobe, Japan",
-    "abstractDeadline": null,
-    "deadline": null,
+    "abstractDeadline": "2027-03-08",
+    "deadline": "2027-03-15",
     "rebuttalDate": null,
     "notificationDate": null,
     "programChair": null,
@@ -48511,7 +48534,9 @@
     "submissions": null,
     "estimated": true,
     "verified": false,
-    "generalChair": null
+    "generalChair": null,
+    "deadlineTime": "AoE",
+    "note": "The CFP marks both deadlines as tentative."
   },
   {
     "name": "ISMAR",

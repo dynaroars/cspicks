@@ -191,9 +191,9 @@
       "proposals": []
     },
     "MobiSys": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "complete",
-      "summary": "MobiSys 2027 page confirms Ho Chi Minh City Jun 21-25 2027, abstract Nov 27, paper Dec 4 2026, notification Mar 6 2027. Matches data.",
+      "summary": "2027 page confirms Ho Chi Minh City, Jun 21-25, abstract Nov 27, paper Dec 4, decision Mar 6 2027. Matches data.",
       "checkedUrls": [
         "https://www.sigmobile.org/mobisys/2027/"
       ],
@@ -683,13 +683,14 @@
       "proposals": []
     },
     "ESOP": {
-      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "incomplete",
-      "summary": "ETAPS 2028 page: Apr 2-7, 2028, Karlsruhe; ESOP is a constituent but no ESOP deadlines/chairs on page.",
+      "summary": "ETAPS 2028: Apr 2-7, Karlsruhe; ESOP series page lists Ugo Dal Lago as PC chair 2028; no 2028 ESOP page or deadlines.",
       "checkedUrls": [
-        "https://etaps.org/2028/"
+        "https://etaps.org/2028/",
+        "https://etaps.org/about/esop/"
       ],
-      "deferredUntil": "2026-12-24T20:04:44.585Z",
+      "deferredUntil": "2027-01-02T20:11:21.000Z",
       "proposals": []
     },
     "TACAS": {
@@ -883,52 +884,45 @@
       "proposals": []
     },
     "ACSAC": {
-      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "incomplete",
-      "summary": "ACSAC home page announces ACSAC 43: Dec 6-10, 2027, Los Angeles; no deadlines yet. Added estimated/unverified 2027 record.",
+      "summary": "Home page still announces Dec 6-10, 2027, Los Angeles; no 2027 submission deadlines.",
       "checkedUrls": [
-        "https://www.acsac.org/",
-        "https://www.acsac.org/2027/"
+        "https://www.acsac.org/"
       ],
-      "deferredUntil": "2026-12-24T20:04:44.585Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://www.acsac.org/"
-          ]
-        }
-      ]
+      "deferredUntil": "2027-01-02T20:11:21.000Z",
+      "proposals": []
     },
     "AIED": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
-      "outcome": "complete",
-      "summary": "AIED 2027 site: Adelaide, July 18-23 2027; main-track abstracts Jan 22 and full papers Feb 1 2027 (AoE). Notification not stated.",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
+      "outcome": "incomplete",
+      "summary": "aied-conference.org was unreachable (connection reset / HTTP 503); stored 2027 dates not re-verified.",
       "checkedUrls": [
-        "https://www.aied-conference.org/2027",
         "https://www.aied-conference.org/2027/important-dates"
       ],
-      "deferredUntil": null,
+      "deferredUntil": "2027-01-02T20:11:21.000Z",
+      "proposals": []
+    },
+    "ASIACRYPT": {
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
+      "outcome": "incomplete",
+      "summary": "IACR events calendar: Asiacrypt 2027, Dec 13-17, Nagoya. Edition site asiacrypt.iacr.org/2027 returns 404; no deadlines yet.",
+      "checkedUrls": [
+        "https://iacr.org/events/",
+        "https://iacr.org/meetings/asiacrypt/",
+        "https://asiacrypt.iacr.org/2027/"
+      ],
+      "deferredUntil": "2027-01-02T20:11:21.000Z",
       "proposals": [
         {
           "action": "add",
           "year": 2027,
           "sources": [
-            "https://www.aied-conference.org/2027/important-dates"
+            "https://iacr.org/events/",
+            "https://iacr.org/meetings/asiacrypt/"
           ]
         }
       ]
-    },
-    "ASIACRYPT": {
-      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
-      "outcome": "not_found",
-      "summary": "asiacrypt.iacr.org/2027/ returns 404; no 2027 edition announced on checked page.",
-      "checkedUrls": [
-        "https://asiacrypt.iacr.org/2027/"
-      ],
-      "deferredUntil": "2026-12-24T20:10:00.000Z",
-      "proposals": []
     },
     "ASSETS": {
       "lastCheckedAt": "2026-12-17T20:04:44.585Z",
@@ -1113,13 +1107,14 @@
       "proposals": []
     },
     "GD": {
-      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "incomplete",
-      "summary": "GD 2027 page confirms Sep 15-17, 2027, Budapest (PhD school Sep 13-14); no deadlines, notification or chairs yet.",
+      "summary": "GD 2027 site: Sep 15-17, Budapest; no deadlines or chairs.",
       "checkedUrls": [
-        "https://graphdrawing.github.io/gd2027/"
+        "https://graphdrawing.github.io/gd2027/",
+        "https://graphdrawing.github.io/gd2027/pages/phdschool"
       ],
-      "deferredUntil": "2026-12-24T20:04:44.585Z",
+      "deferredUntil": "2027-01-02T20:11:21.000Z",
       "proposals": []
     },
     "ICCAD": {
@@ -1134,12 +1129,12 @@
       "proposals": []
     },
     "ICDCS": {
-      "lastCheckedAt": "2026-11-24T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "complete",
-      "summary": "ICDCS 2027 CFP: abstract Jan 6, paper Jan 13, acceptance Apr 18 2027 (AoE).",
+      "summary": "CFP matches stored dates (abstract Jan 6, paper Jan 13, acceptance Apr 18 2027, AoE); added general and PC chairs.",
       "checkedUrls": [
-        "https://icdcs2027.icdcs.org/",
-        "https://icdcs2027.icdcs.org/call-for-research-papers/"
+        "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
+        "https://icdcs2027.icdcs.org/organizers/organizing-committee/"
       ],
       "deferredUntil": null,
       "proposals": [
@@ -1147,7 +1142,7 @@
           "action": "update",
           "year": 2027,
           "sources": [
-            "https://icdcs2027.icdcs.org/call-for-research-papers/"
+            "https://icdcs2027.icdcs.org/organizers/organizing-committee/"
           ]
         }
       ]
@@ -1234,19 +1229,20 @@
       "proposals": []
     },
     "ISMAR": {
-      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "incomplete",
-      "summary": "ISMAR 2027 page: Oct 11-15, 2027, Kobe, Japan; paper deadlines TBA; no chairs named.",
+      "summary": "CFP lists tentative abstract Mar 8 and paper Mar 15 2027 (AoE); kept estimated/unverified. No notification date or general/program chairs.",
       "checkedUrls": [
-        "https://www.ieeeismar.net/2027/"
+        "https://www.ieeeismar.net/2027/",
+        "https://www.ieeeismar.net/2027/call-for-papers/"
       ],
-      "deferredUntil": "2026-12-24T20:04:44.585Z",
+      "deferredUntil": "2027-01-02T20:11:21.000Z",
       "proposals": [
         {
           "action": "update",
           "year": 2027,
           "sources": [
-            "https://www.ieeeismar.net/2027/"
+            "https://www.ieeeismar.net/2027/call-for-papers/"
           ]
         }
       ]
@@ -1548,14 +1544,24 @@
       "proposals": []
     },
     "UbiComp / ISWC": {
-      "lastCheckedAt": "2026-12-17T20:04:44.585Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "incomplete",
-      "summary": "ubicomp.org confirms Oct 3-7, 2027, Seoul; no submission deadlines or chairs on the page.",
+      "summary": "2027 site confirms Oct 3-7, Seoul; committee page names general and program chairs; no submission deadlines.",
       "checkedUrls": [
-        "https://www.ubicomp.org/"
+        "https://www.ubicomp.org/ubicomp-iswc-2027/",
+        "https://www.ubicomp.org/ubicomp-iswc-2027/organizing-committee-2/"
       ],
-      "deferredUntil": "2026-12-24T20:04:44.585Z",
-      "proposals": []
+      "deferredUntil": "2027-01-02T20:11:21.000Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://www.ubicomp.org/ubicomp-iswc-2027/",
+            "https://www.ubicomp.org/ubicomp-iswc-2027/organizing-committee-2/"
+          ]
+        }
+      ]
     },
     "SAT": {
       "lastCheckedAt": "2026-12-12T20:04:39.000Z",
@@ -1589,13 +1595,14 @@
       "proposals": []
     },
     "PPSN": {
-      "lastCheckedAt": "2026-12-03T20:10:00.000Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "not_found",
-      "summary": "ppsn-conference.org not resolvable from the session network; next edition unverified.",
+      "summary": "ppsn-conference.org does not resolve; no official page found announcing a PPSN 2028 host or dates.",
       "checkedUrls": [
-        "https://ppsn-conference.org/"
+        "https://ppsn-conference.org/",
+        "https://ppsn2026.disi.unitn.it/"
       ],
-      "deferredUntil": "2026-12-24T20:10:00.000Z",
+      "deferredUntil": "2027-01-16T20:11:21.000Z",
       "proposals": []
     },
     "AAMAS": {
@@ -2090,33 +2097,24 @@
       ]
     },
     "MMSys": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "complete",
-      "summary": "MMSys 2027 deadlines page confirms Ghent Mar 30-Apr 2 2027; round 2 registration/paper Nov 19, notification Dec 22 2026. Matches data.",
+      "summary": "Deadlines page confirms Ghent, Mar 30-Apr 2 2027; round 2 paper Nov 19, notification Dec 22 2026. Matches data.",
       "checkedUrls": [
-        "https://2027.acmmmsys.org/",
         "https://2027.acmmmsys.org/deadlines.html"
       ],
       "deferredUntil": null,
       "proposals": []
     },
     "MobiCom": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
+      "lastCheckedAt": "2026-12-26T20:11:21.000Z",
       "outcome": "complete",
-      "summary": "MobiCom 2027 page confirms Athens, Greece, Oct 18-22 2027; summer cycle abstract Aug 26, paper Sep 2, notification Nov 19 2026; winter cycle TBD. Filled missing place.",
+      "summary": "2027 home page confirms Athens, Oct 18-22; summer-round dates match; winter round still TBD.",
       "checkedUrls": [
         "https://www.sigmobile.org/mobicom/2027/"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            "https://www.sigmobile.org/mobicom/2027/"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "NAACL": {
       "lastCheckedAt": "2026-11-12T20:10:00.000Z",
