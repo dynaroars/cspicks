@@ -2741,14 +2741,15 @@
       "PhD Students"
     ],
     "whoFor": "University researchers, research laboratories, and industry teams proposing revolutionary information-science ideas not covered by ongoing IPTO programs",
-    "deadline": "Abstract (required): rolling until June 22, 2027 at 2:00 PM ET; full proposals by invitation only, due date given in the invitation (BAA HR001126S0011, replaces the closed I2O BAA HR001126S0001)",
+    "deadline": "Abstract (required): rolling until June 22, 2027 at 2:00 PM ET; full proposals by invitation only, due date given in the invitation (BAA HR001126S0011, Amendment 03; replaces the closed I2O BAA HR001126S0001)",
     "deadlineMonth": 0,
     "amount": "Not specified; multiple awards anticipated (procurement contracts, grants, cooperative agreements, OTs)",
     "summary": "DARPA IPTO's office-wide BAA seeks revolutionary research outside ongoing IPTO programs, centered on AI innovation and execution, inherently secure and private systems, and resilient megasystems; formal methods are DARPA's preferred route to resilient software. Evolutionary improvements are excluded.",
     "eligibility": [
       "All responsible sources may propose, including U.S. and non-U.S. organizations, subject to nondisclosure, security and export-control rules",
       "Abstract required (IPTO template, with SAM.gov UEI); full proposals by invitation only",
-      "Proposals must offer revolutionary advances; work already completed or already funded is excluded"
+      "Proposals must offer revolutionary advances; work already completed or already funded is excluded",
+      "If selected, non-U.S. citizens and U.S. permanent residents working on the program (including the PI and students) must register with DARPA for screening (Amendment 03)"
     ],
     "topics": [
       "AI/ML",
@@ -2768,7 +2769,7 @@
         "note": "Rolling; final date abstracts are accepted"
       }
     ],
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-26"
   },
   {
     "id": "darpa-disruptioneering",
@@ -2814,7 +2815,7 @@
       "PhD Students"
     ],
     "whoFor": "Researchers proposing revolutionary materials, devices, hardware, tools, and new computing/sensing modalities not covered by existing MXO programs",
-    "deadline": "Abstracts (required) accepted on a rolling basis until April 23, 2027 at 4:00 PM ET; full proposals by invitation only, rolling until the June 4, 2027 4:00 PM ET closing date (DARPA-PS-26-115, MXO Office-wide Innovative Solutions Opening, as amended September 18, 2026)",
+    "deadline": "Abstracts (required) accepted on a rolling basis until April 23, 2027 at 4:00 PM ET; full proposals by invitation only, rolling until the June 4, 2027 4:00 PM ET closing date (DARPA-PS-26-115, MXO Office-wide Innovative Solutions Opening, Amendment 02, November 17, 2026)",
     "deadlineMonth": 4,
     "amount": "Not specified; multiple awards anticipated as Other Transaction (OT) or Experimental Transaction agreements",
     "summary": "DARPA's Multi X Office (successor to MTO) solicits revolutionary research outside its current programs in three thrusts: beyond-CMOS materials and components, tools and processes for domestic development and supply chains, and new modalities (including hybrid electronic/non-electronic approaches) for sensing, computing, and communication. Evolutionary improvements are excluded.",
@@ -2846,7 +2847,7 @@
         "note": "By invitation only"
       }
     ],
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-26"
   },
   {
     "id": "darpa-nsf-ai-forge",
@@ -7462,15 +7463,17 @@
       "PhD Students",
       "Master's Students"
     ],
-    "whoFor": "Researchers and educators with an institutional affiliation who need a first allocation of national HPC, cloud, and AI resources; graduate-student leads need an advisor letter",
-    "deadline": "Rolling (Explore requests usually decided by the next business day; credit exchange review can take up to a week)",
+    "whoFor": "US-based researchers and educators, graduate-student level or higher, who need a first allocation of national HPC, cloud, and AI resources; graduate-student leads need an advisor letter",
+    "deadline": "Rolling (Explore requests are usually decided within 1–2 business days, up to two weeks under the Allocations Policy; credit exchange review can take up to a week)",
     "deadlineMonth": 0,
-    "amount": "ACCESS Credits exchangeable for resource time (not cash); amount not stated on the get-started page, see the Exchange Calculator",
+    "amount": "Up to 400,000 ACCESS Credits (not cash), half on approval and half after a brief progress report; exchanged for resource time",
     "summary": "Entry-level route to NSF ACCESS-allocated computing: request an Explore project, then exchange ACCESS Credits for time on national supercomputers and cloud systems. Also used to try resources before larger allocation requests.",
     "eligibility": [
-      "An ACCESS account whose institutional email matches your listed affiliation (gmail.com and yahoo.com domains are prohibited)",
-      "Graduate student project leads need a signed advisor letter (an NSF GRFP recipient or honorable mention may submit the NSF letter instead)",
-      "Project lead and co-leads each upload a CV or resume of up to 3 pages (PDF); classroom projects need a syllabus"
+      "US-based project lead; persons based outside the US (including at international campuses of US institutions) cannot lead, but can collaborate with an eligible US-based PI",
+      "Undergraduate students cannot be PIs",
+      "An ACCESS account whose institutional email matches your listed affiliation (generic domains such as gmail.com and yahoo.com are prohibited)",
+      "Graduate student project leads need a signed advisor letter, with the advisor as co-PI (an NSF GRFP recipient or honorable mention may submit the NSF letter instead of the advisor letter)",
+      "Project lead and co-leads each upload a CV or resume (PDF); classroom projects need a syllabus"
     ],
     "topics": [
       "HPC",
@@ -7479,7 +7482,7 @@
     ],
     "url": "https://allocations.access-ci.org/get-your-first-project",
     "featured": false,
-    "lastVerifiedAt": "2026-11-22",
+    "lastVerifiedAt": "2026-12-26",
     "addedAt": "2026-11-22"
   },
   {
@@ -7511,7 +7514,7 @@
     ],
     "url": "https://docs.nersc.gov/allocations/ercap_form/",
     "featured": false,
-    "lastVerifiedAt": "2026-11-22",
+    "lastVerifiedAt": "2026-12-26",
     "addedAt": "2026-11-22"
   },
   {
@@ -7526,14 +7529,14 @@
       "PhD Students"
     ],
     "whoFor": "Scientific users (with or without national or European funding) and public-sector users doing AI-based science; industry only within EU-funded R&I projects",
-    "deadline": "Cut-offs (10:00 CET): December 11, 2026; December 31, 2033 (earlier 2026 cut-offs, the latest on October 30, have passed); access begins within one month after the cut-off",
+    "deadline": "Continuously open with cut-offs at 10:00 CET; the last dated 2026 cut-off, December 11, 2026, has passed, and the call page next lists December 31, 2033",
     "deadlineMonth": 12,
     "amount": "Six-month allocations of node hours on EuroHPC systems (LUMI, Leonardo, MareNostrum5, MeluXina); size not stated in page text",
     "summary": "Rolling-cut-off EuroHPC access mode giving AI-for-science projects compute on the EU's AI-capable supercomputers.",
     "eligibility": [
       "Scientific users funded or not by national/European programmes, and public sector users",
       "Industrial users only within EU-funded R&I projects such as Horizon Europe or Digital Europe; other industry should use the AI for Industrial Innovation access modes",
-      "Page does not state country eligibility; check the call text and fee terms"
+      "Applying to the Union's share of access time requires being established in an EU Member State or a third country associated to Horizon 2020, Horizon Europe, or the Digital Europe Programme"
     ],
     "topics": [
       "AI/ML",
@@ -7542,7 +7545,7 @@
     ],
     "url": "https://www.eurohpc-ju.europa.eu/eurohpc-ju-call-proposals-ai-science-and-collaborative-eu-projects_en",
     "featured": false,
-    "lastVerifiedAt": "2026-11-22",
+    "lastVerifiedAt": "2026-12-26",
     "addedAt": "2026-11-22"
   },
   {
@@ -7577,7 +7580,7 @@
     "locationLabel": "UK-based applicants",
     "url": "https://www.ukri.org/opportunity/access-to-isambard-ai-and-zenith-airr-supercomputers-gateway-route/",
     "featured": false,
-    "lastVerifiedAt": "2026-11-22",
+    "lastVerifiedAt": "2026-12-26",
     "addedAt": "2026-11-22"
   },
   {
