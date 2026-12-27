@@ -4851,14 +4851,14 @@
       "Faculty"
     ],
     "whoFor": "Virginia universities and nonprofit research institutes commercializing early-stage research technologies",
-    "deadline": "Pre-proposals for the Spring 2026 cycle were due April 30, 2026 at noon (closed); VIPC expects the next RFP in early December 2026 (two cycles per year)",
-    "deadlineMonth": 4,
-    "amount": "Track 1 up to $75,000; Track 2 up to $150,000; selected projects may be invited to an Advanced Commercialization Grant of up to $300,000",
+    "deadline": "January 15, 2027 at noon EST (Cycle 2, open since December 1, 2026; single-stage application); two cycles per year",
+    "deadlineMonth": 1,
+    "amount": "Track 1 up to $75,000; Track 2 up to $150,000 (one-to-one match required)",
     "summary": "Advances Virginia research-derived innovations through technology validation, market exploration, and prototype development, including projects in cybersecurity, IT, data science, autonomous systems, and communications.",
     "eligibility": [
-      "Eligible Virginia higher-education institution, Virginia-based nonprofit research institute, consortium, or federal research facility",
-      "Technology must align with a targeted Virginia industry sector",
-      "At least a one-to-one match is required and an authorized institutional representative must submit"
+      "Virginia public or private higher-education institution (or its IP foundation), Virginia-based nonprofit research institution, university research consortium with Virginia members, or federal research facility in Virginia",
+      "Technology must address a targeted industry (e.g., autonomous systems, communications, cybersecurity, IT and data science, modeling and simulation)",
+      "One application per PI per cycle; at least a one-to-one match (cash or in-kind); submitted by the institution's Office of Sponsored Programs or equivalent"
     ],
     "topics": [
       "Cybersecurity",
@@ -4875,7 +4875,7 @@
     "url": "https://www.virginiaipc.org/funding/he-poc/",
     "featured": true,
     "addedAt": "2026-09-09",
-    "lastVerifiedAt": "2026-11-02"
+    "lastVerifiedAt": "2026-12-27"
   },
   {
     "id": "nasa-space-grant-consortia",
