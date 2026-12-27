@@ -2,22 +2,14 @@
   "version": 1,
   "series": {
     "DISC": {
-      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
       "outcome": "incomplete",
-      "summary": "DISC site states 2027 will be in Lisbon, Portugal; dates/deadlines not announced. Added 2027 placeholder (estimated, unverified).",
+      "summary": "DISC site states only that 2027 is in Lisbon; no dates or deadlines. No change.",
       "checkedUrls": [
         "https://www.disc-conference.org/wp/"
       ],
-      "deferredUntil": "2026-12-26T20:04:26.194Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://www.disc-conference.org/wp/"
-          ]
-        }
-      ]
+      "deferredUntil": "2027-01-03T20:10:25.000Z",
+      "proposals": []
     },
     "ACL": {
       "lastCheckedAt": "2026-12-10T20:04:18.000Z",
@@ -77,14 +69,25 @@
       "proposals": []
     },
     "EMNLP": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "not_found",
-      "summary": "emnlp.org redirects to sigdat.org; no EMNLP 2027 details retrievable.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "complete",
+      "summary": "EMNLP 2027 site: Nov 2-7 2027, Barcelo Maya Riviera; ARR deadline Apr 5 2027; committees to be announced.",
       "checkedUrls": [
-        "https://emnlp.org/"
+        "https://2027.emnlp.org/",
+        "https://2027.emnlp.org/organization/",
+        "https://www.aclweb.org/portal/content/joint-call-tutorial-proposals-acl-2027-and-emnlp-2027"
       ],
-      "deferredUntil": "2026-12-26T20:04:40.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://2027.emnlp.org/",
+            "https://www.aclweb.org/portal/content/joint-call-tutorial-proposals-acl-2027-and-emnlp-2027"
+          ]
+        }
+      ]
     },
     "FOGA": {
       "lastCheckedAt": "2026-12-10T20:04:18.000Z",
@@ -159,13 +162,13 @@
       ]
     },
     "IPSN": {
-      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
-      "outcome": "incomplete",
-      "summary": "SenSys site blocked by bot check (verification page); could not confirm. Existing note unchanged.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "complete",
+      "summary": "SenSys 2027 site confirms IPSN, SenSys and IoTDI are merged into SenSys 2027; no standalone IPSN edition. No data change.",
       "checkedUrls": [
-        "https://sensys.acm.org/"
+        "https://sensys.acm.org/2027/"
       ],
-      "deferredUntil": "2026-12-26T20:04:26.194Z",
+      "deferredUntil": null,
       "proposals": []
     },
     "LAK": {
@@ -377,14 +380,30 @@
       "proposals": []
     },
     "FAST": {
-      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
-      "outcome": "incomplete",
-      "summary": "FAST '28 page confirms dates, Seattle, chairs, Mar 16 2027 deadline (no time); notification not listed. No change.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "complete",
+      "summary": "FAST '28 preliminary CFP lists both cycles (Mar 16 and Sep 7 2027 AoE) with response periods and notifications.",
       "checkedUrls": [
-        "https://www.usenix.org/conference/fast28"
+        "https://www.usenix.org/conference/fast28",
+        "https://www.usenix.org/conference/fast28/call-for-papers"
       ],
-      "deferredUntil": "2026-12-26T20:04:26.194Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2028,
+          "sources": [
+            "https://www.usenix.org/conference/fast28/call-for-papers"
+          ]
+        },
+        {
+          "action": "add",
+          "year": 2028,
+          "sources": [
+            "https://www.usenix.org/conference/fast28/call-for-papers"
+          ]
+        }
+      ]
     },
     "ICML": {
       "lastCheckedAt": "2026-12-24T20:08:16.983Z",
@@ -935,14 +954,23 @@
       "proposals": []
     },
     "BMVC": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "not_found",
-      "summary": "bmvc2026.bmva.org shows only BMVC 2026; no BMVC 2027 announcement.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "incomplete",
+      "summary": "BMVC 2027 is Sep 13-16 2027 in Bath; submission dates TBC.",
       "checkedUrls": [
-        "https://bmvc2026.bmva.org/"
+        "https://bmvc2027.bmva.org/",
+        "https://bmvc2027.bmva.org/dates/"
       ],
-      "deferredUntil": "2026-12-26T20:04:40.000Z",
-      "proposals": []
+      "deferredUntil": "2027-01-03T20:10:25.000Z",
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            "https://bmvc2027.bmva.org/"
+          ]
+        }
+      ]
     },
     "BPM": {
       "lastCheckedAt": "2026-12-20T20:04:26.992Z",
@@ -984,14 +1012,23 @@
       "proposals": []
     },
     "CP": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "not_found",
-      "summary": "a4cp.org lists next CP conference as 'To be announced'.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "incomplete",
+      "summary": "ACP report places CP 2027 in Jilin, China, Aug/early Sep; no conference site or deadlines yet.",
       "checkedUrls": [
-        "https://www.a4cp.org/events/cp-conference-series"
+        "https://a4cp.org/events/cp-conference-series/",
+        "https://a4cp.org/about/committee/decisions/report_2025_q3/"
       ],
-      "deferredUntil": "2026-12-26T20:04:40.000Z",
-      "proposals": []
+      "deferredUntil": "2027-01-03T20:10:25.000Z",
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            "https://a4cp.org/about/committee/decisions/report_2025_q3/"
+          ]
+        }
+      ]
     },
     "Crypto": {
       "lastCheckedAt": "2026-12-17T20:04:44.585Z",
@@ -1026,14 +1063,25 @@
       "proposals": []
     },
     "EC": {
-      "lastCheckedAt": "2026-12-19T20:04:26.194Z",
-      "outcome": "incomplete",
-      "summary": "EC 2027 page confirms dates, Chicago, Feb 4 2027 11:59pm AoE deadline, May 3 2027 notification; chairs not listed. No change.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "complete",
+      "summary": "EC 2027 pages confirm July 12-16 Chicago, Feb 4 2027 AoE deadline, May 3 notification; marked verified. Chairs page is behind a bot check.",
       "checkedUrls": [
-        "https://ec27.sigecom.org/"
+        "https://ec27.sigecom.org/",
+        "https://ec27.sigecom.org/call-for-contributions-acm/papers/",
+        "https://ec27.sigecom.org/committees/organizing-committee/"
       ],
-      "deferredUntil": "2026-12-26T20:04:26.194Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://ec27.sigecom.org/",
+            "https://ec27.sigecom.org/call-for-contributions-acm/papers/"
+          ]
+        }
+      ]
     },
     "ECCV": {
       "lastCheckedAt": "2026-12-19T20:04:26.194Z",
@@ -1056,14 +1104,24 @@
       "proposals": []
     },
     "ER": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "not_found",
-      "summary": "er2026.org mentions only ER 2026; no ER 2027 announcement.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "incomplete",
+      "summary": "ER 2027 is Oct 19-22 in Guimaraes with chairs listed; no CFP yet.",
       "checkedUrls": [
-        "https://er2026.org/"
+        "https://er2027.dsi.uminho.pt/",
+        "https://er2027.dsi.uminho.pt/committees"
       ],
-      "deferredUntil": "2026-12-26T20:04:40.000Z",
-      "proposals": []
+      "deferredUntil": "2027-01-03T20:10:25.000Z",
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            "https://er2027.dsi.uminho.pt/",
+            "https://er2027.dsi.uminho.pt/committees"
+          ]
+        }
+      ]
     },
     "ESA": {
       "lastCheckedAt": "2026-12-19T20:04:26.194Z",
@@ -1076,14 +1134,24 @@
       "proposals": []
     },
     "ESEM": {
-      "lastCheckedAt": "2026-12-05T20:04:40.000Z",
-      "outcome": "not_found",
-      "summary": "esem-conferences.org lists only ESEM 2026; no 2027 edition info.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "incomplete",
+      "summary": "ESEM 2027 is Oct 7-8 2027 in Torino (ESEIW Oct 4-8); no deadlines yet.",
       "checkedUrls": [
-        "https://www.esem-conferences.org/"
+        "https://conf.researchr.org/home/eseiw-2027",
+        "https://conf.researchr.org/committee/eseiw-2027/eseiw-2027-general-organization"
       ],
-      "deferredUntil": "2026-12-26T20:04:40.000Z",
-      "proposals": []
+      "deferredUntil": "2027-01-03T20:10:25.000Z",
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            "https://conf.researchr.org/home/eseiw-2027",
+            "https://conf.researchr.org/committee/eseiw-2027/eseiw-2027-general-organization"
+          ]
+        }
+      ]
     },
     "ESORICS": {
       "lastCheckedAt": "2026-12-10T20:04:18.000Z",
@@ -1258,26 +1326,15 @@
       "proposals": []
     },
     "MSR": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
       "outcome": "complete",
-      "summary": "Deadline already passed (Oct 23, 2026). Other tracks (Data & Tool Showcase Nov 10, Registered Reports Nov 20, Mining Challenge Dec 18) still open but not main-track.",
+      "summary": "Technical-track deadline passed; record matches the call. The dates page lists a later author-response window (Dec 9-13) than the call text (Dec 4-8); both are past. No change.",
       "checkedUrls": [
-        "https://2027.msrconf.org/",
         "https://2027.msrconf.org/track/msr-2027-technical-papers",
-        "https://2027.msrconf.org/committee/msr-2027-organizing-committee"
+        "https://2027.msrconf.org/dates"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://2027.msrconf.org/ — MSR 2027, April 26-27, 2027, Dublin, Ireland, co-located with ICSE 2027",
-            "https://2027.msrconf.org/track/msr-2027-technical-papers — abstract Oct 20 2026, paper Oct 23 2026, early reject Dec 3, author response Dec 4-8 2026, notification Jan 8 2027; PC co-chairs Chatterjee, Robles",
-            "https://2027.msrconf.org/committee/msr-2027-organizing-committee — General Chair Shane McIntosh"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "RE": {
       "lastCheckedAt": "2026-11-03T02:14:09.000Z",
@@ -2117,24 +2174,34 @@
       "proposals": []
     },
     "NAACL": {
-      "lastCheckedAt": "2026-11-12T20:10:00.000Z",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
       "outcome": "complete",
-      "summary": "NAACL 2027 site confirms San Francisco Jun 1-5 2027, ARR deadline Oct 12 2026, commitment Dec 23, notification Feb 10 2027. Matches data.",
+      "summary": "NAACL 2027 dates, place, deadline, notification and chairs match the official site. No change.",
       "checkedUrls": [
-        "https://2027.naacl.org/"
+        "https://2027.naacl.org/",
+        "https://2027.naacl.org/organization/"
       ],
       "deferredUntil": null,
       "proposals": []
     },
     "NFM": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
-      "outcome": "complete",
-      "summary": "NFM 2027 site confirms dates, Houston, abstract Jan 4, paper Jan 11, notification Feb 26 2027. No change.",
+      "lastCheckedAt": "2026-12-27T20:10:25.000Z",
+      "outcome": "incomplete",
+      "summary": "Deadlines and chairs confirmed. Official pages disagree on symposium dates (May 10-12 marked updated vs May 11-13 in text); kept May 11-13 and added a note.",
       "checkedUrls": [
-        "https://conf.researchr.org/home/nfm-2027"
+        "https://conf.researchr.org/home/nfm-2027",
+        "https://conf.researchr.org/dates/nfm-2027"
       ],
-      "deferredUntil": null,
-      "proposals": []
+      "deferredUntil": "2027-01-03T20:10:25.000Z",
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            "https://conf.researchr.org/dates/nfm-2027"
+          ]
+        }
+      ]
     },
     "OSDI": {
       "lastCheckedAt": "2026-11-14T21:00:00.000Z",
