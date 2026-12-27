@@ -219,14 +219,13 @@
       "deferredUntil": "2027-01-06T12:00:00.000Z"
     },
     "xerox-technical-minority": {
-      "lastCheckedAt": "2026-11-26T12:00:00.000Z",
-      "outcome": "verified",
-      "summary": "Headless-browser render: HTTP 404. Wayback: official page (xerox.com/jobs/minority-scholarships/enus.html) last 200 in June 2016, 301 to /en-us/jobs from 2019, 404 by 2025. Marked historical (Issue #112).",
+      "lastCheckedAt": "2026-12-26T23:00:00.000Z",
+      "outcome": "not_found",
+      "summary": "Official URL still HTTP 404; entry stays historical, lastVerifiedAt unchanged.",
       "checkedUrls": [
-        "https://www.xerox.com/en-us/jobs/minority-scholarships",
-        "https://www.xerox.com/jobs/minority-scholarships/enus.html"
+        "https://www.xerox.com/en-us/jobs/minority-scholarships"
       ],
-      "deferredUntil": null
+      "deferredUntil": "2027-01-25T23:00:00.000Z"
     },
     "jpmorgan-ai-awards": {
       "lastCheckedAt": "2026-12-16T23:30:00.000Z",
@@ -1862,6 +1861,66 @@
         "https://web.archive.org/web/20130126171953/http://www.hpl.hp.com/news/2012/jan-mar/pdf/HPL_AR_2011_web.pdf"
       ],
       "deferredUntil": "2027-02-21T23:08:12.000Z"
+    },
+    "nsf-access-explore": {
+      "lastCheckedAt": "2026-12-26T23:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Added US-based PI rule and 400,000 credit limit; updated decision time; removed unsupported 3-page CV limit.",
+      "checkedUrls": [
+        "https://allocations.access-ci.org/get-your-first-project",
+        "https://allocations.access-ci.org/prepare-requests",
+        "https://allocations.access-ci.org/project-types",
+        "https://allocations.access-ci.org/allocations-policy"
+      ],
+      "deferredUntil": null
+    },
+    "doe-nersc-exploratory-allocation": {
+      "lastCheckedAt": "2026-12-26T23:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Rolling intake, Exploratory caps and security rules unchanged.",
+      "checkedUrls": [
+        "https://docs.nersc.gov/allocations/ercap_form/"
+      ],
+      "deferredUntil": null
+    },
+    "ukri-airr-gateway-route": {
+      "lastCheckedAt": "2026-12-26T23:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Still open with no closing date; terms unchanged.",
+      "checkedUrls": [
+        "https://www.ukri.org/opportunity/access-to-isambard-ai-and-zenith-airr-supercomputers-gateway-route/"
+      ],
+      "deferredUntil": null
+    },
+    "darpa-i2o-open-baa": {
+      "lastCheckedAt": "2026-12-26T23:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Abstract date June 22, 2027 unchanged; Amendment 03 adds foreign-national screening.",
+      "checkedUrls": [
+        "https://simpler.grants.gov/opportunity/362905",
+        "https://files.simpler.grants.gov/opportunities/4ec76651-17d7-47fd-ac5e-377e8673b3a4/attachments/0f0a2786-c5bf-4c87-a5fc-a1499a185c06/HR001126S0011-Amendment-03.pdf"
+      ],
+      "deferredUntil": null
+    },
+    "darpa-mto-open-baa": {
+      "lastCheckedAt": "2026-12-26T23:00:00.000Z",
+      "outcome": "verified",
+      "summary": "Abstract April 23 and closing June 4, 2027 unchanged; latest is Amendment 02.",
+      "checkedUrls": [
+        "https://www.darpa.mil/about/offices/mxo",
+        "https://sam.gov/workspace/contract/opp/d7fb644349434308a393d2ad9acee762/view"
+      ],
+      "deferredUntil": null
+    },
+    "eurohpc-ai-for-science-access": {
+      "lastCheckedAt": "2026-12-26T23:00:00.000Z",
+      "outcome": "verified",
+      "summary": "December 11 cut-off passed; page next lists December 31, 2033; added country eligibility from call PDF.",
+      "checkedUrls": [
+        "https://www.eurohpc-ju.europa.eu/eurohpc-ju-call-proposals-ai-science-and-collaborative-eu-projects_en",
+        "https://www.eurohpc-ju.europa.eu/document/download/a3fd3cad-cf13-4c0c-9257-b5cf5c70f2c5_en?filename=EuroHPC%20AI%20for%20Science%20Access%20-%20Full%20Call%20Details_0.pdf"
+      ],
+      "deferredUntil": null
     }
   }
 }
