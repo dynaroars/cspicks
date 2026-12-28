@@ -157,8 +157,8 @@ function yearOptions(min: number, max: number, selected: number) {
  * fields   — any of 'region', 'years', 'rankings', 'history', 'percapita',
  *            'confSet'; render order is fixed here, not by this array
  * defaults — optional initial values used before stored choices and URL params
- * persist  — per-field booleans; Schedule disables year persistence so its
- *            current/next-year window cannot overwrite publication filters
+ * persist  — per-field booleans; Schedule disables year and confSet persistence so
+ *            its window and full venue list stay independent of publication filters
  * onChange — called after any control changes, with the controller
  * The controller exposes the current values plus `apply(rawData)`, which runs
  * `filterByYears` with the right history maps for the current History setting.

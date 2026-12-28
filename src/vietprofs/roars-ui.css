@@ -1,7 +1,7 @@
 /*
- * Shared roars.dev UI baseline: design tokens, the search field and its suggestion list / help
- * popover / command output (search-kit.ts), header icon links, tags, tooltips, and the floating
- * "+" and back-to-top buttons.
+ * Shared roars.dev UI baseline: design tokens, base reset/layout/header, the search field and
+ * its suggestion list / help popover / command output (search-kit.ts), header icon links, tags,
+ * tooltips, and the floating "+" and back-to-top buttons.
  * VietProfs is the source of truth; cspicks and the GMU CS people directory vendor this file
  * verbatim (src/vietprofs/, via npm run sync:vietprofs-ui in each).
  * Keep it free of site-specific selectors so every consumer can use it unchanged.
@@ -67,6 +67,62 @@
     --focus-ring: #58a6ff;
     --danger-color: #ff6b6b;
     --danger-hover: #ff9a9a;
+  }
+}
+
+/* Base reset, typography, page shell, and header shared across roars.dev sites. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+#app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    /* biome-ignore lint/complexity/noImportantStyles: honor reduced motion across all components */
+    transition: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: honor reduced motion across all components */
+    animation: none !important;
+  }
+}
+
+header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 560px) {
+  #app {
+    padding: 2rem 1rem 3rem;
+  }
+
+  h1 {
+    font-size: 1.85rem;
+  }
+
+  .header-icons {
+    display: none;
   }
 }
 
@@ -330,6 +386,7 @@
   width: 2rem;
   height: 2rem;
   color: var(--text-secondary);
+  text-decoration: none;
 }
 
 .roars-link {
@@ -356,6 +413,12 @@
 .icon-link:focus-visible {
   color: var(--text-primary);
   background: var(--hover-bg);
+}
+
+.icon-link:focus-visible,
+.back-to-top:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 /* Search box layout: the input shell plus the suggestion listbox anchored beneath it. */
