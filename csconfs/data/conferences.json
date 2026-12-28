@@ -24136,7 +24136,7 @@
     "link": "https://sc27.supercomputing.org/",
     "seriesLink": "https://supercomputing.org/",
     "date": "November 14–19, 2027",
-    "place": "Denver, CO, USA (Colorado Convention Center)",
+    "place": "Denver, CO, USA",
     "abstractDeadline": "2027-03-25",
     "deadline": "2027-04-01",
     "rebuttalDate": "2027-05-31–2027-06-03",
@@ -24147,7 +24147,8 @@
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": true
+    "verified": true,
+    "deadlineTime": "AoE"
   },
   {
     "name": "SC",
@@ -24193,7 +24194,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": "Kanchana Kanchanasut, Jim Kurose"
+    "generalChair": "Kanchana Kanchanasut, Jim Kurose",
+    "deadlineTime": "AoE"
   },
   {
     "name": "SIGCOMM",
@@ -29197,7 +29199,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": null
+    "generalChair": null,
+    "deadlineTime": "17:00+02:00"
   },
   {
     "name": "UIST",
@@ -40159,7 +40162,8 @@
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": true
+    "verified": true,
+    "deadlineTime": "AoE"
   },
   {
     "name": "ECAI",
@@ -49218,7 +49222,7 @@
     "link": "https://www.itctestweek.org/",
     "seriesLink": "https://www.itctestweek.org/",
     "date": "October 10-15, 2027",
-    "place": "Grand Hyatt River Walk, San Antonio, TX, USA",
+    "place": "San Antonio, TX, USA",
     "abstractDeadline": "2027-03-05",
     "deadline": "2027-04-09",
     "rebuttalDate": null,
