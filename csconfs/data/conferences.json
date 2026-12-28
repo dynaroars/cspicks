@@ -5529,20 +5529,20 @@
     ],
     "year": 2027,
     "description": "Empirical Methods in Natural Language Processing",
-    "link": "https://emnlp.org/",
+    "link": "https://2027.emnlp.org/",
     "seriesLink": "https://sigdat.org/",
-    "date": "Early November 2027 (tentative)",
-    "place": "Mexico or Central America (exact city TBA)",
+    "date": "November 2–7, 2027",
+    "place": "Riviera Maya, Mexico",
     "abstractDeadline": null,
-    "deadline": null,
+    "deadline": "2027-04-05",
     "rebuttalDate": null,
     "notificationDate": null,
-    "note": "Only region and rough timing announced so far via ACL joint workshop call; exact dates/city/chairs not yet published.",
+    "note": "Uses ARR: the deadline is the ARR submission deadline for long and short papers. Commitment and notification dates not yet announced. Venue: Barceló Maya Riviera. ACL's joint tutorial call names the location as Cancún, Mexico.",
     "programChair": null,
     "acceptanceRate": null,
     "submissions": null,
-    "estimated": true,
-    "verified": false,
+    "estimated": false,
+    "verified": true,
     "generalChair": null
   },
   {
@@ -7237,15 +7237,40 @@
     "place": "Seattle, WA, USA",
     "abstractDeadline": null,
     "deadline": "2027-03-16",
-    "rebuttalDate": null,
-    "notificationDate": null,
-    "note": "Official FAST '28 page confirms dates, Grand Hyatt Seattle venue, program co-chairs, and the spring paper submission deadline (March 16, 2027); fall cycle not announced yet.",
+    "rebuttalDate": "2027-05-17–2027-05-19",
+    "notificationDate": "2027-06-03",
+    "note": "Cycle 1/2",
     "generalChair": null,
     "programChair": "Ali R. Butt, Danny Harnik",
     "acceptanceRate": null,
     "submissions": null,
-    "estimated": true,
-    "verified": false
+    "estimated": false,
+    "verified": true,
+    "deadlineTime": "AoE"
+  },
+  {
+    "name": "FAST",
+    "venueKeys": [
+      "fast"
+    ],
+    "year": 2028,
+    "description": "USENIX Conference on File and Storage Technologies",
+    "link": "https://www.usenix.org/conference/fast28",
+    "seriesLink": "https://www.usenix.org/conferences/fast-conference",
+    "date": "February 28 – March 1, 2028",
+    "place": "Seattle, WA, USA",
+    "abstractDeadline": null,
+    "deadline": "2027-09-07",
+    "rebuttalDate": "2027-11-15–2027-11-17",
+    "notificationDate": "2027-12-07",
+    "note": "Cycle 2/2",
+    "generalChair": null,
+    "programChair": "Ali R. Butt, Danny Harnik",
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": false,
+    "verified": true,
+    "deadlineTime": "AoE"
   },
   {
     "name": "FAST",
@@ -35604,6 +35629,29 @@
     "venueKeys": [
       "bmvc"
     ],
+    "year": 2027,
+    "description": "British Machine Vision Conference",
+    "link": "https://bmvc2027.bmva.org/",
+    "seriesLink": "https://www.bmva.org/bmvc",
+    "date": "September 13-16, 2027",
+    "place": "Bath, UK",
+    "abstractDeadline": null,
+    "deadline": null,
+    "rebuttalDate": null,
+    "notificationDate": null,
+    "note": "Official site lists conference dates; submission dates are still TBC.",
+    "generalChair": null,
+    "programChair": null,
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": true,
+    "verified": false
+  },
+  {
+    "name": "BMVC",
+    "venueKeys": [
+      "bmvc"
+    ],
     "year": 2024,
     "description": "British Machine Vision Conference",
     "link": null,
@@ -38017,6 +38065,29 @@
     "submissions": null,
     "estimated": false,
     "verified": true
+  },
+  {
+    "name": "CP",
+    "venueKeys": [
+      "cp"
+    ],
+    "year": 2027,
+    "description": "International Conference on Principles and Practice of Constraint Programming",
+    "link": "https://a4cp.org/about/committee/decisions/report_2025_q3/",
+    "seriesLink": "https://www.a4cp.org/events/cp-conference-series",
+    "date": "August or early September 2027",
+    "place": "Jilin, China",
+    "abstractDeadline": null,
+    "deadline": null,
+    "rebuttalDate": null,
+    "notificationDate": null,
+    "note": "From the ACP 2025 Quarterly Report 3; exact dates, deadlines and conference site not yet announced.",
+    "generalChair": null,
+    "programChair": null,
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": true,
+    "verified": false
   },
   {
     "name": "CP",
@@ -40855,6 +40926,29 @@
     "venueKeys": [
       "er"
     ],
+    "year": 2027,
+    "description": "International Conference on Conceptual Modeling",
+    "link": "https://er2027.dsi.uminho.pt/",
+    "seriesLink": "https://er2026.org/",
+    "date": "October 19-22, 2027",
+    "place": "Guimarães, Portugal",
+    "abstractDeadline": null,
+    "deadline": null,
+    "rebuttalDate": null,
+    "notificationDate": null,
+    "note": "Calls for papers not yet announced.",
+    "generalChair": "Maribel Yasmina Santos, Xavier Franch",
+    "programChair": "Sotirios Liaskos, Hui Ma, Elda Paja",
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": true,
+    "verified": false
+  },
+  {
+    "name": "ER",
+    "venueKeys": [
+      "er"
+    ],
     "year": 2024,
     "description": "International Conference on Conceptual Modeling",
     "link": null,
@@ -41286,6 +41380,29 @@
     "submissions": null,
     "estimated": false,
     "verified": true
+  },
+  {
+    "name": "ESEM",
+    "venueKeys": [
+      "esem"
+    ],
+    "year": 2027,
+    "description": "ACM/IEEE International Symposium on Empirical Software Engineering and Measurement",
+    "link": "https://conf.researchr.org/home/eseiw-2027",
+    "seriesLink": "https://www.esem-conferences.org/",
+    "date": "October 7-8, 2027 (part of ESEIW 2027, October 4-8)",
+    "place": "Torino, Italy",
+    "abstractDeadline": null,
+    "deadline": null,
+    "rebuttalDate": null,
+    "notificationDate": null,
+    "note": "Submission deadlines not yet announced.",
+    "generalChair": "Marco Torchiano, Maurizio Morisio",
+    "programChair": "Silvia Abrahão, Paris Avgeriou",
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": true,
+    "verified": false
   },
   {
     "name": "ESEM",
@@ -57990,7 +58107,7 @@
     "deadlineTime": "AoE",
     "rebuttalDate": null,
     "notificationDate": "2027-02-26",
-    "note": null,
+    "note": "The official site disagrees on symposium dates: its header and Important Dates say May 10–12 (marked updated), the text says May 11–13.",
     "programChair": "Brian Kempa, Kristin Yvonne Rozier",
     "acceptanceRate": null,
     "submissions": null,
@@ -59049,7 +59166,7 @@
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
-    "verified": false,
+    "verified": true,
     "name": "EC",
     "venueKeys": [
       "ec"
