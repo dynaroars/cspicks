@@ -865,7 +865,7 @@
     "whoFor": "PhD students at nine participating universities (CMU, Johns Hopkins, MIT, Stanford, UC Berkeley, UCLA, UIUC, UT Austin, University of Washington), selected by their universities",
     "deadline": "No public application; participating universities select fellows (program covers academic years 2025–2026 and 2026–2027)",
     "deadlineMonth": 0,
-    "amount": "Funding intended to cover tuition, stipend, and fees, plus an Amazon mentor; $68 million program total including AWS cloud-computing credits",
+    "amount": "Tuition, stipend and fees funded at $1.1 million per university per year (2025–26 and 2026–27), plus $24 million per year in AWS cloud credits program-wide; individual amount varies by university",
     "summary": "Amazon's AI PhD Fellowship, launched in October 2025, funds more than 100 doctoral students at nine universities working on agentic systems, large language and other generative models, machine learning systems, automated reasoning, computer vision, and natural-language processing. Each fellow is paired with a senior Amazon scientist as mentor.",
     "eligibility": [
       "PhD student at one of the nine participating universities",
@@ -873,17 +873,16 @@
       "No direct application to Amazon is described"
     ],
     "topics": [
-      "Automated Reasoning",
-      "Cloud Systems",
-      "Robotics",
-      "Operations Research",
-      "Machine Learning",
-      "Computer Vision"
+      "AI/ML",
+      "Computer Vision",
+      "Natural Language Processing",
+      "Agentic AI",
+      "Automated Reasoning"
     ],
     "url": "https://www.amazon.science/news/amazon-launches-68-million-ai-phd-fellowship-program",
     "featured": false,
     "addedAt": "2026-08-26",
-    "lastVerifiedAt": "2026-12-16"
+    "lastVerifiedAt": "2026-12-23"
   },
   {
     "id": "meta-phd-fellowship",
@@ -6829,36 +6828,6 @@
     "lastVerifiedAt": "2026-11-02"
   },
   {
-    "id": "amazon-ai-phd-fellowship",
-    "name": "Amazon AI PhD Fellowship Program",
-    "shortName": "Amazon AI PhD Fellowship",
-    "sponsor": "Amazon",
-    "sponsorCategory": "Industry",
-    "targetAudience": [
-      "PhD Students"
-    ],
-    "whoFor": "PhD students selected by nine participating U.S. universities",
-    "deadline": "University selection for academic years 2025–2026 and 2026–2027; no public application deadline announced",
-    "deadlineMonth": 0,
-    "amount": "Tuition, stipend and fees funded at $1.1 million per university per year (2025–26 and 2026–27), plus $24 million per year in AWS cloud credits program-wide; individual amount varies by university",
-    "summary": "Supports doctoral research in machine learning, computer vision, natural-language processing, agentic systems and related practical AI research. Fellows work with an Amazon scientific mentor.",
-    "eligibility": [
-      "Selected by Carnegie Mellon, Johns Hopkins, MIT, Stanford, UC Berkeley, UCLA, UIUC, UT Austin or University of Washington",
-      "Research aligned with practical AI disciplines; university selection process applies"
-    ],
-    "topics": [
-      "AI/ML",
-      "Computer Vision",
-      "Natural Language Processing",
-      "Agentic AI",
-      "Automated Reasoning"
-    ],
-    "url": "https://www.amazon.science/news/amazon-launches-68-million-ai-phd-fellowship-program",
-    "featured": false,
-    "addedAt": "2026-10-10",
-    "lastVerifiedAt": "2026-12-23"
-  },
-  {
     "id": "nasa-early-stage-innovations",
     "name": "NASA Early Stage Innovations (ESI26)",
     "shortName": "NASA ESI",
@@ -7673,5 +7642,397 @@
     "featured": false,
     "addedAt": "2026-12-22",
     "lastVerifiedAt": "2026-12-22"
+  },
+  {
+    "id": "nsf-lccf-fellowship",
+    "name": "NSF Leadership-Class Computing Facility (LCCF) Fellowship Program",
+    "shortName": "NSF LCCF Fellowship",
+    "sponsor": "Texas Advanced Computing Center (TACC) / NSF",
+    "sponsorCategory": "Government",
+    "targetAudience": [
+      "PhD Students"
+    ],
+    "whoFor": "PhD students at US institutions with a committee-approved dissertation topic that needs large-scale computing",
+    "deadline": "February 15, 2027 at 11:59 PM Eastern (2027 program; opened November 1, 2026; fellows announced April 2027)",
+    "deadlineMonth": 2,
+    "amount": "$38,000 stipend + up to $12,000 tuition allowance + an allocation on the Horizon supercomputer",
+    "summary": "A year-long fellowship for graduate students to compute on Horizon and work with experts at TACC, starting June 1, 2027. It succeeds the Frontera Computational Science Fellowship; one to four awards are expected.",
+    "eligibility": [
+      "Enrolled at a US institution and studying in the US or its territories; US citizenship is not required",
+      "At least one academic year of the PhD completed as of March 2027, and at least 12 months remaining as of June of the award year",
+      "Dissertation and research topic approved by the PhD committee at the time of application",
+      "Two reference letters, at least one from the person directing the research"
+    ],
+    "topics": [
+      "HPC",
+      "Computational Science",
+      "AI/ML",
+      "Scientific Computing"
+    ],
+    "url": "https://lccf.tacc.utexas.edu/fellowship/",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28",
+    "citizenship": "open"
+  },
+  {
+    "id": "gfsd-fellowship",
+    "name": "Graduate Fellowships for STEM Development (GFSD) Fellowship",
+    "shortName": "GFSD Fellowship",
+    "sponsor": "Graduate Fellowships for STEM Development (formerly the National Physical Science Consortium)",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "PhD Students",
+      "Master's Students",
+      "Undergraduate Students"
+    ],
+    "whoFor": "Current or prospective STEM graduate students at participating GFSD universities",
+    "deadline": "January 31, 2027 (2027 cycle; applications and recommendations)",
+    "deadlineMonth": 1,
+    "amount": "$20,000 annual expense allowance, with tuition and required fees covered by the participating university; paid summer internships",
+    "summary": "Matches graduate students with sponsoring employers that fund the fellowship and host one or two paid summer internships. Employers, not GFSD, select the fellows.",
+    "eligibility": [
+      "Accepted at a participating GFSD university and enrolled full time toward a graduate degree in the physical sciences or related engineering fields",
+      "One or two summer internships with the sponsoring employer; some agencies require security screening",
+      "Three to five recommendations",
+      "Support is reviewed annually and initially runs two to six years, depending on the employer and degree program"
+    ],
+    "topics": [
+      "General CS",
+      "Scientific Computing"
+    ],
+    "url": "https://stemfellowships.org/applicants/",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28"
+  },
+  {
+    "id": "link-foundation-simulation-fellowship",
+    "name": "Link Foundation Modeling, Simulation, and Training Fellowship",
+    "shortName": "Link Foundation Simulation Fellowship",
+    "sponsor": "Link Foundation",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "PhD Students"
+    ],
+    "whoFor": "PhD students at US or Canadian universities working on modeling, simulation, and training",
+    "deadline": "March 1, 2027 at 11:59 PM EST",
+    "deadlineMonth": 3,
+    "amount": "$35,000 stipend for one year; a second year is possible through competitive renewal",
+    "summary": "Supports full-time doctoral research in modeling, simulation, and training, with special interest in human-in-the-loop simulation and simulators that prepare people for interactive environments.",
+    "eligibility": [
+      "Accepted into a PhD program at a US or Canadian university; no citizenship restrictions",
+      "Enrolled full time and devoted to the research project for the whole fellowship",
+      "Preference for students who have entered candidacy with a well-defined thesis direction",
+      "The award is a stipend; it cannot pay tuition, overhead, or advisor salary"
+    ],
+    "topics": [
+      "HCI",
+      "Modeling & Simulation",
+      "AI/ML"
+    ],
+    "url": "https://linksim.org/program-guidelines/",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28",
+    "citizenship": "open"
+  },
+  {
+    "id": "mongodb-phd-fellowship",
+    "name": "MongoDB PhD Fellowship Program",
+    "shortName": "MongoDB PhD Fellowship",
+    "sponsor": "MongoDB",
+    "sponsorCategory": "Industry",
+    "targetAudience": [
+      "PhD Students"
+    ],
+    "whoFor": "PhD students in computer science or related fields at accredited institutions worldwide",
+    "deadline": "October 30, 2026 (2027 fellowship, closed; applications for the 2028 fellowship open in fall 2027)",
+    "deadlineMonth": 10,
+    "amount": "Up to $30,000, paid through the university",
+    "summary": "Supports PhD candidates in computer science and related fields, who also connect with MongoDB engineers and present their research at MongoDB events. Areas of interest include document databases, distributed systems, AI/ML, cryptography, and software engineering.",
+    "eligibility": [
+      "Enrolled in a PhD program for the duration of the fellowship",
+      "Students at accredited institutions worldwide may apply; applications must be in English",
+      "Two-page research summary and a recommendation letter from the doctoral advisor",
+      "MongoDB employees are not eligible"
+    ],
+    "topics": [
+      "Databases",
+      "Distributed Systems",
+      "AI/ML",
+      "Cryptography",
+      "Software Engineering",
+      "HCI"
+    ],
+    "url": "https://www.mongodb.com/academia/phd-fellowship",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28",
+    "citizenship": "open"
+  },
+  {
+    "id": "workday-ai-research-phd-fellowship",
+    "name": "Workday AI Research PhD Fellowship",
+    "shortName": "Workday AI PhD Fellowship",
+    "sponsor": "Workday",
+    "sponsorCategory": "Industry",
+    "targetAudience": [
+      "PhD Students"
+    ],
+    "whoFor": "PhD students in their third year or later whose advisor will collaborate with a Workday AI researcher",
+    "deadline": "August 1, 2026 (2026 call, closed; no later call announced)",
+    "deadlineMonth": 8,
+    "amount": "$50,000 per year for up to two years, as an unrestricted gift to the faculty advisor; second year at Workday’s discretion",
+    "summary": "Supports doctoral research at the intersection of AI and enterprise software, with a dedicated Workday mentor and an optional paid 12-week summer internship.",
+    "eligibility": [
+      "PhD student in the third year or later at an accredited university at the time of the grant",
+      "Submitted by the student’s PhD advisor, who must be willing to work with a Workday AI researcher on a shared problem",
+      "The call is distributed to invited faculty and universities",
+      "Proposal of at most two pages and an advisor endorsement letter"
+    ],
+    "topics": [
+      "AI/ML",
+      "Agentic AI",
+      "Responsible AI",
+      "Data Management"
+    ],
+    "url": "https://www.workday.com/en-us/artificial-intelligence/ai-research/phd-fellowship.html",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28"
+  },
+  {
+    "id": "cooperative-ai-phd-fellowship",
+    "name": "Cooperative AI PhD Fellowship",
+    "shortName": "Cooperative AI PhD Fellowship",
+    "sponsor": "Cooperative AI Foundation",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "PhD Students"
+    ],
+    "whoFor": "Current and prospective PhD students working on cooperative AI",
+    "deadline": "December 20, 2026 at 23:59 AoE (2027 fellowship)",
+    "deadlineMonth": 12,
+    "amount": "Compute, conference, and wellbeing budgets (2027 call; amounts not stated on the call page)",
+    "summary": "Supports PhD students working on multi-agent and cooperation problems involving AI systems, with access to a community of researchers in the field.",
+    "eligibility": [
+      "Current or prospective PhD student",
+      "Research in cooperative AI"
+    ],
+    "topics": [
+      "AI/ML",
+      "Multi-Agent Systems",
+      "AI Safety"
+    ],
+    "url": "https://www.cooperativeai.com/calls-for-proposals/cooperative-ai-phd-fellowships",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28"
+  },
+  {
+    "id": "pd-soros-fellowship",
+    "name": "Paul & Daisy Soros Fellowships for New Americans",
+    "shortName": "PD Soros Fellowship",
+    "sponsor": "Paul & Daisy Soros Fellowships for New Americans",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "PhD Students",
+      "Master's Students",
+      "Undergraduate Students"
+    ],
+    "whoFor": "Immigrants and children of immigrants, 30 or younger, starting or in the first two years of a US graduate program",
+    "deadline": "October 29, 2026 at 2:00 PM ET (2027 fellowship, closed; the 2028 application opens in mid-April 2027)",
+    "deadlineMonth": 10,
+    "amount": "Up to $25,000 per year in stipend and up to $20,000 per year in tuition support, for up to two years",
+    "summary": "Merit-based support for 30 immigrants and children of immigrants each year pursuing graduate or professional degrees in the United States, in any field.",
+    "eligibility": [
+      "Immigrant or child of immigrants: naturalized citizen, green card holder, asylee or refugee, graduate of both a US high school and a US college (including DACA recipients), or a US citizen whose birth parents were both born abroad as non-US citizens",
+      "30 or younger as of the application deadline",
+      "Enrolled full time in an accredited US graduate or professional program in the fellowship year, and not yet in the third year of that program at the deadline",
+      "Three to five recommendations and two essays"
+    ],
+    "topics": [
+      "General CS",
+      "Interdisciplinary"
+    ],
+    "url": "https://pdsoros.org/eligibility/",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28",
+    "citizenship": "other"
+  },
+  {
+    "id": "siebel-scholars",
+    "name": "Siebel Scholars Program",
+    "shortName": "Siebel Scholars",
+    "sponsor": "Thomas and Stacey Siebel Foundation",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "PhD Students",
+      "Master's Students"
+    ],
+    "whoFor": "Top graduate students in computer science, business, and bioengineering at partner programs, entering their final year",
+    "deadline": "No public application; deans of the partner programs select scholars (Class of 2027 announced September 18, 2026)",
+    "deadlineMonth": 0,
+    "amount": "$35,000 toward the final year of studies",
+    "summary": "Recognizes more than 70 graduate students each year from 27 partner programs at 16 universities for academic achievement and leadership.",
+    "eligibility": [
+      "Graduate student in a partner computer science, business, or bioengineering program",
+      "Selected by the dean of the school; there is no direct application",
+      "Award supports the final year of studies"
+    ],
+    "topics": [
+      "General CS"
+    ],
+    "url": "https://www.siebelscholars.com/a-class-apart-about-the-siebel-scholars-program/",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28"
+  },
+  {
+    "id": "peo-scholar-award",
+    "name": "P.E.O. Scholar Awards",
+    "shortName": "P.E.O. Scholar Award",
+    "sponsor": "P.E.O. International",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "PhD Students"
+    ],
+    "whoFor": "Women within two years of finishing a doctoral degree in the US or Canada, nominated by a local P.E.O. chapter",
+    "deadline": "November 20, 2026 (Annual; chapter nominations August 20 to November 20; nominees then have 45 days to finish the application)",
+    "deadlineMonth": 11,
+    "amount": "One-time partial support for a year of study; the amount is set each year",
+    "summary": "A one-time merit award for women in doctoral programs in any field.",
+    "eligibility": [
+      "Nominated by a local P.E.O. chapter",
+      "Citizen or legal permanent resident of the US or Canada at the time of nomination",
+      "Within two years of graduation, with at least one full academic year of work remaining as of August 1",
+      "Enrolled at an accredited US or Canadian institution, full time during the award year"
+    ],
+    "topics": [
+      "General CS",
+      "Interdisciplinary"
+    ],
+    "url": "https://www.peointernational.org/educational-support/scholar-awards/eligibility-and-application-process/",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28",
+    "citizenship": "other"
+  },
+  {
+    "id": "schmidt-science-fellows",
+    "name": "Schmidt Science Fellows",
+    "shortName": "Schmidt Science Fellows",
+    "sponsor": "Schmidt Science Fellows",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "PhD Students",
+      "Postdocs"
+    ],
+    "whoFor": "Final-year PhD students in the sciences, engineering, mathematics, or computing, nominated by a partner institution",
+    "deadline": "Institutional nominations: May 15, 2026; preliminary information: June 1, 2026; full application: July 13, 2026 (2027 cohort, closed)",
+    "deadlineMonth": 5,
+    "amount": "$110,000 per year stipend for a 12–24 month postdoctoral placement",
+    "summary": "Funds a postdoctoral placement in a discipline different from the fellow’s PhD, at a lab anywhere in the world, with mentoring and leadership training.",
+    "eligibility": [
+      "Nominated by the PhD-awarding institution, which must be a nominating partner organization",
+      "PhD in natural sciences, engineering, mathematics, or computing",
+      "For the 2027 cohort, all PhD requirements completed between May 1, 2026 and June 30, 2027",
+      "The placement must be at a different location from the PhD and involve a shift in discipline"
+    ],
+    "topics": [
+      "Interdisciplinary",
+      "AI for Science",
+      "General CS"
+    ],
+    "url": "https://schmidtsciencefellows.org/selection/how-to-apply/",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28",
+    "deadlines": [
+      {
+        "stage": "Institutional nomination",
+        "date": "2026-05-15",
+        "required": true
+      },
+      {
+        "stage": "Preliminary information",
+        "date": "2026-06-01",
+        "required": true
+      },
+      {
+        "stage": "Full application",
+        "date": "2026-07-13",
+        "note": "Nominated candidates only"
+      }
+    ]
+  },
+  {
+    "id": "sandia-von-neumann-fellowship",
+    "name": "Sandia John von Neumann Postdoctoral Fellowship in Computational Science",
+    "shortName": "Sandia von Neumann Fellowship",
+    "sponsor": "Sandia National Laboratories (DOE)",
+    "sponsorCategory": "Government",
+    "targetAudience": [
+      "Postdocs",
+      "PhD Students"
+    ],
+    "whoFor": "Recent and finishing PhDs in computational mathematics, computer science, or related areas",
+    "deadline": "November 18, 2026 (2027 fellowship)",
+    "deadlineMonth": 11,
+    "amount": "Competitive salary (amount not stated), moving expenses, and a travel allowance; one year with an optional second",
+    "summary": "A postdoctoral fellowship for self-directed research in computational and applied mathematics, including machine learning, graph algorithms, HPC, optimization, and quantum information science.",
+    "eligibility": [
+      "PhD in applied or computational mathematics or a related area such as computer science, conferred after January 1, 2023 and no later than August 2027",
+      "US citizens, legal permanent residents, and asylees or refugees in the US",
+      "Two- to three-page research proposal that is mathematical in nature and relevant to Sandia",
+      "Three letters of recommendation"
+    ],
+    "topics": [
+      "HPC",
+      "Scientific Computing",
+      "AI/ML",
+      "Algorithms",
+      "Quantum"
+    ],
+    "url": "https://www.sandia.gov/careers/careers/students-and-postdocs/fellowships/john-von-neumann-fellowship/",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28",
+    "citizenship": "other"
+  },
+  {
+    "id": "techcongress-fellowship",
+    "name": "TechCongress Congressional Innovation Fellowship",
+    "shortName": "TechCongress Fellowship",
+    "sponsor": "TechCongress",
+    "sponsorCategory": "Non-Profit / Foundation",
+    "targetAudience": [
+      "PhD Students",
+      "Master's Students",
+      "Postdocs"
+    ],
+    "whoFor": "Early- and mid-career technologists, including people finishing a technical graduate degree",
+    "deadline": "January 2027 cohort closed; applications for the January 2028 fellowship open in summer 2027 (exact dates not announced)",
+    "deadlineMonth": 0,
+    "amount": "$78,000 annual-equivalent stipend (early career, January–October) or $100,600 per year (senior), plus a health insurance supplement",
+    "summary": "Places technologists in Congressional offices in Washington, D.C. to advise on technology policy such as cybersecurity, privacy, and emerging technologies.",
+    "eligibility": [
+      "US citizens; DACA recipients and people eligible for DACA may also apply",
+      "Early-career track: two to six years of full-time experience, or a technical graduate degree finished before the program starts",
+      "Senior track: at least eight years of work or postgraduate study",
+      "Full time and in person in Washington, D.C."
+    ],
+    "topics": [
+      "Technology Policy",
+      "Cybersecurity",
+      "General CS"
+    ],
+    "url": "https://techcongress.io/apply",
+    "featured": false,
+    "addedAt": "2026-12-28",
+    "lastVerifiedAt": "2026-12-28",
+    "citizenship": "other"
   }
 ]

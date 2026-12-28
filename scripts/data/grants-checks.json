@@ -1337,9 +1337,9 @@
       "deferredUntil": null
     },
     "amazon-phd-fellowship": {
-      "lastCheckedAt": "2026-12-16T23:30:00.000Z",
+      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
       "outcome": "verified",
-      "summary": "Confirmed against official page.",
+      "summary": "Official page rechecked; entry unchanged.",
       "checkedUrls": [
         "https://www.amazon.science/news/amazon-launches-68-million-ai-phd-fellowship-program"
       ],
@@ -1822,15 +1822,6 @@
       "summary": "Official page rechecked; entry unchanged.",
       "checkedUrls": [
         "https://www.microsoft.com/en-us/research/collaboration/accelerating-foundation-models-research/"
-      ],
-      "deferredUntil": null
-    },
-    "amazon-ai-phd-fellowship": {
-      "lastCheckedAt": "2026-12-23T23:08:12.000Z",
-      "outcome": "verified",
-      "summary": "Official page rechecked; entry unchanged.",
-      "checkedUrls": [
-        "https://www.amazon.science/news/amazon-launches-68-million-ai-phd-fellowship-program"
       ],
       "deferredUntil": null
     },
