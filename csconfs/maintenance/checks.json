@@ -110,15 +110,24 @@
       "proposals": []
     },
     "ICCV": {
-      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
-      "outcome": "not_found",
-      "summary": "ICCV 2027 dates page confirms Oct 3-7, 2027 (Hong Kong); paper deadlines not posted and organizing committee page 404. ICCV 2031 edition site not validated.",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
+      "outcome": "complete",
+      "summary": "ICCV 2027 CFP posted: enrollment Mar 4, submission Mar 11 AoE, rebuttal May 5-12, decisions Jun 9. 2031 edition site still not validated.",
       "checkedUrls": [
         "https://iccv.thecvf.com/Conferences/2027/Dates",
-        "https://iccv.thecvf.com/Conferences/2027"
+        "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+        "https://iccv.thecvf.com/Conferences/2027/Committees"
       ],
-      "deferredUntil": "2026-12-27T20:05:41.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update-deadlines",
+          "year": 2027,
+          "sources": [
+            "https://iccv.thecvf.com/Conferences/2027/CallForPapers"
+          ]
+        }
+      ]
     },
     "ICME": {
       "lastCheckedAt": "2026-12-22T20:10:00.000Z",
@@ -310,14 +319,24 @@
       "proposals": []
     },
     "CCS": {
-      "lastCheckedAt": "2026-12-20T20:04:26.992Z",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
       "outcome": "incomplete",
-      "summary": "CCS 2027 page confirms Oct 11-15, 2027 Atlanta but is marked Coming Soon with no CFP, deadlines or chairs; no 2028 info.",
+      "summary": "Added CCS 2027 two-cycle dates from the draft CFP linked on the official site, marked estimated; final CFP page is behind a bot check. Recheck. No 2028 info.",
       "checkedUrls": [
-        "https://www.sigsac.org/ccs/CCS2027/"
+        "https://www.sigsac.org/ccs/CCS2027/",
+        "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md",
+        "https://www.sigsac.org/ccs/CCS2027/cfp.html"
       ],
-      "deferredUntil": "2026-12-27T20:04:26.992Z",
-      "proposals": []
+      "deferredUntil": "2027-01-05T20:09:22.171Z",
+      "proposals": [
+        {
+          "action": "update-deadlines",
+          "year": 2027,
+          "sources": [
+            "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md"
+          ]
+        }
+      ]
     },
     "CHI": {
       "lastCheckedAt": "2026-12-22T20:10:00.000Z",
@@ -472,15 +491,23 @@
       ]
     },
     "SOSP": {
-      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
       "outcome": "not_found",
-      "summary": "sosp.org confirms SOSP 2027 Nov 30-Dec 3, Vancouver; sigops.org edition page blocked by bot check, so no CFP deadlines verified. 2028 not announced.",
+      "summary": "sosp.org confirms SOSP 2027 Nov 30-Dec 3 Vancouver; no CFP posted. Old sigops.org 2027 link now redirects to the SOSP 2017 page; repointed to sosp.org. 2028 not announced.",
       "checkedUrls": [
         "https://sosp.org/",
         "https://sigops.org/s/conferences/sosp/2027/"
       ],
-      "deferredUntil": "2026-12-27T20:05:41.000Z",
-      "proposals": []
+      "deferredUntil": "2027-01-19T20:09:22.171Z",
+      "proposals": [
+        {
+          "action": "update-link",
+          "year": 2027,
+          "sources": [
+            "https://sosp.org/"
+          ]
+        }
+      ]
     },
     "ICDE": {
       "lastCheckedAt": "2026-12-13T20:05:29.918Z",
@@ -501,24 +528,40 @@
       ]
     },
     "NSDI": {
-      "lastCheckedAt": "2026-11-15T20:05:57.000Z",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
       "outcome": "complete",
-      "summary": "NSDI '27 CFP confirms May 11-13 2027 Providence and both cycles' deadlines and notifications. No change.",
+      "summary": "NSDI '27 dates confirmed; added deadline time (11:59 pm US EDT).",
       "checkedUrls": [
         "https://www.usenix.org/conference/nsdi27/call-for-papers"
       ],
       "deferredUntil": null,
-      "proposals": []
+      "proposals": [
+        {
+          "action": "update-deadline-time",
+          "year": 2027,
+          "sources": [
+            "https://www.usenix.org/conference/nsdi27/call-for-papers"
+          ]
+        }
+      ]
     },
     "OOPSLA": {
-      "lastCheckedAt": "2026-11-15T20:05:57.000Z",
-      "outcome": "incomplete",
-      "summary": "SPLASH 2027 site confirms Oct 10-15 2027 but has no OOPSLA CFP page yet (404); round deadlines, chairs unverifiable. Left as is.",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
+      "outcome": "complete",
+      "summary": "OOPSLA 2027 CFP confirms both rounds; added AoE deadline time.",
       "checkedUrls": [
-        "https://2027.splashcon.org/"
+        "https://2027.splashcon.org/track/splashoopsla2027"
       ],
-      "deferredUntil": "2026-11-22T20:05:57.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update-deadline-time",
+          "year": 2027,
+          "sources": [
+            "https://2027.splashcon.org/track/splashoopsla2027"
+          ]
+        }
+      ]
     },
     "USENIX Security": {
       "lastCheckedAt": "2026-12-24T20:08:16.983Z",
@@ -1216,29 +1259,31 @@
       ]
     },
     "ICDM": {
-      "lastCheckedAt": "2026-12-20T20:04:26.992Z",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
       "outcome": "incomplete",
-      "summary": "Official/series page blocked by bot check (Anubis); 2027 edition not verified.",
+      "summary": "icdm2027-website.onrender.com lists Brisbane Nov 15-18 2027 (deadline Jun 6) but no official ICDM page was found linking it; not added until it is confirmed official.",
       "checkedUrls": [
-        "https://www.dblp.org/db/conf/icdm/"
+        "https://icdm2027-website.onrender.com/",
+        "https://icdm2026.neu.edu.cn/main.htm"
       ],
-      "deferredUntil": "2026-12-27T20:04:26.992Z",
+      "deferredUntil": "2027-01-05T20:09:22.171Z",
       "proposals": []
     },
     "ICER": {
-      "lastCheckedAt": "2026-11-28T20:05:57.505Z",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
       "outcome": "complete",
-      "summary": "ICER 2027 site confirms Aug 2-5 2027, Sacramento; abstracts Apr 2, papers Apr 9, decisions May 28 (AoE). Added 2027 record; chairs not checked.",
+      "summary": "ICER 2027 dates confirmed; added general and program chairs.",
       "checkedUrls": [
-        "https://2027.icer.acm.org/"
+        "https://2027.icer.acm.org/",
+        "https://2027.icer.acm.org/committee/icer-2027-organizing-committee"
       ],
       "deferredUntil": null,
       "proposals": [
         {
-          "action": "add",
+          "action": "update-chairs",
           "year": 2027,
           "sources": [
-            "https://2027.icer.acm.org/"
+            "https://2027.icer.acm.org/committee/icer-2027-organizing-committee"
           ]
         }
       ]
@@ -1265,14 +1310,14 @@
       "proposals": []
     },
     "IJCAR": {
-      "lastCheckedAt": "2026-12-06T20:05:41.000Z",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
       "outcome": "not_found",
-      "summary": "ijcar.org lists IJCAR 2028 in Montpellier, July 2028, dates/PC chairs TBA; conference chairs Delahaye and Robillard match. No CFP yet.",
+      "summary": "ijcar.org: IJCAR 2028 Montpellier, July 2028, exact dates and PC chairs TBA; no CFP yet. No change.",
       "checkedUrls": [
         "https://ijcar.org/",
         "https://ijcar.org/conferences"
       ],
-      "deferredUntil": "2026-12-27T20:05:41.000Z",
+      "deferredUntil": "2027-01-19T20:09:22.171Z",
       "proposals": []
     },
     "IMC": {
@@ -1287,14 +1332,24 @@
       "proposals": []
     },
     "ISLPED": {
-      "lastCheckedAt": "2026-12-20T20:04:26.992Z",
-      "outcome": "incomplete",
-      "summary": "islped.org served only a bot-verification page; not verified.",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
+      "outcome": "complete",
+      "summary": "Added ISLPED 2027: Jul 26-28 Seoul; abstracts Mar 8, papers Mar 15 AoE, notification May 17; general and TPC chairs.",
       "checkedUrls": [
-        "https://islped.org/"
+        "https://www.islped.org/2027/",
+        "https://www.islped.org/2027/committee/"
       ],
-      "deferredUntil": "2026-12-27T20:04:26.992Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "add",
+          "year": 2027,
+          "sources": [
+            "https://www.islped.org/2027/",
+            "https://www.islped.org/2027/committee/"
+          ]
+        }
+      ]
     },
     "ISMAR": {
       "lastCheckedAt": "2026-12-26T20:11:21.000Z",
@@ -2204,31 +2259,42 @@
       ]
     },
     "OSDI": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
       "outcome": "complete",
-      "summary": "OSDI 2027 CFP confirms all dates; normalized place format.",
+      "summary": "OSDI '27 CFP confirms all recorded facts. No change.",
       "checkedUrls": [
-        "https://www.usenix.org/conference/osdi27",
         "https://www.usenix.org/conference/osdi27/call-for-papers"
+      ],
+      "deferredUntil": null,
+      "proposals": []
+    },
+    "PerCom": {
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
+      "outcome": "complete",
+      "summary": "PerCom 2027 dates confirmed; added general chairs and TPC chair.",
+      "checkedUrls": [
+        "https://percom.org/",
+        "https://percom.org/dates/",
+        "https://percom.org/organizing-committee/"
       ],
       "deferredUntil": null,
       "proposals": [
         {
-          "action": "update-place",
+          "action": "update-chairs",
           "year": 2027,
           "sources": [
-            "https://www.usenix.org/conference/osdi27"
+            "https://percom.org/organizing-committee/"
           ]
         }
       ]
     },
-    "PerCom": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
+    "PETS": {
+      "lastCheckedAt": "2026-12-29T20:09:22.171Z",
       "outcome": "complete",
-      "summary": "PerCom 2027 dates page: paper registration Sep 11, full paper Sep 18, rebuttal Nov 27, notification Dec 18 2026. Added abstract and rebuttal dates.",
+      "summary": "PoPETs 2027 CFP confirms all four issue deadlines; added issue 4 rebuttal window.",
       "checkedUrls": [
-        "https://percom.org/",
-        "https://percom.org/dates/"
+        "https://crysp.petsymposium.org/2027/",
+        "https://petsymposium.org/cfp27.php"
       ],
       "deferredUntil": null,
       "proposals": [
@@ -2236,21 +2302,10 @@
           "action": "update-deadlines",
           "year": 2027,
           "sources": [
-            "https://percom.org/dates/"
+            "https://petsymposium.org/cfp27.php"
           ]
         }
       ]
-    },
-    "PETS": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
-      "outcome": "incomplete",
-      "summary": "PETS 2027 home confirms July 19-24 Delft; CFP page (cfp27.php) 404, deadlines unverified. No change.",
-      "checkedUrls": [
-        "https://crysp.petsymposium.org/2027/",
-        "https://crysp.petsymposium.org/2027/cfp27.php"
-      ],
-      "deferredUntil": "2026-11-21T21:00:00.000Z",
-      "proposals": []
     },
     "PODS": {
       "lastCheckedAt": "2026-11-14T21:00:00.000Z",
