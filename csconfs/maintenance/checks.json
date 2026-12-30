@@ -320,20 +320,20 @@
     },
     "CCS": {
       "lastCheckedAt": "2026-12-29T20:09:22.171Z",
-      "outcome": "incomplete",
-      "summary": "Added CCS 2027 two-cycle dates from the draft CFP linked on the official site, marked estimated; final CFP page is behind a bot check. Recheck. No 2028 info.",
+      "outcome": "complete",
+      "summary": "CCS 2027 two-cycle dates confirmed on the official CFP page (cfp.html); they match the draft CFP. The home page still says the finalized CFP will be posted shortly. No 2028 info.",
       "checkedUrls": [
         "https://www.sigsac.org/ccs/CCS2027/",
         "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md",
         "https://www.sigsac.org/ccs/CCS2027/cfp.html"
       ],
-      "deferredUntil": "2027-01-05T20:09:22.171Z",
+      "deferredUntil": null,
       "proposals": [
         {
           "action": "update-deadlines",
           "year": 2027,
           "sources": [
-            "https://github.com/ACM-CCS-2027/CfP/blob/main/CfP.md"
+            "https://www.sigsac.org/ccs/CCS2027/cfp.html"
           ]
         }
       ]
