@@ -25136,12 +25136,12 @@
     "state": "",
     "city": "London",
     "country": "GB",
-    "deadline": null,
+    "deadline": "2027-01-03",
     "rolling": false,
     "lastSeenAt": "2026-12-29",
     "addedAt": "2026-12-29",
     "url": "https://jobs.uwtsd.ac.uk/",
-    "summary": "Permanent full-time teaching lectureship in computing (ref 51795). The ad prints a closing date of \"3rd January 2026\" with interviews in January 2027, so the year appears to be a typo and no deadline is recorded.",
+    "summary": "Permanent full-time teaching lectureship in computing (ref 51795). The vacancy header gives a closing date of Sunday, January 3, 2027; the body text says \"3rd January 2026\", an apparent typo.",
     "source": "crawl",
     "verified": true,
     "visaSponsorship": "no"
@@ -25218,7 +25218,8 @@
     "url": "https://tue.varbi.com/en/what:job/jobID:1002458/",
     "summary": "Three faculty positions, described as permanent, in software analytics, AI for software quality assurance, and human-AI teamwork. The posting lists temporary employment with possibility of permanent employment.",
     "source": "crawl",
-    "verified": true
+    "verified": true,
+    "postedDate": "2026-12-15"
   },
   {
     "id": "tue-ai-faculty-all-ranks-2027",
@@ -25267,7 +25268,8 @@
     "summary": "Three assistant professorships in the Security Cluster. Listed as temporary employment with possibility of permanent employment; no tenure-track scheme is named.",
     "source": "crawl",
     "verified": true,
-    "sourcePost": "https://x.com/yangyuezh/status/2132994867550634191"
+    "sourcePost": "https://x.com/yangyuezh/status/2132994867550634191",
+    "postedDate": "2026-11-26"
   },
   {
     "id": "tue-6g-assistant-professor-2027",
@@ -25324,7 +25326,18 @@
     "title": "Professors / Associate Professors / Assistant Professors (260001Z4)",
     "track": "tenure-track",
     "level": "open",
-    "areas": [],
+    "areas": [
+      "ai",
+      "mlmining",
+      "bio",
+      "sec",
+      "graph",
+      "plan",
+      "soft",
+      "act",
+      "da",
+      "bed"
+    ],
     "state": "",
     "city": "Hong Kong",
     "country": "HK",
@@ -25348,7 +25361,8 @@
     "areas": [
       "ai",
       "comm",
-      "bed"
+      "bed",
+      "robotics"
     ],
     "state": "",
     "city": "Hong Kong",
@@ -25358,7 +25372,7 @@
     "lastSeenAt": "2026-12-29",
     "addedAt": "2026-12-29",
     "url": "https://www.ie.cuhk.edu.hk/job-vacancies/",
-    "summary": "Three tenure-track searches (strategic research areas including communications, AI for health and science, and embedded and physical AI) open until filled; computer science PhDs are eligible.",
+    "summary": "Three tenure-track searches (optical, quantum and wireless systems; AI for health and science; embedded and physical AI), open until filled. Initial contracts run up to three years and may lead to substantiation; computer science PhDs are eligible.",
     "source": "crawl",
     "verified": true
   },
@@ -25371,7 +25385,8 @@
     "level": "open",
     "areas": [
       "ai",
-      "comm"
+      "comm",
+      "robotics"
     ],
     "state": "",
     "city": "Hong Kong",
@@ -25399,12 +25414,12 @@
     "state": "",
     "city": "Hong Kong",
     "country": "HK",
-    "deadline": null,
+    "deadline": "2026-09-30",
     "rolling": true,
     "lastSeenAt": "2026-12-29",
     "addedAt": "2026-12-29",
     "url": "https://apply.interfolio.com/185063",
-    "summary": "Substantiation-track faculty positions in embodied AI and medical robots, with appointments in academic departments; computer science PhDs are eligible.",
+    "summary": "Substantiation-track faculty positions in embodied AI and medical robots, with appointments in academic departments; computer science PhDs are eligible. Priority went to applications received by 2026-09-30, and the posting is still accepting applications.",
     "source": "crawl",
     "verified": true
   },
@@ -25415,12 +25430,28 @@
     "title": "Faculty recruitment (tenure-track professor, associate professor, assistant professor and talent posts)",
     "track": "tenure-track",
     "level": "open",
-    "areas": [],
+    "areas": [
+      "ai",
+      "mlmining",
+      "vision",
+      "nlp",
+      "robotics",
+      "act",
+      "arch",
+      "ops",
+      "comm",
+      "sec",
+      "soft",
+      "chi",
+      "graph",
+      "visualization",
+      "bed"
+    ],
     "state": "",
     "city": "Qingdao",
     "country": "CN",
     "deadline": null,
-    "rolling": true,
+    "rolling": false,
     "lastSeenAt": "2026-12-29",
     "addedAt": "2026-12-29",
     "url": "https://www.cs.sdu.edu.cn/rczp/zrjs.htm",
@@ -25436,7 +25467,20 @@
     "title": "Postdoctoral recruitment",
     "track": "postdoc",
     "level": null,
-    "areas": [],
+    "areas": [
+      "ai",
+      "act",
+      "arch",
+      "ops",
+      "sec",
+      "comm",
+      "soft",
+      "nlp",
+      "inforet",
+      "graph",
+      "visualization",
+      "chi"
+    ],
     "state": "",
     "city": "Qingdao",
     "country": "CN",
@@ -25475,7 +25519,7 @@
     "city": "Hefei",
     "country": "CN",
     "deadline": null,
-    "rolling": true,
+    "rolling": false,
     "lastSeenAt": "2026-12-29",
     "addedAt": "2026-12-29",
     "url": "https://employment.ustc.edu.cn/cn/jobjs.aspx?sign=10110",
@@ -25497,7 +25541,7 @@
     "city": "Hefei",
     "country": "CN",
     "deadline": null,
-    "rolling": true,
+    "rolling": false,
     "lastSeenAt": "2026-12-29",
     "addedAt": "2026-12-29",
     "url": "https://employment.ustc.edu.cn/cn/jobjs.aspx?sign=12290",
@@ -25511,7 +25555,7 @@
     "department": "Department of Computer Science and Engineering",
     "title": "CSE faculty recruitment (year-round)",
     "track": "research",
-    "level": "open",
+    "level": null,
     "areas": [],
     "state": "",
     "city": "Pohang",
@@ -25532,7 +25576,7 @@
     "department": "Graduate School of Artificial Intelligence",
     "title": "AI Graduate School faculty recruitment (year-round)",
     "track": "research",
-    "level": "open",
+    "level": null,
     "areas": [
       "ai"
     ],
@@ -25556,7 +25600,13 @@
     "track": "research",
     "level": "open",
     "areas": [
-      "ai"
+      "ai",
+      "arch",
+      "bed",
+      "comm",
+      "sec",
+      "robotics",
+      "chi"
     ],
     "state": "",
     "city": "Taicang",
@@ -25568,7 +25618,9 @@
     "url": "https://career15.sapsf.cn/career?career%5fns=job%5flisting&company=xjtlu&navBarLevel=JOB%5fSEARCH&rcm%5fsite%5flocale=en%5fUS&career_job_req_id=3541&selected_lang=en_US",
     "summary": "Multiple research-focused appointments at assistant, associate and full professor level in AI of Things. The term of appointment is not stated.",
     "source": "crawl",
-    "verified": true
+    "verified": true,
+    "postedDate": "2026-11-19",
+    "visaSponsorship": "yes"
   },
   {
     "id": "ucd-agrifood-data-science-assistant-prof-2027",
@@ -25589,7 +25641,7 @@
     "lastSeenAt": "2026-12-29",
     "addedAt": "2026-12-29",
     "url": "https://my.corehr.com/pls/ucdrecruit/erq_jobspec_version_4.display_form?p_company=1&p_internal_external=E&p_display_in_irish=N&p_process_type=&p_applicant_no=&p_form_profile_detail=&p_display_apply_ind=Y&p_refresh_search=Y&p_recruitment_id=020366",
-    "summary": "Assistant professorship applying AI, machine learning and decision analysis to agri-food data. The advert does not state the term of appointment.",
+    "summary": "Assistant professorship applying AI, machine learning and decision analysis to agri-food data. The job description gives a five-year fixed term with a permanency review after four years.",
     "source": "crawl",
     "verified": true,
     "sourcePost": "https://bsky.app/profile/did:plc:m2rhzyb4ihbylrrfy7hlsf3s/post/3n4t2zged542k",
@@ -25683,7 +25735,8 @@
     "summary": "Fixed-term postdoc of up to three years on quantum computer performance; a computer science or physics PhD is eligible.",
     "source": "crawl",
     "verified": true,
-    "sourcePost": "https://bsky.app/profile/did:plc:m2rhzyb4ihbylrrfy7hlsf3s/post/3n56kn2ucip23"
+    "sourcePost": "https://bsky.app/profile/did:plc:m2rhzyb4ihbylrrfy7hlsf3s/post/3n56kn2ucip23",
+    "visaSponsorship": "case-by-case"
   },
   {
     "id": "leeds-ktp-data-scientist-csris1410",
@@ -25744,7 +25797,8 @@
     "track": "tenure-track",
     "level": "assistant",
     "areas": [
-      "comm"
+      "comm",
+      "mobile"
     ],
     "state": "",
     "city": "Brussels",
