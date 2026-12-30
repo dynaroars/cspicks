@@ -7094,23 +7094,16 @@
     "region": "europe",
     "jobsUrl": "https://www.ucl.ac.uk/human-resources/working-ucl/jobs-ucl",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official central vacancies pages and added six active CS/CS-adjacent research roles (proof checking, two medical-AI posts, operations research, cancer digital twins, and computational LiDAR/point clouds) plus the Term 2 CS PGTA call. Nearest deadline is 2026-10-21; revisit after closing and recheck school and cross-faculty listings.",
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "blocked",
+    "summary": "2026-12-29: ucl.ac.uk vacancy search shows a Cloudflare bot check (403) and the management school page returned 502. Existing record not re-verified.",
     "checkedUrls": [
-      "https://www.ucl.ac.uk/human-resources/working-ucl/jobs-ucl",
-      "https://www.mgmt.ucl.ac.uk/node/4869",
-      "https://www.ucl.ac.uk/pg-teaching-opportunities-hub/opportunities/pgta-computer-science-4",
-      "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs/details?jobId=48811&jobTitle=Research+Fellow+in+Data-Parallel+Proof+Checking+for+Monoidal+Theories",
-      "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs/details?jobId=48955&jobTitle=Research+Fellow+in+AI+for+Neonatal+Retinal+Imaging",
-      "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs/details?jobId=48957&jobTitle=Research+Fellow",
-      "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs/details?jobId=48613&jobTitle=Research+Fellow",
-      "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs/details?jobId=48522&jobTitle=Research+Fellow+%2F+Senior+Research+Fellow+in+Software+Development+for+Cancer+Digital+Twins",
-      "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs/details?jobId=48546&jobTitle=Research+Fellow%3A++3DTreePrint+Project"
+      "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs",
+      "https://www.mgmt.ucl.ac.uk/node/4869"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
-    "deferredUntil": "2026-10-20"
+    "deferredUntil": "2027-01-19"
   },
   {
     "school": "HKUST",
@@ -7120,22 +7113,27 @@
     "region": "asia",
     "jobsUrl": "https://cse.hkust.edu.hk/admin/recruitment/faculty/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:36:24Z",
-    "outcome": "incomplete",
-    "summary": "Expanded the official CS faculty review to adjacent computing/engineering research units. Current calls: CSE 2027-28 all-rank faculty (priority date Dec 31 2026); ECE tenure-track Professor/Associate/Assistant Professor, rolling until filled; Cheng Kar-Shun Robotics Institute embodied AI and medical robots, all ranks, rolling. Recheck in November.",
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "complete",
+    "summary": "2026-12-29: CSE all-rank call still live (priority 2026-12-31); added ECE tenure-track and Robotics Institute calls.",
     "checkedUrls": [
       "https://cse.hkust.edu.hk/admin/recruitment/faculty/",
-      "https://dossier.interfolio.com/apply/191104",
       "https://ece.hkust.edu.hk/joinus",
       "https://apply.interfolio.com/179626",
       "https://apply.interfolio.com/185063"
     ],
     "relatedUnits": [
-      "Department of Electronic and Computer Engineering",
-      "Cheng Kar-Shun Robotics Institute"
+      {
+        "name": "Department of Electronic and Computer Engineering",
+        "url": "https://ece.hkust.edu.hk/joinus"
+      },
+      {
+        "name": "Cheng Kar-Shun Robotics Institute",
+        "url": "https://apply.interfolio.com/185063"
+      }
     ],
     "relatedCheckedAt": "2026-10-13T20:36:24Z",
-    "deferredUntil": "2026-11-13"
+    "deferredUntil": null
   },
   {
     "school": "Harbin Institute of Technology",
@@ -7755,18 +7753,19 @@
     "region": "australasia",
     "jobsUrl": "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE",
     "state": null,
-    "lastCheckedAt": "2026-11-24",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "2026-11-24: rendered Workday career site and read the CS-relevant postings. Tenure-track Engineering call still live; added 2 postdocs and 3 fixed-term education-focused lectureships. Quantum PCP and Quantum Info Theory postdocs not added (page text not read); Magma RA page returned nothing (not re-verified, deadline passed). Other units not reviewed.",
+    "summary": "2026-12-29: five earlier postings now show \"page does not exist\" (closed). Added three CS postdocs. Only CS/computing/AI/lecturer searches read.",
     "checkedUrls": [
       "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE?q=computer%20science",
+      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Darlington-Campus/Postdoctoral-Research-Associate---Research-Fellow-in-AI_0159195-3",
+      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Darlington-Campus/MathQuEST-Postdoctoral-Researcher-on--Fully-Optimal-Verifiable-Computation-_0160336-1",
+      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Darlington-Campus/MathQuEST-Postdoctoral-Researcher-on--Towards-a-Quantum-PCP-Theorem-_0159310",
       "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Multiple-Continuing--Tenure-Track--Academic-Positions---Faculty-of-Engineering--The-University-of-Sydney_0157992-1",
       "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Camperdown-Campus/Magma-Research-Associate---Magma-Research-Fellow_0156699-1",
-      "https://usyd.wd105.myworkdayjobs.com/en-US/USYD_EXTERNAL_CAREER_SITE/job/Darlington-Campus/Postdoctoral-Research-Associate-Security-Applications-for-Data-Provenance_0152566-2",
-      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE",
-      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Associate-Professor-in-Computer-Science--Education-Focused-_0152330-2",
-      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Postdoctoral-Research-Associate-in-Theoretical-Computer-Science-and-Algorithms_0148764-1",
-      "https://usyd.wd105.myworkdayjobs.com/en-US/USYD_EXTERNAL_CAREER_SITE/job/Postdoctoral-Research-Associate_0151255-1"
+      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Darlington-Campus/Postdoctoral-Research-Associate-in-Trustworthiness-and-Efficiency-of-Foundation-Models_0158410-1",
+      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Darlington-Campus/Postdoctoral-Researcher-in-Theoretical-Computer-Science-Algorithms_0159121-1",
+      "https://usyd.wd105.myworkdayjobs.com/en-GB/USYD_EXTERNAL_CAREER_SITE/job/Darlington-Campus/Associate-Lecturer-Lecturer--Education-Focused----Master-of-Computer-Science_0159228-1"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -8342,14 +8341,11 @@
     "region": "europe",
     "jobsUrl": "https://vacancies.essex.ac.uk/tlive_webrecruitment/wrd/run/ETREC179GF.open?WVID=9918109NEm",
     "state": null,
-    "lastCheckedAt": "2026-10-13T16:30:00Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed the official university vacancy search and CSEE/EIS pages. A current Research Officer (REQ10284; CONCERTO drones/ground robots for crop monitoring) was found on jobs.ac.uk with a 2026-10-19 deadline, but the matching official vacancy profile could not be located in this pass; excluded from verified batch pending official confirmation. Earlier CSEE AI/ethics, AI/cybersecurity, and related listings checked were closed, stale, or internal-only. Recheck the official search page in November and resolve REQ10284.",
+    "summary": "2026-12-29: official vacancy search returned HTTP 502 twice; nothing verified. Retry.",
     "checkedUrls": [
-      "https://vacancies.essex.ac.uk/tlive_webrecruitment/wrd/run/ETREC179GF.open?WVID=9918109NEm",
-      "https://www.essex.ac.uk/jobs/find-a-vacancy",
-      "https://csee.essex.ac.uk/Research/eis/vacancies--phd-students.html",
-      "https://www.jobs.ac.uk/job/DTD810/research-officer"
+      "https://vacancies.essex.ac.uk/tlive_webrecruitment/wrd/run/ETREC179GF.open?WVID=9918109NEm"
     ],
     "relatedUnits": [
       {
@@ -8368,18 +8364,12 @@
     "region": "asia",
     "jobsUrl": "https://hr.ruc.edu.cn/bsjg/bwryglbgs/bwtzgg/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:32:00Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed current university personnel recruitment notices plus selected information-school and institute notices. The Information Resource Management School official 2026 faculty notice seeks 2 regular teachers plus 1 talent-track teacher, includes Computer Science and Technology among eligible degrees, focuses on data management/digital humanities/information analysis, and says rolling recruitment until filled; retained as a candidate lead. A 2026 DEKE AI algorithm engineer closed 2026-10-11. The Xiong’an Future Manufacturing Institute has a 2026 appointment-based faculty notice (AI/robotics-related per official listings), but full official details could not be fetched; revisit for application requirements and deadline. Recheck in November.",
+    "summary": "2026-12-29: HR recruitment list is partly login-only; the only faculty notice is the 2026 annual call dated 2025-11-07. School of Information site shows no faculty notice. Nothing added.",
     "checkedUrls": [
-      "https://hr.ruc.edu.cn/bsjg/bwryglbgs/bwtzgg/",
       "https://hr.ruc.edu.cn/zpxx/index.htm",
-      "https://irm.ruc.edu.cn/publish/irm/xydt/tzgg/c09dfa1d6ba6476989baacd2f3996d65.htm",
-      "https://zhaopin.ruc.edu.cn/hire/hireNetPortal/search_zp_position.do?b_query=link&chl_id=50&chl_id=521&cms_chl_no=521&hireChannel=04&menuType=0&operate=init",
-      "https://deke.ruc.edu.cn/tzgg/index.htm",
-      "https://xiongan.ruc.edu.cn/",
-      "https://www.xiongan.gov.cn/xaxw/rczp.html",
-      "https://www.xiongan.gov.cn/20260826/999836df82664f14ac149356bc536e0d/c.html"
+      "https://info.ruc.edu.cn/"
     ],
     "relatedUnits": [
       {
@@ -8406,14 +8396,11 @@
     "region": "europe",
     "jobsUrl": "https://jobs.york.ac.uk/wd/plsql/wd_portal.search_start?p_web_site_id=3885",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:22:46Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the central official vacancy portal and Computer Science department careers/research pages. No current academic CS faculty, research, or postdoc opening found. Portal shows a Software Developer in IT Services through 2026-10-15; recorded as adjacent technical staff, not included in academic lead batch. Recent CS Lecturer in AI and Lecturer in ASE vacancies closed in July. Recheck in November as hiring season continues.",
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "complete",
+    "summary": "2026-12-29: central current-jobs list shows no computer science academic post; no open CS search. Recheck in January.",
     "checkedUrls": [
-      "https://jobs.york.ac.uk/wd/plsql/wd_portal.search_start?p_web_site_id=3885",
-      "https://jobs.york.ac.uk/wd/plsql/wd_portal.list?p_web_site_id=3885",
-      "https://www.york.ac.uk/computer-science/current-students-staff/student/careers/",
-      "https://www.cs.york.ac.uk/people/?group=Academic+and+Teaching+Staff"
+      "https://jobs.york.ac.uk/wd/plsql/wd_portal.list?p_web_site_id=3885"
     ],
     "relatedUnits": [
       {
@@ -8432,16 +8419,13 @@
     "region": "asia",
     "jobsUrl": "https://www.cse.cuhk.edu.hk/category/job-vacancies/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:36:24Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed official Computer Science and Engineering (CSE), Information Engineering (IE), and Electronic Engineering (EE) vacancy pages. CSE currently shows no open academic CS roles; its March 2026 Lecturer and a 2026 Research Assistant Professor call are closed. IE has 3 current tenure-track faculty searches until filled (optical communication/quantum/wireless; AI for Health and Science; Embedded and Physical AI), all accept CS/CE or closely related PhDs. EE lists one active RAP in neuromorphic/physical computing, photonics, and AI/ML (260001HL; CS/Computer Engineering eligible). EE also lists other current openings that need detail review; mark this pass incomplete. Recheck in November.",
+    "summary": "2026-12-29: added CSE tenure-track call (closes 2027-01-31) and Information Engineering tenure-track searches. EE Research Assistant Professor (photonics focus) not added; CSE detail pages on cse.cuhk.edu.hk return 404.",
     "checkedUrls": [
       "https://www.cse.cuhk.edu.hk/category/job-vacancies/",
-      "https://www.ie.cuhk.edu.hk/job-vacancies/",
-      "https://www.ee.cuhk.edu.hk/en-gb/home/work-with-us",
-      "https://cuhk.taleo.net/careersection/cu_career_teach/jobdetail.ftl?job=260001HL",
-      "https://cuhk.taleo.net/careersection/cu_career_teach/jobdetail.ftl?job=260001FI",
-      "https://cuhk.taleo.net/careersection/cu_career_teach/jobdetail.ftl?job=260001FH"
+      "https://cuhk.taleo.net/careersection/cu_career_teach/jobdetail.ftl?job=260001Z4",
+      "https://www.ie.cuhk.edu.hk/job-vacancies/"
     ],
     "relatedUnits": [
       {
@@ -8468,20 +8452,11 @@
     "region": "northamerica",
     "jobsUrl": "https://careers.ucalgary.ca/search/jobs",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:36:24Z",
-    "outcome": "incomplete",
-    "summary": "Reviewed the official CS department, faculty profiles, and central careers results for academic CS jobs. No faculty/research opening was identified in this pass, but six current Winter 2027 sessional instructor appointments are open in the Department of Computer Science (CPSC 329, 383, 399, 449, 481) and its Information Security and Privacy program (ISEC 651); all close 2026-10-14 and require at least an MSc in CS or related field (PhD preferred). Adjacent units were not fully checked. Recheck the central careers search and CS hiring page in November.",
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "blocked",
+    "summary": "2026-12-29: careers.ucalgary.ca shows a Cloudflare bot check (403).",
     "checkedUrls": [
-      "https://careers.ucalgary.ca/search/jobs",
-      "https://careers.ucalgary.ca/search/academic-staff/jobs/in?page=1&page=2",
-      "https://science.ucalgary.ca/computer-science",
-      "https://science.ucalgary.ca/computer-science/contacts/faculty",
-      "https://careers.ucalgary.ca/jobs/18292419-sessional-instructor-cpsc-329-department-of-computer-science-faculty-of-science",
-      "https://careers.ucalgary.ca/jobs/18292421-sessional-instructor-cpsc-383-department-of-computer-science-faculty-of-science",
-      "https://careers.ucalgary.ca/jobs/18292417-sessional-instructor-cpsc-399-department-of-computer-science-faculty-of-science",
-      "https://careers.ucalgary.ca/jobs/18292600-sessional-instructor-cpsc-449-department-of-computer-science-faculty-of-science",
-      "https://careers.ucalgary.ca/jobs/18292234-sessional-instructor-cpsc-481-department-of-computer-science-faculty-of-science",
-      "https://careers.ucalgary.ca/jobs/18292416-sessional-instructor-isec-651-department-of-computer-science-faculty-of-science"
+      "https://careers.ucalgary.ca/search/jobs"
     ],
     "relatedUnits": [
       {
@@ -8490,7 +8465,7 @@
       }
     ],
     "relatedCheckedAt": null,
-    "deferredUntil": null
+    "deferredUntil": "2027-01-19"
   },
   {
     "school": "City University of Hong Kong",
@@ -8520,15 +8495,12 @@
     "region": "asia",
     "jobsUrl": "https://employment.ustc.edu.cn/cn/jobjs.aspx?sign=10110",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:36:24Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed current USTC HR faculty recruitment pages for Computer Science and Technology, Artificial Intelligence and Data Science, and Information Science and Technology. The official portal lists ongoing senior faculty searches for CS (programming languages/software security; computer systems/high-performance and embedded systems; evolutionary computing/robotics; wireless/mobile networks/IoT/security), AI/Data Science (professor and associate professor ranks), and Information Science (information security professor/associate professor). No closing dates are stated. These are active general calls rather than a fully itemized vacancy list; included in the international candidate-lead draft with that caveat. Other departments not reviewed; recheck in November.",
+    "summary": "2026-12-29: added standing CS and AI/Data Science senior faculty calls. Information Science page is mostly EE; other units not reviewed.",
     "checkedUrls": [
       "https://employment.ustc.edu.cn/cn/jobjs.aspx?sign=10110",
-      "https://employment.ustc.edu.cn/cn/jobjs.aspx?sign=12290",
-      "https://employment.ustc.edu.cn/cn/jobjs.aspx?sign=12100",
-      "https://employment.ustc.edu.cn/cn/jobzx.aspx",
-      "https://cs.ustc.edu.cn/22381/listm.htm"
+      "https://employment.ustc.edu.cn/cn/jobjs.aspx?sign=12290"
     ],
     "relatedUnits": [
       {
@@ -8555,15 +8527,16 @@
     "region": "europe",
     "jobsUrl": "https://tue.varbi.com/en/?o=1&os=1&s=0&ss=1",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:36:24Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed the official TU/e Varbi vacancy board and the Department of Mathematics and Computer Science / Electrical Engineering vacancies. Current CS-relevant roles retained as candidates: Research Engineer on Open-Source Foundation Models (M&CS; MSc in CS or related; closes 2026-10-21; non-EU work eligibility is limited—contact immigration office) and Assistant Professor in Integrated Circuits for Edge AI (EE; closes 2026-10-15; requires EE/Computer Engineering or comparable plus silicon IC design/tapeout experience, so fit is specialized and not broad CS). A current M&CS algebraic graph theory postdoc requires a Mathematics PhD and was excluded; an IC communications/sensing role requires EE/analog IC expertise and was excluded. Other adjacent units not fully reviewed; recheck the M&CS and Varbi pages in November.",
+    "summary": "2026-12-29: added five Math and CS faculty calls (close 2027-01-17 to 02-28). Postdocs and EE/BME units not fully reviewed.",
     "checkedUrls": [
       "https://tue.varbi.com/en/?o=1&os=1&s=0&ss=1",
-      "https://tue.varbi.com/en/what%3Ajob/jobID%3A971366/",
-      "https://tue.varbi.com/en/what%3Ajob/jobID%3A961135/",
-      "https://tue.varbi.com/en/what%3Ajob/jobID%3A966357/",
-      "https://tue.varbi.com/en/what%3Ajob/jobID%3A965041/"
+      "https://tue.varbi.com/en/what:job/jobID:1002458/",
+      "https://tue.varbi.com/en/what:job/jobID:997710/",
+      "https://tue.varbi.com/en/what:job/jobID:995094/",
+      "https://tue.varbi.com/en/what:job/jobID:1003523/",
+      "https://tue.varbi.com/en/what:job/jobID:1004197/"
     ],
     "relatedUnits": [
       {
@@ -8637,13 +8610,12 @@
     "region": "asia",
     "jobsUrl": "https://rsc.hnu.edu.cn/index.htm",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:28:36Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed the central HR recruitment page and Computer Science talent-introduction page on 2026-10-13. No current CS faculty call appeared in the central notices; the department talent page only surfaces 2017 notices. The university talent-recruitment portal linked from HR returned 404 and the department talent page timed out on direct fetch. Recheck the portal in November.",
+    "summary": "2026-12-29: CS college talent page shows only 2017 notices and HR page has no CS faculty notice. Talent portal hrio.hnu.edu.cn not read.",
     "checkedUrls": [
-      "https://rsc.hnu.edu.cn/index.htm",
       "https://csee.hnu.edu.cn/rcyj.htm",
-      "https://csee.hnu.edu.cn/"
+      "https://rsc.hnu.edu.cn/index.htm"
     ],
     "relatedUnits": [
       {
@@ -8777,15 +8749,14 @@
     "facultyCount": 75,
     "country": "FI",
     "region": "europe",
-    "jobsUrl": "https://www.aalto.fi/en/department-of-computer-science/open-positions-in-computer-science",
+    "jobsUrl": "https://www.aalto.fi/en/open-positions",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:28:36Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed the Department of Computer Science open positions page and the first page of central vacancies on 2026-10-13. The HIIT CS postdoctoral call had closed 2026-10-04; no active CS role appeared in the reviewed listings. Central vacancies have a second page not reviewed. Recheck in November.",
+    "summary": "2026-12-29: added Assistant Professor in Computer Science (closes 2027-01-31). Other CS-adjacent units and short-deadline postdocs not reviewed in detail.",
     "checkedUrls": [
-      "https://www.aalto.fi/en/department-of-computer-science/open-positions-in-computer-science",
-      "https://www.aalto.fi/en/open-positions?page=1&sort_by_____-_Instagram=",
-      "https://www.aalto.fi/en/open-positions/hiit-postdoctoral-fellow-positions-in-computer-science-0"
+      "https://www.aalto.fi/en/open-positions?page=2",
+      "https://www.aalto.fi/en/open-positions/assistant-professor-in-computer-science-0"
     ],
     "relatedUnits": [
       {
@@ -9063,20 +9034,20 @@
     "facultyCount": 70,
     "country": "AU",
     "region": "australasia",
-    "jobsUrl": "https://uq.wd3.myworkdayjobs.com/en-US/uqcareers/job/Dutton-Park/Postdoctoral-Research-Fellow---Data-Science_R-68823",
+    "jobsUrl": "https://uq.wd3.myworkdayjobs.com/en-US/uqcareers",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:36:24Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Checked the official UQ careers site for the School of Electrical Engineering and Computer Science. Found a current full-time Postdoctoral Research Fellow - Data Science role at the Frazer Institute, focused on ML/data engineering and clinical/skin imaging datasets; PhD in Computer Science or related field accepted; fixed term to Dec 2028; deadline Oct 14 2026 (11pm AEST). Employer-sponsored work rights may be supported per the listing. Recheck immediately after the deadline.",
+    "summary": "2026-12-29: added quantum computing postdoc. Only the \"computer science\" search read.",
     "checkedUrls": [
-      "https://uq.wd3.myworkdayjobs.com/en-US/uqcareers/job/Dutton-Park/Postdoctoral-Research-Fellow-in-Data-Science_R-68823",
-      "https://eecs.uq.edu.au/"
+      "https://uq.wd3.myworkdayjobs.com/en-US/uqcareers?q=computer%20science",
+      "https://uq.wd3.myworkdayjobs.com/en-US/uqcareers/job/St-Lucia-Campus/Postdoctoral-Research-Fellow---Quantum-Computing_R-71653-1"
     ],
     "relatedUnits": [
       "Frazer Institute"
     ],
     "relatedCheckedAt": "2026-10-13T20:36:24Z",
-    "deferredUntil": "2026-10-15"
+    "deferredUntil": null
   },
   {
     "school": "University of Warwick",
@@ -9241,19 +9212,18 @@
     "region": "europe",
     "jobsUrl": "https://www.ucd.ie/workatucd/jobs/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T20:41:14Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed official UCD CS lab opportunities and careers references. The ASEADOS Lab (School of Computer Science) posted Sep 16, 2026 for Postdoctoral Research Fellowship / Research Scientist / Research Engineer roles in cybersecurity and AI security investigation; start date listed October 2026, application by contacting the PI, with no closing date or number of hires stated. Record as one lab-level lead pending confirmation that applications remain open; central vacancies and other adjacent units not fully checked.",
+    "summary": "2026-12-29: added the Agri-food Systems Data Science assistant professorship (corehr). ucd.ie returns 403, so the central list and School of CS were not reviewed.",
     "checkedUrls": [
-      "https://aseados.ucd.ie/vacancies/",
       "https://www.ucd.ie/workatucd/jobs/",
-      "https://www.ucd.ie/cs/"
+      "https://my.corehr.com/pls/ucdrecruit/erq_jobspec_version_4.display_form?p_company=1&p_internal_external=E&p_display_in_irish=N&p_process_type=&p_applicant_no=&p_form_profile_detail=&p_display_apply_ind=Y&p_refresh_search=Y&p_recruitment_id=020366"
     ],
     "relatedUnits": [
       "ASEADOS Lab"
     ],
     "relatedCheckedAt": "2026-10-13T20:41:14Z",
-    "deferredUntil": "2026-10-20"
+    "deferredUntil": null
   },
   {
     "school": "University of Birmingham",
@@ -9896,15 +9866,13 @@
     "region": "europe",
     "jobsUrl": "https://jobs.leeds.ac.uk/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T22:20:00Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed the university jobs landing page and School of Computing hiring links. Search results exposed several expired 2023/2025 CS vacancy briefs, not a verified open CS role. The current listing interface did not return filtered role details; revisit the official job portal and School of Computing pages.",
+    "summary": "2026-12-29: added a KTP AI research post. Lecturer in Statistics (EPSMA1146) is out of scope; School of Computing listings not otherwise found.",
     "checkedUrls": [
-      "https://www.leeds.ac.uk/universityjobs",
-      "https://eps.leeds.ac.uk/computing",
-      "https://jobs.leeds.ac.uk/",
-      "https://jobs.leeds.ac.uk/Upload/vacancies/files/47835/EPSCP1166%20--%20G7%20or%20G8%20Lecturer%20in%20Theoretical%20Computer%20Science.pdf",
-      "https://jobs.leeds.ac.uk/Upload/vacancies/files/41632/EPSCP1149--G7%20or%20G8%20Lecturer%20in%20Scientific%20Computing.pdf"
+      "https://jobs.leeds.ac.uk/vacancies.aspx?cat=-1",
+      "https://jobs.leeds.ac.uk/vacancy.aspx?ref=EPSMA1146",
+      "https://jobs.leeds.ac.uk/vacancy.aspx?ref=CSRIS1410"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -10224,15 +10192,14 @@
     "facultyCount": 55,
     "country": "CN",
     "region": "asia",
-    "jobsUrl": "https://www.cs.sdu.edu.cn/rczp/bshzp.htm",
+    "jobsUrl": "https://www.cs.sdu.edu.cn/rczp/zrjs.htm",
     "state": null,
-    "lastCheckedAt": "2026-10-13T18:15:00Z",
-    "outcome": "incomplete",
-    "summary": "Official School of Computer Science and Technology postdoctoral recruitment notice remains active; applications for project-funded postdoctoral appointments are accepted at any time. CS research areas listed include AI, algorithms, systems, software engineering, security, networking, NLP, graphics and HCI. Separate faculty invitation page returned a fetch timeout; its indexed copy is old, so no faculty lead counted.",
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "complete",
+    "summary": "2026-12-29: added standing CS faculty (tenure-track ranks) and postdoc calls from the School of CS. Other units not reviewed.",
     "checkedUrls": [
-      "https://www.cs.sdu.edu.cn/rczp/bshzp.htm",
       "https://www.cs.sdu.edu.cn/rczp/zrjs.htm",
-      "https://rsrczp.sdu.edu.cn/"
+      "https://www.cs.sdu.edu.cn/rczp/bshzp.htm"
     ],
     "relatedUnits": [
       {
@@ -10271,16 +10238,13 @@
     "facultyCount": 54,
     "country": "IN",
     "region": "asia",
-    "jobsUrl": "https://facapp.iitm.ac.in/2026ra/",
+    "jobsUrl": "https://cse.iitm.ac.in/join_us_faculty.php",
     "state": null,
-    "lastCheckedAt": "2026-10-13T16:00:00Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Verified 2026 rolling Assistant Professor recruitment includes CSE and Data Science & AI. Official advertisement says applications accepted through 15 Oct 2026; permanent positions open to Indian nationals/OCI, foreign nationals may be appointed on fixed-term contract. Recheck after deadline.",
+    "summary": "2026-12-29: 2026 rolling Assistant Professor application shows as closed. CSE senior-faculty subpages not read.",
     "checkedUrls": [
       "https://facapp.iitm.ac.in/",
-      "https://facapp.iitm.ac.in/2026ra/",
-      "https://facapp.iitm.ac.in/img/Advertisement_RA-2026.pdf",
-      "https://facapp.iitm.ac.in/img/AP-Area-and-Qualification_RA2026_V5.pdf",
       "https://cse.iitm.ac.in/join_us_faculty.php"
     ],
     "relatedUnits": [
@@ -10298,15 +10262,13 @@
     "facultyCount": 54,
     "country": "CA",
     "region": "northamerica",
-    "jobsUrl": "https://hr.mcmaster.ca/careers/current-opportunities/",
+    "jobsUrl": "https://careers.mcmaster.ca/psp/prcsprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL?Page=HRS_APP_SCHJOB&Action=U&FOCUS=Applicant&SiteId=1000&customTab=MCM_TAB_FACULTY_POS&IgnoreParamTempl=customTab",
     "state": null,
-    "lastCheckedAt": "2026-12-22",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Board lead (CRA, not official): Assistant Professor, Cybersecurity, Computing and Software, posted 2026-12-17. Not confirmed on an official McMaster page 2026-12-22 (CAS postings page lists none; engineering recruitment page shows only nuclear and CERC-adjacent posts; hr.mcmaster.ca returned 502). Retry.",
+    "summary": "2026-12-29: confirmed the Computing and Software cybersecurity tenure-track post (JO 80012) in the faculty search portal. Only the first page of 66 academic postings read.",
     "checkedUrls": [
-      "https://www.cas.mcmaster.ca/job_postings/",
-      "https://www.eng.mcmaster.ca/faculty-staff/faculty-recruitment/",
-      "https://hr.mcmaster.ca/careers/current-opportunities/"
+      "https://careers.mcmaster.ca/psp/prcsprd/EMPLOYEE/HRMS/c/HRS_HRAM.HRS_APP_SCHJOB.GBL?Page=HRS_APP_JBPST&Action=U&SiteId=1000&FOCUS=Applicant&JobOpeningId=80012&PostingSeq=1"
     ],
     "relatedUnits": [
       {
@@ -10323,15 +10285,15 @@
     "facultyCount": 54,
     "country": "CN",
     "region": "asia",
-    "jobsUrl": "https://hr.xjtu.edu.cn/info/1018/8661.htm",
+    "jobsUrl": "http://hr.xjtu.edu.cn/zoxxlbye.jsp?urltype=tree.TreeTempUrl&wbtreeid=1018",
     "state": null,
-    "lastCheckedAt": "2026-10-13T18:15:00Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Official HR talent recruitment posting is marked long-term and invites faculty/research applicants across departments, including the Electronic and Information division’s Computer Science, Software, Cybersecurity and AI units; includes faculty-track categories and postdoctoral appointments. Counted one broad recruitment posting. Faculty recruitment listing also has 2026 overseas young-talent route.",
+    "summary": "2026-12-29: the previously recorded HR notices (info/1018/8661, 1017/9114) now return 404; EE&IE faculty page only lists July 2026 university-wide calls. No live CS posting verified; review hr.xjtu.edu.cn notice list.",
     "checkedUrls": [
-      "https://dice.xjtu.edu.cn/szdw1/rczp.htm",
       "https://hr.xjtu.edu.cn/info/1018/8661.htm",
-      "https://hr.xjtu.edu.cn/info/1017/9114.htm"
+      "https://dice.xjtu.edu.cn/szdw1/rczp.htm",
+      "http://hr.xjtu.edu.cn/zoxxlbye.jsp?urltype=tree.TreeTempUrl&wbtreeid=1018"
     ],
     "relatedUnits": [
       {
@@ -10452,14 +10414,16 @@
     "facultyCount": 53,
     "country": "KR",
     "region": "asia",
-    "jobsUrl": "https://cse.postech.ac.kr/csepostech/people/pool.do",
+    "jobsUrl": "https://facultyapplication.postech.ac.kr/invitation/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T18:15:00Z",
-    "outcome": "incomplete",
-    "summary": "Official CSE/GSAI faculty recruitment page invites applications across computer science and AI and says 10+ faculty will be hired by 2027. Applications accepted until positions are filled. One broad multi-hire posting; recheck before importing.",
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "complete",
+    "summary": "2026-12-29: added year-round CSE and AI Graduate School faculty calls. A separate CSE (NLP etc.) year-round card is also listed, not added.",
     "checkedUrls": [
       "https://cse.postech.ac.kr/csepostech/people/pool.do",
-      "https://facultyapplication.postech.ac.kr"
+      "https://facultyapplication.postech.ac.kr/invitation/",
+      "https://facultyapplication.postech.ac.kr/invitation/computer-science-engineering/postech-%ec%bb%b4%ed%93%a8%ed%84%b0%ea%b3%b5%ed%95%99%ea%b3%bc-%ea%b5%90%ec%88%98-%ec%b4%88%eb%b9%99-%ea%b3%b5%ea%b3%a0-2/",
+      "https://facultyapplication.postech.ac.kr/invitation/%ec%9d%b8%ea%b3%b5%ec%a7%80%eb%8a%a5%eb%8c%80%ed%95%99%ec%9b%90/postech-%ec%9d%b8%ea%b3%b5%ec%a7%80%eb%8a%a5%eb%8c%80%ed%95%99%ec%9b%90-%ea%b5%90%ec%88%98-%ec%b4%88%eb%b9%99-%ea%b3%b5%ea%b3%a0/"
     ],
     "relatedUnits": [
       {
@@ -10478,15 +10442,12 @@
     "region": "europe",
     "jobsUrl": "https://www.tuni.fi/en/tau/work-with-us/open-positions",
     "state": null,
-    "lastCheckedAt": "2026-10-13T18:15:00Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Reviewed English open-position list and four CS-related job ads: MSCA doctoral researcher in ML/structured light, permanent staff scientist in robotics/automation, and separate doctoral and postdoctoral roles in gamification/XR/GenAI (1–3 positions each). All were open when checked; deadlines Oct 15, 21, and 22, 2026. Recheck before importing.",
+    "summary": "2026-12-29: added the two-post Information Security tenure-track call (closes 2027-01-14). English list only; other items (RSE staff, Rydberg/6G postdoc, PhD roles) not added.",
     "checkedUrls": [
       "https://www.tuni.fi/en/tau/work-with-us/open-positions",
-      "https://tuni.rekrytointi.com/paikat/index.php?jid=3197&o=A_RJ",
-      "https://tuni.rekrytointi.com/paikat/index.php?jid=3185&o=A_RJ",
-      "https://tuni.rekrytointi.com/paikat/index.php?jid=3169&o=A_RJ",
-      "https://tuni.rekrytointi.com/paikat/index.php?jid=3170&o=A_RJ"
+      "https://tuni.rekrytointi.com/paikat/?o=A_RJ&jgid=3&jid=3238"
     ],
     "relatedUnits": [
       {
@@ -17631,15 +17592,12 @@
     "region": "asia",
     "jobsUrl": "https://www.xjtlu.edu.cn/en/study/departments/school-of-internet-of-things/jobs",
     "state": null,
-    "lastCheckedAt": "2026-10-13T18:15:00Z",
+    "lastCheckedAt": "2026-12-29",
     "outcome": "incomplete",
-    "summary": "Official School of Internet of Things page lists current RA, project PhD and funded PhD opportunities. Verified one RA hiring notice (four technical tracks), one joint PhD on AI-assisted flow measurement, and two funded PhD studentships in secure edge intelligence and explainable/trustworthy cybersecurity AI. Separate TA call closed Aug 30, 2026 and was excluded.",
+    "summary": "2026-12-29: added the School of IoT full-rank faculty call. Its ERDI director post and other schools not reviewed; RA/PhD openings are out of scope.",
     "checkedUrls": [
       "https://www.xjtlu.edu.cn/en/study/departments/school-of-internet-of-things/jobs",
-      "https://www.xjtlu.edu.cn/wp-content/uploads/2026/09/RA_Positions_Detailed_JD_EN_v2.pdf",
-      "https://www.xjtlu.edu.cn/wp-content/uploads/2026/08/Project-Information_XJTLU-XJTU-UoL-Joint-Doctoral-Supervision-Programme_v2-1.pdf",
-      "https://www.xjtlu.edu.cn/wp-content/uploads/2026/09/Fully_Funded_PhD_Autonomic_Trust_Architecture_v2.pdf",
-      "https://www.xjtlu.edu.cn/wp-content/uploads/2026/09/Fully_Funded_PhD_Explainable_Trustworthy_AI_Cybersecurity_v2.pdf"
+      "https://career15.sapsf.cn/career?career%5fns=job%5flisting&company=xjtlu&navBarLevel=JOB%5fSEARCH&rcm%5fsite%5flocale=en%5fUS&career_job_req_id=3541&selected_lang=en_US"
     ],
     "relatedUnits": [
       {
@@ -20585,12 +20543,11 @@
     "region": "europe",
     "jobsUrl": "https://jobs.uwtsd.ac.uk/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Official current vacancies portal reviewed. Verified Hourly Paid Lecturer in Computing (Weekday Only), ref 51772, for flexible part-time computing teaching at the Birmingham campus; deadline 2026-10-21.",
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "complete",
+    "summary": "2026-12-29: official vacancy page shows one computing role, Lecturer in Computing (London, ref 51795), added. No other open CS search.",
     "checkedUrls": [
-      "https://jobs.uwtsd.ac.uk/",
-      "https://www.uwtsd.ac.uk/jobs"
+      "https://jobs.uwtsd.ac.uk/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -20603,13 +20560,13 @@
     "facultyCount": 0,
     "country": "GB",
     "region": "europe",
-    "jobsUrl": "https://jobs.wlv.ac.uk/vacancy/lecturer-in-computer-science-ai-cybersecurity-fly-faculty-china-x2-617257.html",
+    "jobsUrl": "https://jobs.wlv.ac.uk/",
     "state": null,
-    "lastCheckedAt": "2026-10-13T00:00:00Z",
-    "outcome": "incomplete",
-    "summary": "Official hiring portal reviewed. Verified the permanent Lecturer in Computer Science (AI & Cybersecurity) Fly Faculty call (ref 14837) for two posts supporting AI and cybersecurity programmes in China; deadline 2026-10-16.",
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "complete",
+    "summary": "2026-12-29: official vacancy portal lists no current positions; no open CS search. Recheck in January.",
     "checkedUrls": [
-      "https://jobs.wlv.ac.uk/vacancy/lecturer-in-computer-science-ai-cybersecurity-fly-faculty-china-x2-617257.html"
+      "https://jobs.wlv.ac.uk/"
     ],
     "relatedUnits": [],
     "relatedCheckedAt": null,
@@ -21102,5 +21059,24 @@
     "relatedCheckedAt": null,
     "csrankings": false,
     "deferredUntil": null
+  },
+  {
+    "school": "Vrije Universiteit Brussel",
+    "homepage": "https://www.vub.be",
+    "facultyCount": 0,
+    "country": "BE",
+    "region": "europe",
+    "jobsUrl": "https://jobs.vub.be/",
+    "state": null,
+    "lastCheckedAt": "2026-12-29",
+    "outcome": "incomplete",
+    "summary": "2026-12-29: added IoT Network Engineering tenure-track post from a social lead. Full vacancy list and CS department not reviewed.",
+    "checkedUrls": [
+      "https://jobs.vub.be/job/Elsene-Tenure-Track-professor-%28100%29-IoT-Network-Engineering/1465251233/"
+    ],
+    "relatedUnits": [],
+    "relatedCheckedAt": null,
+    "deferredUntil": null,
+    "csrankings": false
   }
 ]
