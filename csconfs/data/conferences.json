@@ -2290,17 +2290,42 @@
     "seriesLink": "https://www.sigsac.org/ccs/",
     "date": "October 11-15, 2027",
     "place": "Atlanta, USA",
-    "abstractDeadline": null,
-    "deadline": null,
-    "rebuttalDate": null,
-    "notificationDate": null,
-    "note": null,
+    "abstractDeadline": "2027-01-11",
+    "deadline": "2027-01-15",
+    "rebuttalDate": "2027-03-15–2027-03-22",
+    "notificationDate": "2027-04-14",
+    "note": "Cycle 1/2.",
     "programChair": "Zhiqiang Lin, Lorenzo Cavallaro",
     "acceptanceRate": null,
     "submissions": null,
-    "estimated": true,
+    "estimated": false,
     "verified": true,
-    "generalChair": "Meikang Qiu, Brendan Saltaformaggio, Saman Zonouz"
+    "generalChair": "Meikang Qiu, Brendan Saltaformaggio, Saman Zonouz",
+    "deadlineTime": "AoE"
+  },
+  {
+    "name": "CCS",
+    "venueKeys": [
+      "ccs"
+    ],
+    "year": 2027,
+    "description": "ACM Conference on Computer and Communications Security",
+    "link": "https://www.sigsac.org/ccs/CCS2027/",
+    "seriesLink": "https://www.sigsac.org/ccs/",
+    "date": "October 11-15, 2027",
+    "place": "Atlanta, USA",
+    "abstractDeadline": "2027-04-12",
+    "deadline": "2027-04-19",
+    "rebuttalDate": "2027-06-21–2027-06-28",
+    "notificationDate": "2027-07-14",
+    "note": "Cycle 2/2.",
+    "programChair": "Zhiqiang Lin, Lorenzo Cavallaro",
+    "acceptanceRate": null,
+    "submissions": null,
+    "estimated": false,
+    "verified": true,
+    "generalChair": "Meikang Qiu, Brendan Saltaformaggio, Saman Zonouz",
+    "deadlineTime": "AoE"
   },
   {
     "name": "CCS",
@@ -9284,17 +9309,18 @@
     "seriesLink": "https://iccv.thecvf.com/",
     "date": "October 3–7, 2027",
     "place": "Hong Kong",
-    "abstractDeadline": null,
-    "deadline": null,
-    "rebuttalDate": null,
-    "notificationDate": null,
-    "note": null,
-    "generalChair": "Gang Hua, William Scheirer, Nuria Oliver",
+    "abstractDeadline": "2027-03-04",
+    "deadline": "2027-03-11",
+    "rebuttalDate": "2027-05-05–2027-05-12",
+    "notificationDate": "2027-06-09",
+    "note": "Paper enrollment 2027-03-04; supplementary materials 2027-03-18.",
+    "generalChair": "Gang Hua, Walter Scheirer, Nuria Oliver",
     "programChair": "Derek Hoiem, Adriana Kovashka, Philippos Mordohai, Marcus Rohrbach, Ping Tan, Jingyi Yu",
     "acceptanceRate": null,
     "submissions": null,
-    "estimated": true,
-    "verified": false
+    "estimated": false,
+    "verified": true,
+    "deadlineTime": "AoE"
   },
   {
     "name": "ICCV",
@@ -19428,7 +19454,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": null
+    "generalChair": null,
+    "deadlineTime": "23:59-04:00"
   },
   {
     "name": "NSDI",
@@ -19451,7 +19478,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": null
+    "generalChair": null,
+    "deadlineTime": "23:59-04:00"
   },
   {
     "name": "NSDI",
@@ -20003,7 +20031,8 @@
     "submissions": null,
     "estimated": false,
     "verified": true,
-    "generalChair": "Filip Křikava"
+    "generalChair": "Filip Křikava",
+    "deadlineTime": "AoE"
   },
   {
     "name": "OOPSLA",
@@ -28144,7 +28173,7 @@
     ],
     "year": 2027,
     "description": "ACM Symposium on Operating Systems Principles",
-    "link": "https://sigops.org/s/conferences/sosp/2027/",
+    "link": "https://sosp.org/",
     "seriesLink": "https://sosp.org/",
     "date": "November 30 – December 3, 2027",
     "place": "Vancouver, Canada",
@@ -45223,8 +45252,8 @@
     "rebuttalDate": null,
     "notificationDate": "2027-05-28",
     "note": "Conditional-accept revisions due 2027-06-11; final versions due 2027-07-02. Deadlines are 23:59 AoE.",
-    "generalChair": null,
-    "programChair": null,
+    "generalChair": "Sebastian Dziallas, Nickolas Falkner",
+    "programChair": "Kristin Searle, Andrew Luxton-Reilly",
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
@@ -48358,6 +48387,30 @@
     "estimated": false,
     "verified": true,
     "generalChair": null
+  },
+  {
+    "name": "ISLPED",
+    "venueKeys": [
+      "islped"
+    ],
+    "year": 2027,
+    "description": "ACM/IEEE International Symposium on Low Power Electronics and Design",
+    "link": "https://www.islped.org/2027/",
+    "seriesLink": "https://islped.org/",
+    "date": "July 26–28, 2027",
+    "place": "Seoul, South Korea",
+    "abstractDeadline": "2027-03-08",
+    "deadline": "2027-03-15",
+    "rebuttalDate": null,
+    "notificationDate": "2027-05-17",
+    "note": null,
+    "generalChair": "Mehdi Kamal, Aatmesh Shrivastava, Sung Woo Chung",
+    "programChair": "Rangharajan Venkatesan, Priya Panda",
+    "estimated": false,
+    "verified": true,
+    "deadlineTime": "AoE",
+    "acceptanceRate": null,
+    "submissions": null
   },
   {
     "name": "ISLPED",
@@ -51761,8 +51814,8 @@
     "rebuttalDate": "2026-11-27",
     "notificationDate": "2026-12-18",
     "note": null,
-    "generalChair": null,
-    "programChair": null,
+    "generalChair": "Jiannong Cao, Sandip Chakraborty",
+    "programChair": "Delphine Reinhardt",
     "acceptanceRate": null,
     "submissions": null,
     "estimated": false,
@@ -52035,7 +52088,7 @@
     "abstractDeadline": null,
     "deadline": "2027-02-28",
     "deadlineTime": "AoE",
-    "rebuttalDate": null,
+    "rebuttalDate": "2027-04-10–2027-04-16",
     "notificationDate": "2027-05-01",
     "note": "PETS uses PoPETs rolling review with four annual issues; the Feb 2027 issue is the last chance for the 2027 symposium (prior issues: 2026-05-31/2026-08-01, 2026-08-31/2026-11-01, 2026-11-30/2027-02-01).",
     "generalChair": "Lilika Markatou (TU Delft), Georgios Smaragdakis (TU Delft)",
