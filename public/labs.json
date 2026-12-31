@@ -56,7 +56,7 @@
     "careersUrl": "https://research.google/careers/",
     "internshipsUrl": "https://research.google/programs-and-events/student-engagement/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "google-deepmind",
@@ -83,7 +83,7 @@
     "careersUrl": "https://deepmind.google/careers/",
     "internshipsUrl": "https://deepmind.google/student-researcher-program/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-12-02"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "meta-ai",
@@ -204,7 +204,7 @@
     "careersUrl": "https://machinelearning.apple.com/work-with-us",
     "internshipsUrl": "https://www.apple.com/careers/us/work-at-apple/students.html",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "adobe-research",
@@ -227,7 +227,7 @@
     "careersUrl": "https://research.adobe.com/careers/",
     "internshipsUrl": "https://research.adobe.com/careers/internships/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "intel-labs",
@@ -285,7 +285,7 @@
     "summary": "Qualcomm’s research arm (on-device AI, wireless, compute); hires through Qualcomm’s careers site.",
     "careersUrl": "https://www.qualcomm.com/company/careers",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "salesforce-ai-research",
@@ -303,7 +303,7 @@
     "summary": "Salesforce’s AI research group (language models, agents); hires research scientists and interns.",
     "careersUrl": "https://www.salesforce.com/company/careers/teams/ai-research/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "ai2",
@@ -326,7 +326,7 @@
     "careersUrl": "https://allenai.org/careers",
     "internshipsUrl": "https://allenai.org/internships",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "toyota-research-institute",
@@ -389,7 +389,7 @@
     "summary": "AI safety and research company; hires research scientists and engineers (alignment, interpretability, pretraining, security).",
     "careersUrl": "https://www.anthropic.com/careers",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "galois",
@@ -412,7 +412,7 @@
     "careersUrl": "https://www.galois.com/careers",
     "internshipsUrl": "https://www.galois.com/roles/intern",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "grammatech",
@@ -431,7 +431,7 @@
     "summary": "Software analysis and cybersecurity research company (binary analysis, program analysis, software assurance).",
     "careersUrl": "https://www.grammatech.com/careers/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-12-02"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "trail-of-bits",
@@ -843,7 +843,7 @@
     "careersUrl": "https://arl.devcom.army.mil/careers/",
     "internshipsUrl": "https://arl.devcom.army.mil/careers/students/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-12-02"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "mit-lincoln-lab",
@@ -932,7 +932,7 @@
     "summary": "DoD research center at Carnegie Mellon (software engineering, cybersecurity including CERT, AI engineering).",
     "careersUrl": "https://www.sei.cmu.edu/careers/",
     "checkedAt": "2026-10-15",
-    "postingsCheckedAt": "2026-11-25"
+    "postingsCheckedAt": "2026-12-30"
   },
   {
     "id": "merl",
