@@ -213,28 +213,16 @@
       "proposals": []
     },
     "SIGCOMM": {
-      "lastCheckedAt": "2026-10-27T20:30:00.000Z",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
       "outcome": "incomplete",
-      "summary": "Submission page states hard deadline Feb 2, 2027; paper registration and notification dates not posted.",
+      "summary": "Feb 2, 2027 AoE deadline, place and chairs match; paper registration and notification dates still not posted.",
       "checkedUrls": [
         "https://conferences.sigcomm.org/sigcomm/2027/",
-        "https://conferences.sigcomm.org/sigcomm/2027/cfp/",
-        "https://conferences.sigcomm.org/sigcomm/2027/submission/"
+        "https://conferences.sigcomm.org/sigcomm/2027/submission/",
+        "https://conferences.sigcomm.org/sigcomm/2027/organization/"
       ],
-      "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2027,
-          "sources": [
-            {
-              "field": "deadline",
-              "url": "https://conferences.sigcomm.org/sigcomm/2027/submission/",
-              "evidence": "You must submit your paper by February 2, 2027 (hard deadline)."
-            }
-          ]
-        }
-      ]
+      "deferredUntil": "2027-01-07T20:06:02.000Z",
+      "proposals": []
     },
     "SIGGRAPH Asia": {
       "lastCheckedAt": "2026-12-10T20:04:18.000Z",
@@ -339,32 +327,14 @@
       ]
     },
     "CHI": {
-      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
-      "outcome": "incomplete",
-      "summary": "chi2028.acm.org states May 8-12, 2028, Cape Town; chairs and deadlines not listed. chi.acm.org returned 403. Added link and date.",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
+      "outcome": "not_found",
+      "summary": "chi2028.acm.org still lists only May 8-12, 2028, Cape Town; no deadlines or chairs beyond record.",
       "checkedUrls": [
-        "https://chi2028.acm.org/",
-        "https://chi.acm.org/"
+        "https://chi2028.acm.org/"
       ],
-      "deferredUntil": "2026-12-29T20:10:00.000Z",
-      "proposals": [
-        {
-          "action": "update",
-          "year": 2028,
-          "sources": [
-            {
-              "field": "link",
-              "url": "https://chi2028.acm.org/",
-              "evidence": "Official CHI 2028 site."
-            },
-            {
-              "field": "date",
-              "url": "https://chi2028.acm.org/",
-              "evidence": "May 8-12, 2028, Cape Town."
-            }
-          ]
-        }
-      ]
+      "deferredUntil": "2027-01-21T20:06:02.000Z",
+      "proposals": []
     },
     "CVPR": {
       "lastCheckedAt": "2026-12-24T20:08:16.983Z",
@@ -608,15 +578,26 @@
       "proposals": []
     },
     "SenSys": {
-      "lastCheckedAt": "2026-11-15T20:05:57.000Z",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
       "outcome": "complete",
-      "summary": "SenSys 2027 CFP and organization pages confirm second-round deadlines (Oct 29/Nov 5 2026, notification Jan 28 2027), dates, place, chairs. No change.",
+      "summary": "Second-round dates match; added AoE cutoff. No 2028 page.",
       "checkedUrls": [
-        "https://sensys.acm.org/2027/cfp.html",
-        "https://sensys.acm.org/2027/organization.html"
+        "https://sensys.acm.org/2027/cfp.html"
       ],
       "deferredUntil": null,
-      "proposals": []
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            {
+              "field": "deadlineTime",
+              "url": "https://sensys.acm.org/2027/cfp.html",
+              "evidence": "Deadlines are AoE"
+            }
+          ]
+        }
+      ]
     },
     "FSE": {
       "lastCheckedAt": "2026-12-22T20:10:00.000Z",
@@ -851,13 +832,11 @@
       "proposals": []
     },
     "RECOMB": {
-      "lastCheckedAt": "2026-10-25T16:30:00.000Z",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
       "outcome": "complete",
-      "summary": "Auditor: RECOMB 2027 key-dates page and CFP state abstract deadline Oct 28, 2026, full paper Nov 4, 2026 (AoE), notification Dec 22, 2026; committees page names Rohit Singh (Duke) as Program Chair. Toronto, May 17-20, 2027 confirmed.",
+      "summary": "Dates match; added AoE cutoff. Organizing Committee Chair is not labelled General Chair, so generalChair stays null. No 2028 page.",
       "checkedUrls": [
-        "https://recomb.org/recomb2027",
         "https://recomb.org/recomb2027/keydates_and_deadlines",
-        "https://recomb.org/recomb2027/call_for_papers",
         "https://recomb.org/recomb2027/committees"
       ],
       "deferredUntil": null,
@@ -867,47 +846,32 @@
           "year": 2027,
           "sources": [
             {
-              "field": "abstractDeadline",
+              "field": "deadlineTime",
               "url": "https://recomb.org/recomb2027/keydates_and_deadlines",
-              "evidence": "Abstract submission deadline: October 28th, 2026, 23:59 AoE"
-            },
-            {
-              "field": "deadline",
-              "url": "https://recomb.org/recomb2027/keydates_and_deadlines",
-              "evidence": "Full paper submission deadline: November 4th, 2026, 23:59 AoE"
-            },
-            {
-              "field": "notificationDate",
-              "url": "https://recomb.org/recomb2027/keydates_and_deadlines",
-              "evidence": "Author notification: December 22nd, 2026"
-            },
-            {
-              "field": "programChair",
-              "url": "https://recomb.org/recomb2027/committees",
-              "evidence": "Program Chair Rohit Singh, Duke University"
+              "evidence": "Deadlines are AoE"
             }
           ]
         }
       ]
     },
     "RTAS": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
       "outcome": "complete",
-      "summary": "Deadline 2026-11-05 is 3 days from today. Page lists AE deadline 'Feb 18, 2026' in summary (typo; table says 2027).",
+      "summary": "Dates match; added AoE cutoff.",
       "checkedUrls": [
-        "https://2027.rtas.org/",
-        "https://2027.rtas.org/cfp/",
-        "https://2027.rtas.org/committee/"
+        "https://2027.rtas.org/cfp/"
       ],
       "deferredUntil": null,
       "proposals": [
         {
-          "action": "add",
+          "action": "update",
           "year": 2027,
           "sources": [
-            "https://2027.rtas.org/ — Submission deadline (Firm) Thursday Nov 5, 2026; author response Jan 11–15, 2027; notification (tentative) Jan 28, 2027; conference May 17–20, 2027",
-            "https://2027.rtas.org/cfp/ — 'A part of CPS-IoT Week | Boulder, Colorado | May 17-20, 2027'",
-            "https://2027.rtas.org/committee/ — General Chair Claire Pagetti (ONERA); Program Chair Linh Thi Xuan Phan (UPenn); Program Vice Chair Dionisio de Niz"
+            {
+              "field": "deadlineTime",
+              "url": "https://2027.rtas.org/cfp/",
+              "evidence": "Deadlines are AoE"
+            }
           ]
         }
       ]
@@ -1392,47 +1356,34 @@
       "proposals": []
     },
     "RE": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
       "outcome": "complete",
-      "summary": "No rebuttal period listed.",
+      "summary": "RE 2027 research track dates and chairs match; no 2028 page on researchr.",
       "checkedUrls": [
-        "https://conf.researchr.org/home/RE-2027",
         "https://conf.researchr.org/track/RE-2027/RE-2027-papers",
-        "https://conf.researchr.org/committee/RE-2027/RE-2027-organizing-committee"
+        "https://conf.researchr.org/series/re"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://conf.researchr.org/home/RE-2027 — 35th IEEE RE, Politecnico di Milano, Milan, August 23-27, 2027",
-            "https://conf.researchr.org/track/RE-2027/RE-2027-papers — Research Papers: abstract Feb 22 2027, full paper Mar 1 2027, notification May 14 2027, camera-ready Jun 14 2027; Program Chairs Anne Hess, Mehrdad Sabetzadeh",
-            "https://conf.researchr.org/committee/RE-2027/RE-2027-organizing-committee — General Chair Luciano Baresi"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "SIGCSE TS": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
       "outcome": "complete",
-      "summary": "All paper deadlines passed. Homepage also lists a 'Round Two' (due Sep 30 2026, notification Nov 9 2026) which applies to other tracks, not Papers, so not recorded as a paper cycle. Old seriesLink was null; kept. Note old site sigcse.sigcse.org no longer resolves.",
+      "summary": "Dates match; added AoE cutoff. No 2028 site yet.",
       "checkedUrls": [
-        "https://sigcse.org/",
-        "https://2027.sigcse-ts.acm.org/",
-        "https://2027.sigcse-ts.acm.org/track/sigcse-ts-2027-Papers-1",
-        "https://2027.sigcse-ts.acm.org/committee/sigcse-ts-2027-Papers-1-program-chairs",
-        "https://2027.sigcse-ts.acm.org/committee/sigcse-ts-2027-organizing-committee"
+        "https://2027.sigcse-ts.acm.org/track/sigcse-ts-2027-Papers-1"
       ],
       "deferredUntil": null,
       "proposals": [
         {
-          "action": "add",
+          "action": "update",
           "year": 2027,
           "sources": [
-            "https://sigcse.org/ — Upcoming: Technical Symposium 2027, Feb 17-20, 2027, linking sigcse-ts.acm.org/2027/",
-            "https://2027.sigcse-ts.acm.org/ — SIGCSE TS 2027, Feb 17-20, 2027, SAFE Credit Union Convention Center, Sacramento, CA",
-            "https://2027.sigcse-ts.acm.org/track/sigcse-ts-2027-Papers-1 — abstract Jun 26 2026, paper Jul 3 2026, notification Sep 14 2026 (tentative); no rebuttal"
+            {
+              "field": "deadlineTime",
+              "url": "https://2027.sigcse-ts.acm.org/track/sigcse-ts-2027-Papers-1",
+              "evidence": "Deadlines are AoE"
+            }
           ]
         }
       ]
@@ -1457,25 +1408,14 @@
       ]
     },
     "SC": {
-      "lastCheckedAt": "2026-11-28T20:05:57.505Z",
-      "outcome": "incomplete",
-      "summary": "SC27 site confirms Denver, Nov 14-19 2027 (Colorado Convention Center), papers abstract Mar 25 / paper Apr 1 / rebuttal May 31-Jun 3 / notification Jul 1 2027, conference chair and technical program co-chairs. Added 2027 record; the paper schedule was read from the Papers page.",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
+      "outcome": "complete",
+      "summary": "SC27 papers page matches the record's paper schedule. No change.",
       "checkedUrls": [
-        "https://sc27.supercomputing.org/",
-        "https://sc27.supercomputing.org/program/papers/",
-        "https://sc27.supercomputing.org/all-dates-deadlines/",
-        "https://sc27.supercomputing.org/community-engagement/planning-committee/"
+        "https://sc27.supercomputing.org/program/papers/"
       ],
-      "deferredUntil": "2026-12-05T20:05:57.505Z",
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://sc27.supercomputing.org/program/papers/"
-          ]
-        }
-      ]
+      "deferredUntil": null,
+      "proposals": []
     },
     "UAI": {
       "lastCheckedAt": "2026-12-22T20:10:00.000Z",
@@ -1518,25 +1458,61 @@
       ]
     },
     "VIS": {
-      "lastCheckedAt": "2026-12-22T20:10:00.000Z",
-      "outcome": "incomplete",
-      "summary": "IEEE VIS 2027 announced: Chicago, Nov 7-12, 2027, general chairs listed; deadlines not published (paper-guidelines page 404). Added estimated, unverified edition with no dates.",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
+      "outcome": "complete",
+      "summary": "Call for participation now publishes VIS 2027 paper deadlines and notification; program chairs listed.",
       "checkedUrls": [
-        "https://ieeevis.org/",
-        "https://ieeevis.org/year/2027/welcome",
-        "https://ieeevis.org/year/2027/info/call-for-participation/paper-submission-guidelines",
-        "https://ieeevis.org/year/2027/info/papers-sessions"
+        "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+        "https://ieeevis.org/year/2027/info/call-participation/paper-submission-guidelines",
+        "https://ieeevis.org/year/2027/info/committees/conference-committee",
+        "https://ieeevis.org/year/2027/welcome"
       ],
-      "deferredUntil": "2026-12-29T20:10:00.000Z",
+      "deferredUntil": null,
       "proposals": [
         {
-          "action": "add",
+          "action": "update",
           "year": 2027,
           "sources": [
             {
-              "field": "edition",
-              "url": "https://ieeevis.org/year/2027/welcome",
-              "evidence": "VIS 2027, Nov 7-12, 2027, Chicago, general chairs listed."
+              "field": "abstractDeadline",
+              "url": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+              "evidence": "Abstract March 21, 2027"
+            },
+            {
+              "field": "deadline",
+              "url": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+              "evidence": "Paper March 31, 2027"
+            },
+            {
+              "field": "deadlineTime",
+              "url": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+              "evidence": "11:59pm AoE"
+            },
+            {
+              "field": "notificationDate",
+              "url": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+              "evidence": "Final notification July 15, 2027"
+            },
+            {
+              "field": "estimated",
+              "url": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+              "evidence": "Schedule published"
+            },
+            {
+              "field": "verified",
+              "url": "https://ieeevis.org/year/2027/info/call-participation/call-for-participation",
+              "evidence": "Schedule published"
+            }
+          ]
+        },
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            {
+              "field": "programChair",
+              "url": "https://ieeevis.org/year/2027/info/committees/conference-committee",
+              "evidence": "Program Chairs Thompson, Boorboor, Chen"
             }
           ]
         }
@@ -1553,26 +1529,14 @@
       "proposals": []
     },
     "RSS": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
       "outcome": "complete",
-      "summary": "deadline = extended-abstract submission (the entry point); full final paper due 2027-04-16 only for invited papers. Existing records have seriesLink null; kept.",
+      "summary": "CFP timeline matches the 2027 record. No change.",
       "checkedUrls": [
-        "https://roboticsconference.org/",
-        "https://roboticsconference.org/information/cfp/",
-        "https://roboticsconference.org/committees/organizers/"
+        "https://roboticsconference.org/information/cfp/"
       ],
       "deferredUntil": null,
-      "proposals": [
-        {
-          "action": "add",
-          "year": 2027,
-          "sources": [
-            "https://roboticsconference.org/ — RSS 2027 (23rd), Athens, Greece, July 6–11, 2027; extended abstract deadline Dec 4, 2026 AoE; rebuttal Feb 12, 2027; acceptance notification Apr 30, 2027",
-            "https://roboticsconference.org/information/cfp/ — same timeline; two-stage shepherding replaces traditional review",
-            "https://roboticsconference.org/committees/organizers/ — Program Chair Amanda Prorok; General Chair Matei Ciocarlie"
-          ]
-        }
-      ]
+      "proposals": []
     },
     "ITC": {
       "lastCheckedAt": "2026-12-03T20:10:00.000Z",
@@ -1624,23 +1588,24 @@
       "proposals": []
     },
     "SEAMS": {
-      "lastCheckedAt": "2026-11-03T02:14:09.000Z",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
       "outcome": "complete",
-      "summary": "Submission deadline already passed (2026-10-23).",
+      "summary": "Dates match; added AoE cutoff. No 2028 page.",
       "checkedUrls": [
         "https://conf.researchr.org/track/seams-2027/seams-2027-research-track",
-        "https://conf.researchr.org/home/seams-2027",
-        "https://conf.researchr.org/committee/seams-2027/seams-2027-organizing-committee-seams-2027"
+        "https://conf.researchr.org/series/seams"
       ],
       "deferredUntil": null,
       "proposals": [
         {
-          "action": "add",
+          "action": "update",
           "year": 2027,
           "sources": [
-            "https://conf.researchr.org/track/seams-2027/seams-2027-research-track — Important dates AoE: Submission Deadline Fri 23 Oct 2026; Notifications Thu 3 Dec 2026; Revisions Tue 5 Jan 2027; Decision on Revisions Fri 15 Jan 2027",
-            "https://conf.researchr.org/home/seams-2027 — Mon 26 - Tue 27 April 2027, Dublin, Ireland, co-located with ICSE 2027 (Convention Centre Dublin)",
-            "https://conf.researchr.org/committee/seams-2027/seams-2027-organizing-committee-seams-2027 — General Chair Ivana Dusparic; Program Co-Chairs Papadopoulos, Rodrigues"
+            {
+              "field": "deadlineTime",
+              "url": "https://conf.researchr.org/track/seams-2027/seams-2027-research-track",
+              "evidence": "Deadlines are AoE"
+            }
           ]
         }
       ]
@@ -2308,15 +2273,110 @@
       ]
     },
     "PODS": {
-      "lastCheckedAt": "2026-11-14T21:00:00.000Z",
-      "outcome": "incomplete",
-      "summary": "2027.sigmod.org home lists PODS June 13-18 2027 (record has 13-19; unresolved); dates page 404 so deadlines unverified. No change.",
+      "lastCheckedAt": "2026-12-31T20:06:02.000Z",
+      "outcome": "complete",
+      "summary": "Added PODS 2028 (both cycles). 2027 dates corrected to June 13-18. seriesLink pointed to the unrelated Pipeline Open Data Standard Association; now sigmod.org/pods-home/.",
       "checkedUrls": [
         "https://2027.sigmod.org/",
-        "https://2027.sigmod.org/pods_dates.shtml"
+        "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+        "https://2028.sigmod.org/",
+        "https://2028.sigmod.org/calls/pods-research/",
+        "https://2028.sigmod.org/org/conference/",
+        "https://2028.sigmod.org/org/pods-pc/",
+        "https://sigmod.org/pods-home/"
       ],
-      "deferredUntil": "2026-11-21T21:00:00.000Z",
-      "proposals": []
+      "deferredUntil": null,
+      "proposals": [
+        {
+          "action": "update",
+          "year": 2027,
+          "sources": [
+            {
+              "field": "date",
+              "url": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+              "evidence": "June 13-18, 2027"
+            },
+            {
+              "field": "deadlineTime",
+              "url": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+              "evidence": "11:59 PM AoE"
+            },
+            {
+              "field": "seriesLink",
+              "url": "https://2027.sigmod.org/calls_papers_pods_research.shtml",
+              "evidence": "CFP links the PODS home page, sigmod.org/pods-home/"
+            }
+          ]
+        },
+        {
+          "action": "add",
+          "year": 2028,
+          "sources": [
+            {
+              "field": "edition",
+              "url": "https://2028.sigmod.org/calls/pods-research/",
+              "evidence": "PODS 2028 call for research papers"
+            },
+            {
+              "field": "abstractDeadline",
+              "url": "https://2028.sigmod.org/calls/pods-research/",
+              "evidence": "May 26 / Dec 1, 2027"
+            },
+            {
+              "field": "deadline",
+              "url": "https://2028.sigmod.org/calls/pods-research/",
+              "evidence": "Jun 2 / Dec 8, 2027"
+            },
+            {
+              "field": "deadlineTime",
+              "url": "https://2028.sigmod.org/calls/pods-research/",
+              "evidence": "11:59 PM AoE"
+            },
+            {
+              "field": "rebuttalDate",
+              "url": "https://2028.sigmod.org/calls/pods-research/",
+              "evidence": "Jul 26-29, 2027 / Jan 24-27, 2028"
+            },
+            {
+              "field": "notificationDate",
+              "url": "https://2028.sigmod.org/calls/pods-research/",
+              "evidence": "Initial: Aug 11, 2027 / Feb 9, 2028"
+            }
+          ]
+        },
+        {
+          "action": "add",
+          "year": 2028,
+          "sources": [
+            {
+              "field": "generalChair",
+              "url": "https://2028.sigmod.org/org/conference/",
+              "evidence": "PODS General Chair Yufei Tao"
+            },
+            {
+              "field": "programChair",
+              "url": "https://2028.sigmod.org/org/conference/",
+              "evidence": "PODS Program Chair Sara Cohen"
+            }
+          ]
+        },
+        {
+          "action": "add",
+          "year": 2028,
+          "sources": [
+            {
+              "field": "date",
+              "url": "https://2028.sigmod.org/",
+              "evidence": "June 17-23, 2028"
+            },
+            {
+              "field": "place",
+              "url": "https://2028.sigmod.org/",
+              "evidence": "Seoul, Korea"
+            }
+          ]
+        }
+      ]
     },
     "SIGGRAPH": {
       "lastCheckedAt": "2026-11-14T21:00:00.000Z",
